@@ -438,6 +438,19 @@ h1{font-size:18px;font-weight:700;color:var(--title);margin:0 auto 12px;width:90
 .gain em{font-style:normal;margin:0}
 .line .why{display:inline;margin-left:5px;font-size:10px;line-height:13px;color:#9a8f78;white-space:normal;text-decoration:none}
 .tip.summary .line .why{font-size:15px;line-height:20px}
+/* 계정 조회 "지금 바꿀 것"(38_heroplan HeroPlanPanel, 2026-11-28) */
+.heroplan{margin:8px 0;padding:6px 10px 8px;font-size:12px;line-height:17px;color:#c9bfa8;border:1px solid #5a4a2a;border-radius:3px;background:rgba(20,16,10,.55)}
+.heroplan .hp-head{color:var(--title);font-weight:600}
+.heroplan .hp-sum{margin:2px 0 4px}
+.heroplan .hp-sec{margin-top:6px;color:#e0b45c}
+.heroplan b{color:#e9d9b0;font-weight:600}
+.heroplan .dim{color:#8a7f6a;font-weight:400}
+.heroplan ul{margin:2px 0 0;padding-left:16px}
+.heroplan li{margin:1px 0;overflow-wrap:anywhere}
+.heroplan .hp-none{color:#8fbf7a}
+.heroplan .hp-err{color:#d98a7a}
+.heroplan ul.hp-ord{list-style:none;padding-left:2px}
+.heroplan ul.hp-ord .n{color:#e0b45c;font-weight:700}
 .pending.bad{color:#ff8a7a;border-color:#8a3a30;background:rgba(255,120,100,.08)}
 .pending{margin:6px 0;padding:4px 8px;font-size:12px;color:#e0b45c;border:1px solid #7a5f2a;border-radius:3px;background:rgba(224,180,92,.08)}
 .paraline{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:6px 0;font-size:12px;line-height:17px;color:#c9bfa8}
@@ -756,6 +769,7 @@ h1{font-size:18px;font-weight:700;color:var(--title);margin:0 auto 12px;width:90
 .gaptag.narrow>span{font-size:8px;line-height:9px;padding:1px 2px}
 .gaptag em{font-style:normal} .gaptag em.d{color:#7d9a6a} .gaptag em.t{color:#a87a70} .gaptag em.ok{color:#9fd59f}
 .gaptag.ofgem>span{border-style:dashed}
+.gaptag.ordtag>span{border-color:#8a6a2a;color:#e9d9b0} .gaptag.ordtag em.n{color:#e0b45c}
 
 /* GitHub 판 조회 칸(35_account AcctLookup) */
 .acct-look{margin:10px 0 4px}
@@ -801,6 +815,11 @@ h1{font-size:18px;font-weight:700;color:var(--title);margin:0 auto 12px;width:90
 .nobake b { display: block; margin-bottom: 4px; }
 .verfoot { margin-top: 6px; opacity: .85; font-variant-numeric: tabular-nums; }
 .verfoot .bad { color: #e0a060; }
+/* 마법 부여로 돌린 줄(계정 조회 — 37_herotip mk 의 ench): 랭크 마름모 자리에 게임 원본 마법 부여 아이콘(12×11, kr.diablo3.blizzard.com/static/images/icons/enchant.gif — 2026-11-27 받음), 글자색은 랭크 그대로.
+   사용자 2026-11-26 01:21 "하는김에 마법부여 아이콘 원본 구해서 랭크 suffix 대신 넣어주자. 랭크 글자색은 그대로 두고." */
+.line.en .dia,.line.en .dia.util{background-image:url(icons/enchant.png)!important;background-size:12px 11px!important;width:12px!important}
+/* 홈을 돌렸다고 추론만 되는 장비(enchLv 3 — 증거 없음)는 아이콘을 흐리게. 사용자 2026-11-27 13:13 */
+.line.en.enq .dia{opacity:.4}
 
 </style>
 <style>
@@ -893,7 +912,7 @@ h1{font-size:18px;font-weight:700;color:var(--title);margin:0 auto 12px;width:90
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
-<script>const DATA_V = {"affixes.json": "6a2e3a4b41", "builds.json": "e8713a8c04", "cmp/fb_sanct_solo.json": "548ddfcdd6", "cmp/foth_solo.json": "dcd9126cad", "cmp/impale_sanct_solo.json": "4ab8b6fd05", "cmp/rai2_solo.json": "2a5afc2c53", "cmp/rai4h_solo.json": "412c17c74b", "cmp/rai4s_solo.json": "e8a7187526", "cmp/rai_sanct_solo.json": "4dc002f111", "cmp/ue_sanct_solo.json": "fc762ad270", "cmp/wol_sanct_solo.json": "77fdd32780", "cmp/zbarb2_sup_solo.json": "c19f40bff6", "cmp/zbarb2_sup~amulet_slot+main_hand_slot_solo.json": "cf5859c075", "cmp/zbarb2_sup~amulet_slot_solo.json": "8cac73af0b", "cmp/zbarb2_sup~main_hand_slot_solo.json": "6645034f15", "cmp/zbarb_sup_solo.json": "763d588672", "cmp/zbarb_sup~amulet_slot+main_hand_slot_solo.json": "810b298517", "cmp/zbarb_sup~amulet_slot_solo.json": "90099868fd", "cmp/zbarb_sup~main_hand_slot_solo.json": "9fcb810ba1", "cmp/zdh_sup_solo.json": "9a17adced0", "cmp/zdh_sup~amulet_slot_solo.json": "222185f197", "config.json": "76dbe5e78f", "db.json": "9418207c6d", "hero_icons.json": "2a4a6114e2", "items.json": "77b27d327b", "path.json": "c713d49988", "skills.json": "43bf8d4ab3", "slots.json": "7b5713e0b1", "upgrade.json": "67f5224908"}; const BAKE = {"now": {"build": {"impale_crimson": "ae06b2b88433a794", "impale_guardian": "3b41475166c4ed99", "ue_odyssey": "f7cfa88b71e5c019", "ue_dawn": "e739e1dcd629e6af", "ue_odyssey_g": "79c65702448573a3", "ue_dawn_g": "b4e3850e4259bfa1", "zdh_support": "1b9f8d3cbde1f25b", "zdh_clarity": "7f1c959e9df2550e", "zdh_eso": "3d9d5b2cde261460", "zdh_yang": "d4e36357ab32f64f", "impale_crimson_sa": "a249f871036e1176", "impale_guardian_sa": "76fc00e5f51fa2c9", "wol_lod": "c14ab60833c2a841", "wol_archew": "faf319ecbc2c8510", "wol_soj": "2bef34cb02ee6b0a", "wol_soj_archew": "9e182acea442bed9", "rai_crimson": "3d96682d24a3400c", "rai_guard": "462afbbd558ecafa", "rai4_salv": "e9bcf8a511b16766", "rai4_heal": "df9bf7bb7e0f158b", "rai2_salv": "b35d32cdfd9fe1e4", "rai_crimson_gp": "e62a2cfd5c0b1617", "rai_guard_gp": "db75505c19691ecb", "rai2_salv_gp": "0cad3ab082e86daa", "rai4_salv_gp": "ee296da7c436507a", "rai4_heal_gp": "2708ee65a7e6079d", "foth_aov": "6fb4e7f57f170286", "foth_g_ew_s": "db592a51f4490aa5", "foth_g_soj_f": "ba57e6fa833b4bb0", "foth_g_soj_s": "3d5f890e4158c63b", "foth_g_unity_f": "5f5c215f1014cae1", "foth_g_unity_s": "c10052fd50ed8f0e", "foth_g_rechel_f": "7377b87f6721e8c0", "foth_g_rechel_s": "e9a23ba42147b47f", "foth_a_ew_f": "a98a37e0955ee6ea", "foth_a_ew_s": "8b04d586782edd16", "foth_a_soj_f": "3c2dd21155b4561b", "foth_a_soj_s": "d9df88f72ecafb2e", "foth_a_unity_f": "d44d05b74bdf9ed7", "foth_a_unity_s": "84d58a2dbe7ed7a0", "foth_a_rechel_f": "839b6b39f6f1cbcf", "foth_a_rechel_s": "02a88b609b92a41e", "foth_w_ew_f": "d5ea511d569f25da", "foth_w_ew_s": "0afdffaae2cad90d", "foth_w_soj_f": "ee5042754b2102db", "foth_w_soj_s": "72535b3dd1cbf364", "foth_w_unity_f": "d238485e00c70571", "foth_w_unity_s": "c7522005975fd4c7", "foth_w_rechel_f": "65a976b98d87038e", "foth_w_rechel_s": "f4e296ac6dfb0630", "fb_guard": "48e657eb4d503295", "fb_g_ew": "8eede4a23e0b90a1", "fb_a_fr": "cddaa21fb2af9a35", "fb_a_ew": "f568109af0c8fd4a", "zbarb_support": "0e7963cd8d9a84d9", "zbarb2_support": "1daece26a4e57ccf", "zbarb_eso": "a5790e9a7d158f0f", "zbarb2_eso": "e314ae5ca34bc762"}, "prio": "f010120270c787b1", "bake": {"zdh_sup": "defb844d8ae19143", "zdh_sup~amulet_slot": "c743f85ec626ddb9", "impale_sanct": "f48eed7600aeed0d", "ue_sanct": "c69fa59588eda8dd", "wol_sanct": "38fdd54d851d4245", "rai4s": "fa9280494f8cdf25", "rai4h": "442fc3e9031c4f31", "rai_sanct": "14796a64d1b31824", "rai2": "6ae42a0944d74cfc", "foth": "525106a4f2b8f868", "fb_sanct": "fb6a827424d5f618", "zbarb_sup": "30e20aa360b9ffc6", "zbarb_sup~amulet_slot,main_hand_slot": "87589fd67e9e747c", "zbarb_sup~amulet_slot": "ca783e8df566c86c", "zbarb_sup~main_hand_slot": "8fdc3d90a3b4c090", "zbarb2_sup": "5aa9647758e75766", "zbarb2_sup~amulet_slot,main_hand_slot": "61d70da0f575b5fc", "zbarb2_sup~amulet_slot": "438a50406a338136", "zbarb2_sup~main_hand_slot": "da982ea5e8706120"}}, "baked": {"build": {"impale_crimson": "ae06b2b88433a794", "impale_guardian": "3b41475166c4ed99", "ue_odyssey": "f7cfa88b71e5c019", "ue_dawn": "e739e1dcd629e6af", "ue_odyssey_g": "79c65702448573a3", "ue_dawn_g": "b4e3850e4259bfa1", "zdh_support": "1b9f8d3cbde1f25b", "zdh_clarity": "7f1c959e9df2550e", "zdh_eso": "3d9d5b2cde261460", "zdh_yang": "d4e36357ab32f64f", "impale_crimson_sa": "a249f871036e1176", "impale_guardian_sa": "76fc00e5f51fa2c9", "wol_lod": "c14ab60833c2a841", "wol_archew": "faf319ecbc2c8510", "wol_soj": "2bef34cb02ee6b0a", "wol_soj_archew": "9e182acea442bed9", "rai_crimson": "3d96682d24a3400c", "rai_guard": "462afbbd558ecafa", "rai4_salv": "e9bcf8a511b16766", "rai4_heal": "df9bf7bb7e0f158b", "rai2_salv": "b35d32cdfd9fe1e4", "rai_crimson_gp": "e62a2cfd5c0b1617", "rai_guard_gp": "db75505c19691ecb", "rai2_salv_gp": "0cad3ab082e86daa", "rai4_salv_gp": "ee296da7c436507a", "rai4_heal_gp": "2708ee65a7e6079d", "foth_aov": "6fb4e7f57f170286", "foth_g_ew_s": "db592a51f4490aa5", "foth_g_soj_f": "ba57e6fa833b4bb0", "foth_g_soj_s": "3d5f890e4158c63b", "foth_g_unity_f": "5f5c215f1014cae1", "foth_g_unity_s": "c10052fd50ed8f0e", "foth_g_rechel_f": "7377b87f6721e8c0", "foth_g_rechel_s": "e9a23ba42147b47f", "foth_a_ew_f": "a98a37e0955ee6ea", "foth_a_ew_s": "8b04d586782edd16", "foth_a_soj_f": "3c2dd21155b4561b", "foth_a_soj_s": "d9df88f72ecafb2e", "foth_a_unity_f": "d44d05b74bdf9ed7", "foth_a_unity_s": "84d58a2dbe7ed7a0", "foth_a_rechel_f": "839b6b39f6f1cbcf", "foth_a_rechel_s": "02a88b609b92a41e", "foth_w_ew_f": "d5ea511d569f25da", "foth_w_ew_s": "0afdffaae2cad90d", "foth_w_soj_f": "ee5042754b2102db", "foth_w_soj_s": "72535b3dd1cbf364", "foth_w_unity_f": "d238485e00c70571", "foth_w_unity_s": "c7522005975fd4c7", "foth_w_rechel_f": "65a976b98d87038e", "foth_w_rechel_s": "f4e296ac6dfb0630", "fb_guard": "48e657eb4d503295", "fb_g_ew": "8eede4a23e0b90a1", "fb_a_fr": "cddaa21fb2af9a35", "fb_a_ew": "f568109af0c8fd4a", "zbarb_support": "0e7963cd8d9a84d9", "zbarb2_support": "1daece26a4e57ccf", "zbarb_eso": "a5790e9a7d158f0f", "zbarb2_eso": "e314ae5ca34bc762"}, "prio": "f010120270c787b1", "bake": {"zdh_sup": "defb844d8ae19143", "zdh_sup~amulet_slot": "c743f85ec626ddb9", "impale_sanct": "f48eed7600aeed0d", "ue_sanct": "c69fa59588eda8dd", "wol_sanct": "38fdd54d851d4245", "rai4s": "fa9280494f8cdf25", "rai4h": "442fc3e9031c4f31", "rai_sanct": "14796a64d1b31824", "rai2": "6ae42a0944d74cfc", "foth": "525106a4f2b8f868", "fb_sanct": "fb6a827424d5f618", "zbarb_sup": "30e20aa360b9ffc6", "zbarb_sup~amulet_slot,main_hand_slot": "87589fd67e9e747c", "zbarb_sup~amulet_slot": "ca783e8df566c86c", "zbarb_sup~main_hand_slot": "8fdc3d90a3b4c090", "zbarb2_sup": "5aa9647758e75766", "zbarb2_sup~amulet_slot,main_hand_slot": "61d70da0f575b5fc", "zbarb2_sup~amulet_slot": "438a50406a338136", "zbarb2_sup~main_hand_slot": "da982ea5e8706120"}, "at": {"build": {"impale_crimson": "2026-11-26 01:26", "impale_guardian": "2026-11-26 01:26", "ue_odyssey": "2026-11-26 01:26", "ue_dawn": "2026-11-26 01:26", "ue_odyssey_g": "2026-11-26 01:26", "ue_dawn_g": "2026-11-26 01:26", "zdh_support": "2026-11-26 01:26", "zdh_clarity": "2026-11-26 01:26", "zdh_eso": "2026-11-26 01:26", "zdh_yang": "2026-11-26 01:26", "impale_crimson_sa": "2026-11-26 01:26", "impale_guardian_sa": "2026-11-26 01:26", "wol_lod": "2026-11-26 01:26", "wol_archew": "2026-11-26 01:26", "wol_soj": "2026-11-26 01:26", "wol_soj_archew": "2026-11-26 01:26", "rai_crimson": "2026-11-26 01:26", "rai_guard": "2026-11-26 01:26", "rai4_salv": "2026-11-26 01:26", "rai4_heal": "2026-11-26 01:26", "rai2_salv": "2026-11-26 01:26", "rai_crimson_gp": "2026-11-26 01:26", "rai_guard_gp": "2026-11-26 01:26", "rai2_salv_gp": "2026-11-26 01:26", "rai4_salv_gp": "2026-11-26 01:26", "rai4_heal_gp": "2026-11-26 01:26", "foth_aov": "2026-11-26 01:26", "foth_g_ew_s": "2026-11-26 01:26", "foth_g_soj_f": "2026-11-26 01:26", "foth_g_soj_s": "2026-11-26 01:26", "foth_g_unity_f": "2026-11-26 01:26", "foth_g_unity_s": "2026-11-26 01:26", "foth_g_rechel_f": "2026-11-26 01:26", "foth_g_rechel_s": "2026-11-26 01:26", "foth_a_ew_f": "2026-11-26 01:26", "foth_a_ew_s": "2026-11-26 01:26", "foth_a_soj_f": "2026-11-26 01:26", "foth_a_soj_s": "2026-11-26 01:26", "foth_a_unity_f": "2026-11-26 01:26", "foth_a_unity_s": "2026-11-26 01:26", "foth_a_rechel_f": "2026-11-26 01:26", "foth_a_rechel_s": "2026-11-26 01:26", "foth_w_ew_f": "2026-11-26 01:26", "foth_w_ew_s": "2026-11-26 01:26", "foth_w_soj_f": "2026-11-26 01:26", "foth_w_soj_s": "2026-11-26 01:26", "foth_w_unity_f": "2026-11-26 01:26", "foth_w_unity_s": "2026-11-26 01:26", "foth_w_rechel_f": "2026-11-26 01:26", "foth_w_rechel_s": "2026-11-26 01:26", "fb_guard": "2026-11-26 01:26", "fb_g_ew": "2026-11-26 01:26", "fb_a_fr": "2026-11-26 01:26", "fb_a_ew": "2026-11-26 01:26", "zbarb_support": "2026-11-26 01:26", "zbarb2_support": "2026-11-26 01:26", "zbarb_eso": "2026-11-26 01:26", "zbarb2_eso": "2026-11-26 01:26"}, "bake": {"zdh_sup": "2026-11-26 01:26", "zdh_sup~amulet_slot": "2026-11-26 01:26", "impale_sanct": "2026-11-26 01:26", "ue_sanct": "2026-11-26 01:26", "wol_sanct": "2026-11-26 01:26", "rai4s": "2026-11-26 01:26", "rai4h": "2026-11-26 01:26", "rai_sanct": "2026-11-26 01:26", "rai2": "2026-11-26 01:26", "foth": "2026-11-26 01:26", "fb_sanct": "2026-11-26 01:26", "zbarb_sup": "2026-11-26 01:26", "zbarb_sup~amulet_slot,main_hand_slot": "2026-11-26 01:26", "zbarb_sup~amulet_slot": "2026-11-26 01:26", "zbarb_sup~main_hand_slot": "2026-11-26 01:26", "zbarb2_sup": "2026-11-26 01:26", "zbarb2_sup~amulet_slot,main_hand_slot": "2026-11-26 01:26", "zbarb2_sup~amulet_slot": "2026-11-26 01:26", "zbarb2_sup~main_hand_slot": "2026-11-26 01:26"}, "prio": "2026-11-26 01:26"}}}; const PAGE_V = {"built": "2026-11-27 12:28", "rev": "a880814"};</script>
+<script>const DATA_V = {"affixes.json": "6a2e3a4b41", "builds.json": "bcaf7cb7c6", "cmp/fb_sanct_solo.json": "548ddfcdd6", "cmp/foth_solo.json": "dcd9126cad", "cmp/impale_sanct_solo.json": "4ab8b6fd05", "cmp/rai2_solo.json": "2a5afc2c53", "cmp/rai4h_solo.json": "412c17c74b", "cmp/rai4s_solo.json": "e8a7187526", "cmp/rai_sanct_solo.json": "4dc002f111", "cmp/ue_sanct_solo.json": "fc762ad270", "cmp/wol_sanct_solo.json": "77fdd32780", "cmp/zbarb2_sup_solo.json": "c19f40bff6", "cmp/zbarb2_sup~amulet_slot+main_hand_slot_solo.json": "cf5859c075", "cmp/zbarb2_sup~amulet_slot_solo.json": "8cac73af0b", "cmp/zbarb2_sup~main_hand_slot_solo.json": "6645034f15", "cmp/zbarb_sup_solo.json": "763d588672", "cmp/zbarb_sup~amulet_slot+main_hand_slot_solo.json": "810b298517", "cmp/zbarb_sup~amulet_slot_solo.json": "90099868fd", "cmp/zbarb_sup~main_hand_slot_solo.json": "9fcb810ba1", "cmp/zdh_sup_solo.json": "9a17adced0", "cmp/zdh_sup~amulet_slot_solo.json": "222185f197", "config.json": "6302013435", "db.json": "7dec6fefd8", "hero_icons.json": "2a4a6114e2", "item_must.json": "d5dbea1efe", "items.json": "77b27d327b", "leg_gem_rank.json": "7fe331289c", "path.json": "b532db856b", "skills.json": "43bf8d4ab3", "slots.json": "7b5713e0b1", "upgrade.json": "67f5224908"}; const BAKE = {"now": {"build": {"impale_crimson": "1496b59449b3e58c", "impale_guardian": "de5a2d0b967ebaf3", "ue_odyssey": "a9e0727cce8e4ebf", "ue_dawn": "91e85c105298b2ba", "ue_odyssey_g": "a0dc52413b0ba113", "ue_dawn_g": "c4d6fd6ce4254441", "zdh_support": "d0d724203a24dc90", "zdh_clarity": "b48f3366e2c43114", "zdh_eso": "0d47b1ab965ad3ef", "zdh_yang": "e216736f83ddab4f", "impale_crimson_sa": "8f41b863aea33fa1", "impale_guardian_sa": "5dddd3e049f18647", "wol_lod": "aca651d90de91b38", "wol_archew": "ae184c8b9f4f0262", "wol_soj": "1e6b20824ab40cb0", "wol_soj_archew": "0476b75a723219d8", "rai_crimson": "b22ef6c76dfe238a", "rai_guard": "7c4a201a1a0430df", "rai4_salv": "4c20da4cb5528ec6", "rai4_heal": "ad99ca3bac4aef63", "rai2_salv": "f0a05fce79d26f1b", "rai_crimson_gp": "9620a2f6a47ce02d", "rai_guard_gp": "b800a924d131ad45", "rai2_salv_gp": "5fe7e5e1817de273", "rai4_salv_gp": "fbc42e9f843427da", "rai4_heal_gp": "914a1d638e8c4121", "foth_aov": "9df947814ec42ae0", "foth_g_ew_s": "6a3173b50fb3cbe8", "foth_g_soj_f": "81d1e30ed8419a8a", "foth_g_soj_s": "9ded5877f69e0389", "foth_g_unity_f": "4cd42596d912e26a", "foth_g_unity_s": "c46275135eb7fbdf", "foth_g_rechel_f": "647923c1ebd99800", "foth_g_rechel_s": "ef4fcc5bfcc10a1b", "foth_a_ew_f": "0b11bcd6473bebe5", "foth_a_ew_s": "17acfae3fc977ad0", "foth_a_soj_f": "782d4b1ae910eae7", "foth_a_soj_s": "4fcf189f7f98e187", "foth_a_unity_f": "252fdb63671ecd0b", "foth_a_unity_s": "95d50ff3e6216d4a", "foth_a_rechel_f": "dbc2485060ea12ac", "foth_a_rechel_s": "3becb4a06ac583c3", "foth_w_ew_f": "fcfdb92e741e86fd", "foth_w_ew_s": "741ed86b34145d3c", "foth_w_soj_f": "1353c0f13c83856b", "foth_w_soj_s": "f3aff4884b393b5e", "foth_w_unity_f": "642394d3a7885169", "foth_w_unity_s": "1822f13a3e2df2fe", "foth_w_rechel_f": "21d422e165020079", "foth_w_rechel_s": "5f9fd6cafcb25073", "fb_guard": "190c7606081d492b", "fb_g_ew": "5b0f9b77482a05cf", "fb_a_fr": "730a02fcaa2ee278", "fb_a_ew": "66dac16ae36dc4ec", "zbarb_support": "bee7310b4228941e", "zbarb2_support": "bc9ca7eb977359f3", "zbarb_eso": "62e9158651d87bba", "zbarb2_eso": "a9242e772e99f5b8"}, "prio": "9facf66d8da3abd5", "bake": {"zdh_sup": "44251da8cca25cb0", "zdh_sup~amulet_slot": "170150e7d7873d7b", "impale_sanct": "d5e54de5c6caefe6", "ue_sanct": "ac783f641b5e8fdb", "wol_sanct": "9e59bf9b49b527a7", "rai4s": "5b492cfa568ee090", "rai4h": "186ba78e7ed34ea8", "rai_sanct": "e9423dad79228268", "rai2": "7fc9acc5018044c3", "foth": "5e64fe79eb8378ba", "fb_sanct": "f8e8c145a94b661c", "zbarb_sup": "e36293f3908ae6ee", "zbarb_sup~amulet_slot,main_hand_slot": "9c89edefa8448096", "zbarb_sup~amulet_slot": "2d90b082720880f5", "zbarb_sup~main_hand_slot": "79a0282f32bbdf62", "zbarb2_sup": "e13e52db1244a924", "zbarb2_sup~amulet_slot,main_hand_slot": "059d1a542284cbfc", "zbarb2_sup~amulet_slot": "4ad2a3a0de7d9011", "zbarb2_sup~main_hand_slot": "a014f0240ed5459a"}}, "baked": {"build": {"impale_crimson": "1496b59449b3e58c", "impale_guardian": "de5a2d0b967ebaf3", "ue_odyssey": "a9e0727cce8e4ebf", "ue_dawn": "91e85c105298b2ba", "ue_odyssey_g": "a0dc52413b0ba113", "ue_dawn_g": "c4d6fd6ce4254441", "zdh_support": "d0d724203a24dc90", "zdh_clarity": "b48f3366e2c43114", "zdh_eso": "0d47b1ab965ad3ef", "zdh_yang": "e216736f83ddab4f", "impale_crimson_sa": "8f41b863aea33fa1", "impale_guardian_sa": "5dddd3e049f18647", "wol_lod": "aca651d90de91b38", "wol_archew": "ae184c8b9f4f0262", "wol_soj": "1e6b20824ab40cb0", "wol_soj_archew": "0476b75a723219d8", "rai_crimson": "b22ef6c76dfe238a", "rai_guard": "7c4a201a1a0430df", "rai4_salv": "4c20da4cb5528ec6", "rai4_heal": "ad99ca3bac4aef63", "rai2_salv": "f0a05fce79d26f1b", "rai_crimson_gp": "9620a2f6a47ce02d", "rai_guard_gp": "b800a924d131ad45", "rai2_salv_gp": "5fe7e5e1817de273", "rai4_salv_gp": "fbc42e9f843427da", "rai4_heal_gp": "914a1d638e8c4121", "foth_aov": "9df947814ec42ae0", "foth_g_ew_s": "6a3173b50fb3cbe8", "foth_g_soj_f": "81d1e30ed8419a8a", "foth_g_soj_s": "9ded5877f69e0389", "foth_g_unity_f": "4cd42596d912e26a", "foth_g_unity_s": "c46275135eb7fbdf", "foth_g_rechel_f": "647923c1ebd99800", "foth_g_rechel_s": "ef4fcc5bfcc10a1b", "foth_a_ew_f": "0b11bcd6473bebe5", "foth_a_ew_s": "17acfae3fc977ad0", "foth_a_soj_f": "782d4b1ae910eae7", "foth_a_soj_s": "4fcf189f7f98e187", "foth_a_unity_f": "252fdb63671ecd0b", "foth_a_unity_s": "95d50ff3e6216d4a", "foth_a_rechel_f": "dbc2485060ea12ac", "foth_a_rechel_s": "3becb4a06ac583c3", "foth_w_ew_f": "fcfdb92e741e86fd", "foth_w_ew_s": "741ed86b34145d3c", "foth_w_soj_f": "1353c0f13c83856b", "foth_w_soj_s": "f3aff4884b393b5e", "foth_w_unity_f": "642394d3a7885169", "foth_w_unity_s": "1822f13a3e2df2fe", "foth_w_rechel_f": "21d422e165020079", "foth_w_rechel_s": "5f9fd6cafcb25073", "fb_guard": "190c7606081d492b", "fb_g_ew": "5b0f9b77482a05cf", "fb_a_fr": "730a02fcaa2ee278", "fb_a_ew": "66dac16ae36dc4ec", "zbarb_support": "bee7310b4228941e", "zbarb2_support": "bc9ca7eb977359f3", "zbarb_eso": "62e9158651d87bba", "zbarb2_eso": "a9242e772e99f5b8"}, "prio": "9facf66d8da3abd5", "bake": {"zdh_sup": "44251da8cca25cb0", "zdh_sup~amulet_slot": "170150e7d7873d7b", "impale_sanct": "d5e54de5c6caefe6", "ue_sanct": "ac783f641b5e8fdb", "wol_sanct": "9e59bf9b49b527a7", "rai4s": "5b492cfa568ee090", "rai4h": "186ba78e7ed34ea8", "rai_sanct": "e9423dad79228268", "rai2": "7fc9acc5018044c3", "foth": "5e64fe79eb8378ba", "fb_sanct": "f8e8c145a94b661c", "zbarb_sup": "e36293f3908ae6ee", "zbarb_sup~amulet_slot,main_hand_slot": "9c89edefa8448096", "zbarb_sup~amulet_slot": "2d90b082720880f5", "zbarb_sup~main_hand_slot": "79a0282f32bbdf62", "zbarb2_sup": "e13e52db1244a924", "zbarb2_sup~amulet_slot,main_hand_slot": "059d1a542284cbfc", "zbarb2_sup~amulet_slot": "4ad2a3a0de7d9011", "zbarb2_sup~main_hand_slot": "a014f0240ed5459a"}, "at": {"build": {"impale_crimson": "2026-11-29 02:30", "impale_guardian": "2026-11-29 02:30", "ue_odyssey": "2026-11-29 02:30", "ue_dawn": "2026-11-29 02:30", "ue_odyssey_g": "2026-11-29 02:30", "ue_dawn_g": "2026-11-29 02:30", "zdh_support": "2026-11-29 02:30", "zdh_clarity": "2026-11-29 02:30", "zdh_eso": "2026-11-29 02:30", "zdh_yang": "2026-11-29 02:30", "impale_crimson_sa": "2026-11-29 02:30", "impale_guardian_sa": "2026-11-29 02:30", "wol_lod": "2026-11-29 02:30", "wol_archew": "2026-11-29 02:30", "wol_soj": "2026-11-29 02:30", "wol_soj_archew": "2026-11-29 02:30", "rai_crimson": "2026-11-29 02:30", "rai_guard": "2026-11-29 02:30", "rai4_salv": "2026-11-29 02:30", "rai4_heal": "2026-11-29 02:30", "rai2_salv": "2026-11-29 02:30", "rai_crimson_gp": "2026-11-29 02:30", "rai_guard_gp": "2026-11-29 02:30", "rai2_salv_gp": "2026-11-29 02:30", "rai4_salv_gp": "2026-11-29 02:30", "rai4_heal_gp": "2026-11-29 02:30", "foth_aov": "2026-11-29 02:30", "foth_g_ew_s": "2026-11-29 02:30", "foth_g_soj_f": "2026-11-29 02:30", "foth_g_soj_s": "2026-11-29 02:30", "foth_g_unity_f": "2026-11-29 02:30", "foth_g_unity_s": "2026-11-29 02:30", "foth_g_rechel_f": "2026-11-29 02:30", "foth_g_rechel_s": "2026-11-29 02:30", "foth_a_ew_f": "2026-11-29 02:30", "foth_a_ew_s": "2026-11-29 02:30", "foth_a_soj_f": "2026-11-29 02:30", "foth_a_soj_s": "2026-11-29 02:30", "foth_a_unity_f": "2026-11-29 02:30", "foth_a_unity_s": "2026-11-29 02:30", "foth_a_rechel_f": "2026-11-29 02:30", "foth_a_rechel_s": "2026-11-29 02:30", "foth_w_ew_f": "2026-11-29 02:30", "foth_w_ew_s": "2026-11-29 02:30", "foth_w_soj_f": "2026-11-29 02:30", "foth_w_soj_s": "2026-11-29 02:30", "foth_w_unity_f": "2026-11-29 02:30", "foth_w_unity_s": "2026-11-29 02:30", "foth_w_rechel_f": "2026-11-29 02:30", "foth_w_rechel_s": "2026-11-29 02:30", "fb_guard": "2026-11-29 02:30", "fb_g_ew": "2026-11-29 02:30", "fb_a_fr": "2026-11-29 02:30", "fb_a_ew": "2026-11-29 02:30", "zbarb_support": "2026-11-29 02:30", "zbarb2_support": "2026-11-29 02:30", "zbarb_eso": "2026-11-29 02:30", "zbarb2_eso": "2026-11-29 02:30"}, "bake": {"zdh_sup": "2026-11-29 02:30", "zdh_sup~amulet_slot": "2026-11-29 02:30", "impale_sanct": "2026-11-29 02:30", "ue_sanct": "2026-11-29 02:30", "wol_sanct": "2026-11-29 02:30", "rai4s": "2026-11-29 02:30", "rai4h": "2026-11-29 02:30", "rai_sanct": "2026-11-29 02:30", "rai2": "2026-11-29 02:30", "foth": "2026-11-29 03:24", "fb_sanct": "2026-11-29 02:30", "zbarb_sup": "2026-11-29 02:30", "zbarb_sup~amulet_slot,main_hand_slot": "2026-11-29 02:30", "zbarb_sup~amulet_slot": "2026-11-29 02:30", "zbarb_sup~main_hand_slot": "2026-11-29 02:30", "zbarb2_sup": "2026-11-29 02:30", "zbarb2_sup~amulet_slot,main_hand_slot": "2026-11-29 02:30", "zbarb2_sup~amulet_slot": "2026-11-29 02:30", "zbarb2_sup~main_hand_slot": "2026-11-29 02:30"}, "prio": "2026-11-29 02:30"}}}; const PAGE_V = {"built": "2026-11-29 03:32", "rev": "df2c669+"};</script>
 <script id="model-src">
 /* ============================================================================================
    src/model — 순수 계산(React 없음). 파일 번호 순으로 이어 붙여 <script id="model-src"> 하나가 된다(build.py).
@@ -1280,7 +1299,9 @@ function mrdrAdd(a, v){ const x = -Math.log(1 - v/100); if (a.mrM <= a.mrR) a.mr
 /* mG·rG = 직업 규칙이 주는 근접·투사체 감소(수호자의 위기 2세트: 장비 기본 활력 1000당 근접 1%, 주능력치 1000당 투사체 1% — gen/effects.py set/guardian/2).
    장비 옵션과 같은 종류끼리 곱: 근접 = 1 − e^(−mM)(1 − mG), 원거리 = 1 − e^(−mR)(1 − rG). 2026-11-20 고침: 전에는 근접 몫 0.5 비중의 일반 받는 피해 감소로 넣었음 */
 function mrTaken(mM, mR, mG, rG){ return 1 - ((1 - Math.exp(-mM) * (1 - (mG || 0))) + (1 - Math.exp(-mR) * (1 - (rG || 0)))) * D.config.model.defAvg; }
-function guardianMR(a, S){ return {mG: a.itemVit/1000*S.guardians_jeopardy.meleeDrPer1000Vit, rG: a.itemDex/1000*S.guardians_jeopardy.rangedDrPer1000Dex}; }
+/* 칼데산 능력치는 '장비 기본 능력치'가 아님 — 사용자 2026-11-28 01:58 "수호자는 칼데산을 안쳐줘. 근접 투사체 피해도 마찬가지." 추천 세팅은 칼데산이 능력치 풀이라 원래 안 들어감.
+   실제 장비(계정 조회·순위표 — tools/tough_calc.js)는 칼데산이 장비 글에 있어 itemVit·itemDex 에 들어가므로 그 몫(a.calVit·a.calDex)을 뺌 */
+function guardianMR(a, S){ return {mG: (a.itemVit + (a.gemVit || 0) - (a.calVit || 0))/1000*S.guardians_jeopardy.meleeDrPer1000Vit, rG: (a.itemDex + (a.gemDex || 0) - (a.calDex || 0))/1000*S.guardians_jeopardy.rangedDrPer1000Dex}; }   // gemVit·gemDex = 갑옷·바지 보석 몫(statsFromAcc 가 채움 — 그 주석)
 /* MILP 값 표용: 종류 모르는 옵션 합 S 를 한 개 값 x(세팅 옵션은 전부 최대치 7% — gen/affixes.py mrdr)로 나눠 개수를 세고 반씩 나눔(mrdrAdd 와 같은 결과) */
 function mrSplitOfSum(S, x){ if (!(S > 1e-12)) return {mM: 0, mR: 0}; const k = Math.max(1, Math.round(S / x)), p = S / k, h = Math.ceil(k / 2); return {mM: -h * Math.log(1 - p), mR: -(k - h) * Math.log(1 - p)}; }
 function mrTakenOfSum(S, x){ const s = mrSplitOfSum(S, x); return mrTaken(s.mM, s.mR); }
@@ -1381,6 +1402,9 @@ function buildCache(build){
   BUILD_CACHE.set(build, c); return c; }
 const NO_SEL = [];
 function slotOps(c, build, key, selK, rrK, secOffK, ov){
+  /* 영웅 장비 갈래(2026-11-27, TODO O3 — tools/tough_calc.js heroModel): 그 칸의 후보(selK = 후보 표식)를 더하는 연산을 영웅 쪽이 줌. 연산 꼴 ["@fn", f] 는 applyOps 가 f(합산표)로 부름.
+     까닭: 계정 조회의 "지금 바꿀 것"을 풀이기로 풀 때, 풀이기가 장비를 화면의 지금 수치(tough_calc.calc)와 같은 코드로 읽어야 답이 맞음. 추천 세팅(build.hero 없음)은 그대로 */
+  if (build.hero) return build.hero.ops(key, selK);
   if (ov) { const slotId = itemOf(build.slots[key]).slot, ok = skillOkOf(D.slotDefs[slotId], build), val = aid => ov[aid] != null ? ov[aid] : affixMax(aid, build.slots[key].item), out = [];   // 수치 덮어쓰기(valOverride — 획득 비교·기준점): 기억하지 않음
     eachSlotAffix(build, key, selK, asList(rrK), secOffK, (aid, n) => { const g = D.affixes[aid].group; if (g === "single_resist") out.push(["all_resist", val(aid) * resOneK(build, aid), slotId, n, ok]); else if (g === "softcc") out.push([g, softK(aid, val(aid)), slotId, n, ok]); else out.push([g, val(aid), slotId, n, ok]); });
     return out; }
@@ -1390,7 +1414,7 @@ function slotOps(c, build, key, selK, rrK, secOffK, ov){
   const slotId = itemOf(build.slots[key]).slot, rid = build.slots[key].item, ok = skillOkOf(D.slotDefs[slotId], build); ops = [];
   eachSlotAffix(build, key, selK, asList(rrK), secOffK, (aid, n) => { const g = D.affixes[aid].group; if (g === "single_resist") ops.push(["all_resist", affixMax(aid, rid) * resOneK(build, aid), slotId, n, ok]); else if (g === "softcc") ops.push([g, softK(aid, affixMax(aid, rid)), slotId, n, ok]); else ops.push([g, affixMax(aid, rid), slotId, n, ok]); });   // 단일 저항은 모든 저항 환산값으로
   bySel.set(rk, ops); return ops; }
-function applyOps(a, ops){ for (let i = 0; i < ops.length; i++) { const o = ops[i]; addGroup(a, o[0], o[1], o[2], o[3], o[4]); } }
+function applyOps(a, ops){ for (let i = 0; i < ops.length; i++) { const o = ops[i]; if (o[0] === "@fn") o[1](a); else addGroup(a, o[0], o[1], o[2], o[3], o[4]); } }   // "@fn" = 영웅 장비 갈래(slotOps 주석)
 const ovOf = (opts, key) => { const o = opts.valOverride && opts.valOverride[key]; if (!o) return null; for (const k in o) return o; return null; };   // 덮어쓸 수치가 있는 부위만
 function accumulateFast(sel, build, opts, rr, c){
   const a = newAcc(), last = c.last || (c.last = {});
@@ -1416,7 +1440,8 @@ const HEAL_SEC = 1.5;   // 회복을 강인함(생명력)으로 칠 때 몇 초�
 const SET_REGEN = [{set: "captain_crimsons_trimmings", n: 2, life_regen: 6000}];
 const setRegen = sets => SET_REGEN.reduce((s, r) => s + ((sets[r.set] || 0) >= r.n ? r.life_regen : 0), 0);
 function computeStats(sel, build, opts, rr, light){ rr = rr || {};
-  if (light && !FAST_OFF.on) { const f = fastLight(sel, build, opts, rr); if (f) return f; }   // 빠른 평가(29_fast.js, 결과 비트 단위로 같음)
+  if (build.optsBase) opts = {...build.optsBase, ...opts};   // 영웅 장비 갈래(slotOps 주석): 화면의 지금 수치와 같은 계산 옵션(한 방 기준·기준점용 꼬맹이·칼데산은 장비 능력치로·무기 공격력 덮어쓰기)을 바탕에 깖
+  if (light && !FAST_OFF.on && !build.hero) { const f = fastLight(sel, build, opts, rr); if (f) return f; }   // 빠른 평가(29_fast.js, 결과 비트 단위로 같음)
   const a = accumulateFast(sel, build, opts, rr, buildCache(build));   // 수치 덮어쓰기(valOverride)도 같은 경로(2026-11-20 — 전에는 accumulateRef. 결과 비트 단위로 같음, tools/fast_check.js)
   return statsFromAcc(a, build, opts, rr, light); }
 /* 한 방 강인함에만 들어가는 효과(세팅의 기술·패시브·전설 보석·직업에서 읽음) → {armorK, resK, lifePct, elite, dr: [[이름, 감소]]}. 수치·근거는 gen/common.py model.oneShot */
@@ -1442,11 +1467,15 @@ function statsFromAcc(a, build, opts, rr, light){ rr = rr || {};
   const gem = (kind, list) => { const id = og && og[kind]; if (id === undefined) return list[0]; for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return list[0]; };
   const gH = gem("head", G.options.head), gA = gem("armor", G.options.armor), gW = gem("weapon", G.options.weapon);
   const nH = Math.min(1, a.sockets.head||0), nA = (a.sockets.chest||0) + (a.sockets.pants||0);
-  /* 보석·정복자·칼데산 능력치는 '장비 기본 능력치'가 아님 → 세트의 장비 능력치 배율(statMult, 수호자 3세트)을 받지 않음. */
+  /* 정복자·칼데산 능력치는 '장비 기본 능력치'가 아님 → 세트의 장비 능력치 배율(statMult, 수호자 3세트)을 받지 않음.
+     갑옷·바지에 낀 보석의 주능력치·활력은 장비 기본 능력치로 침(2026-11-28 — 그전에는 안 쳤음): 수호자 3세트(100% 추가)의 배율을 받고, 2세트(1000당 근접·투사체 1%)에도 들어감(gemDex·gemVit → guardianMR).
+     사용자 2026-11-28 11:01 "모두 치는게 맞는것 같아." 근거: 세트 문구는 2·3세트 모두 "base … from equipped items"(diablo.fandom.com/wiki/Guardian's_Jeopardy),
+     블리자드 포럼 us.forums.blizzard.com/en/d3/t/guardians-jeopardy-not-doubling-caldesanns-properly/53413 — 갑옷 칸 보석은 기본 능력치에 들어간다는 글(에메랄드 280 × 5), 칼데산은 추가 능력치라 안 들어감. */
   // 능력치
   const PS = paragonSplitCached(opts, build, c), pg = M.paragon;
-  const dex = B.main_stat + PS.dexPts*pg.dexPerPoint + a.itemDex*SB.statMult + nA*(gA.main_stat||0);
-  const vit = B.vitality + PS.vitPts*(pg.vitPerPoint||5) + a.itemVit*SB.statMult + nA*(gA.vitality||0);
+  a.gemDex = nA*(gA.main_stat||0); a.gemVit = nA*(gA.vitality||0);   // 규칙(RULE.apply → guardianMR)이 읽음
+  const dex = B.main_stat + PS.dexPts*pg.dexPerPoint + (a.itemDex + a.gemDex)*SB.statMult;
+  const vit = B.vitality + PS.vitPts*(pg.vitPerPoint||5) + (a.itemVit + a.gemVit)*SB.statMult;
   /* 재감·자감은 곱으로 누적: 1 − Π(1−x). 근거: maxroll cooldown-and-resource-cost-reduction-mechanics. */
   // 재감·자감
   const cdrs = a.cooldown_reduction.slice(); if (nH && gH.cooldown_reduction) cdrs.push(gH.cooldown_reduction); cdrs.push(...SB.cooldown_reduction);
@@ -1467,7 +1496,7 @@ function statsFromAcc(a, build, opts, rr, light){ rr = rr || {};
     /* 무기 '피해 +%' 는 그 무기 자체의 공격력(기본 + 무기 공격력 옵션 + 무기 홈 루비)에만 곱하고, 장신구·보조 장비의 '피해 +N~M'(a.dmgAvg)은 그 뒤에 더함.
        2026-11-19 고침 — 전에는 장신구 피해까지 괄호 안에 넣어 무기 피해 10% 가 늘 공격력 10% 였음. 사용자 "근데 반지에 피해달렸는데 무기 피해10%가 어떻게 딜 10%야?"
        근거: us.forums.blizzard.com/en/d3/t/comprehensive-damage-guide-a-modern-dhs-perspective/25426 4.4 — 장신구 피해는 "added to your weapon's damage range after modifying the weapon with any % modifiers"(예: 양의 활 +8% → 그 뒤 자제 +105~187) */
-    W += (wBase + (wOff || !wF ? 0 : (wov != null ? wov : affixMax(wId, wItem.id))) + (gW.dmgAvg||0)) * (1 + (a.dmgpBy[wk]||0)) / nW;
+    W += (wBase + (a.wdmgBy && a.wdmgBy[wk] != null ? a.wdmgBy[wk] /* 영웅 장비 갈래(slotOps 주석): 그 칸의 후보가 정한 무기 공격력 값(실제 굴림 / 마법 부여로 최대) — tools/tough_calc.js heroModel */ : (wOff || !wF ? 0 : (wov != null ? wov : affixMax(wId, wItem.id)))) + (gW.dmgAvg||0)) * (1 + (a.dmgpBy[wk]||0)) / nW;
     apsBase += nW > 1 ? nW / (D.config.weaponBaseAps[wItem.type] * (1 + (a.iasBy[wk]||0))) : D.config.weaponBaseAps[wItem.type] * (1 + (a.iasBy[wk]||0)); }
   /* 쌍수: 무기를 번갈아 치므로 기본 공속은 조화 평균 nW ÷ Σ(1 ÷ 무기 공속) — d3planner(aps = 2 ÷ (1/주 + 1/보조)). 피해 W 는 한 번 칠 때의 평균 그대로.
      쌍수면 위 줄이 Σ(nW ÷ 공속)을 모으고 여기서 뒤집음(무기 하나면 그 무기 공속 그대로 — 소수점 결과도 전과 같게). 사용자 2026-11-19 "쌍수 공속 평균도 조화 평균으로 두고." 이전: 산술 평균 */
@@ -1732,21 +1761,25 @@ function MONK_RAIMENT({build, CM, a, sets, apsBase, iasG, cdrTotal, rcrTotal}){
   return {rate: apsGen * (1 + u), dmgMult, ew, dr, dodge: (agility ? [CM.selfBuff.agilityDodge] : []).concat(U.rune("monk/skill/dashing-strike", "c") ? [CM.selfBuff.dashDodge] : [], pas.includes("monk/passive/the-guardians-path") ? [R.guardiansPathDodge] : []), move_speed: 0,   // 진격타 날랜 몸놀림 회피 40% 상시(일천 4세트 — model.py selfBuff)
     armorMult: 1, toughMult: 1, mG: GM ? GM.mG : 0, rG: GM ? GM.rG : 0, extra: {apsGen, fdUptime: u}}; }
 /* 종수도의 더하는 공속 중 기술 칸에서 오는 몫(2026-11-25): 주도권 +30%(상시 — 일천 식과 같은 규칙. 그 전엔 일천 식에만 있고 종수도 식에 없었음 — 표본 종수도 59명 중 54명이 듦),
-   진격타 광채 +15%(해탈 유지 중일 때). 풀이 식(tools/milp/form_wol.js)도 이 함수를 부름 — 두 곳의 값이 갈라지지 않게 */
-function monkWolIas(build, CM, up){ const U = skillUse(build);
-  return (U.pas("monk/passive/seize-the-initiative") ? CM.raiment.seizeIas : 0) + (up && U.rune("monk/skill/dashing-strike", "e") ? CM.selfBuff.dashAttackSpeed : 0); }
+   진격타 광채 +15% × 버프 유지 비율. 풀이 식(tools/milp/form_wol.js)도 이 함수를 부름 — 두 곳의 값이 갈라지지 않게 */
+/* dashUp = 진격타 버프가 유지되는 시간 비율(0~1, MONK_WOL 의 uD — true 는 1). 풀이 식은 1 을 넘김: 종수도는 황도궁을 재감 44% 로 쳐서 총 재감 10% 이상이면 1 인데 기본 재감만으로 넘음 */
+function monkWolIas(build, CM, dashUp){ const U = skillUse(build), uD = dashUp === true ? 1 : (dashUp || 0);
+  return (U.pas("monk/passive/seize-the-initiative") ? CM.raiment.seizeIas : 0) + (U.rune("monk/skill/dashing-strike", "e") ? CM.selfBuff.dashAttackSpeed * uD : 0); }
 function MONK_WOL({build, CM, aps, apsBase, iasG, cdrTotal}){
   const has = id => wears(build, id), T = CM.tough, E = CM.epiphany;
   // 변형마다 다른 강인함 아이템(사용자 2026-11-08): 돌덩이 팔목 장갑 = 방어도 +250%(5중첩 상시), 성자 아츄 = 생명력 +150%(보호막), 화합 = 받는 피해 50% 감소
   const dr = has(ITEM_ID.unity) ? [T.unityDR] : [], armorMult = has(ITEM_ID.stone_gauntlets) ? 1 + T.stoneArmor : 1, toughMult = has(ITEM_ID.archews_gage) ? 1 + T.archewLife : 1;
-  /* 기술 칸에 있을 때만(22_skilluse.js — 2026-11-25). 진격타 광채(e) = 해탈 유지 중 공속 +15%(더하는 공속 — 근거 gen/effects.py 진격타 광채 줄), 날랜 몸놀림(c) = 회피. 해탈이 없으면 유지 실패로 봄, 사막의 장막(a)일 때만 받는 피해 감소 */
+  /* 기술 칸에 있을 때만(22_skilluse.js — 2026-11-25). 진격타 광채(e) = 공속 +15% × 버프 유지 비율(더하는 공속 — 근거 gen/effects.py 진격타 광채 줄), 날랜 몸놀림(c) = 회피(버프가 끊기지 않을 때). 해탈이 없으면 유지 실패로 봄, 사막의 장막(a)일 때만 받는 피해 감소 */
   const U = skillUse(build), EPI = "monk/skill/epiphany", dashRune = U.rune("monk/skill/dashing-strike", "e") ? "e" : U.rune("monk/skill/dashing-strike", "c") ? "c" : null;
-  const up = U.has(EPI) && cdrTotal >= E.cdrMin - 1e-9, iasSk = monkWolIas(build, CM, up), rate = MONK_RATE[build.dmgModel || "wol"]({aps: iasSk ? apsBase * (1 + iasG + iasSk) : aps});
+  /* 켜진 시간 비율(2026-11-28 — 근거·사용자 말은 gen/classes/monk/model.py epiphany 주석): 실제 대기시간 = 대기시간 × (1 − 총 재감) × (1 − 황도궁 44%).
+     uE = 해탈(유지선 cdrMin 이상이면 1 — up), uD = 진격타 버프. 공격력에는 평균으로(uE), 강인함에는 끊기지 않을 때만(up·uD = 1 — '무한유지시 적용, 불가능할시 꺼진걸로' 사용자 2026-11-18) */
+  const up = U.has(EPI) && cdrTotal >= E.cdrMin - 1e-9, rem = (1 - cdrTotal) * (1 - E.zodiacCdr), uE = up ? 1 : U.has(EPI) ? Math.min(1, E.duration / (E.cooldown * rem)) : 0, uD = Math.min(1, E.dash.duration / (E.dash.cooldown * rem));
+  const iasSk = monkWolIas(build, CM, uD), rate = MONK_RATE[build.dmgModel || "wol"]({aps: iasSk ? apsBase * (1 + iasG + iasSk) : aps});
   // gateOk·gateLabel: 옵션 하나를 빼서 유지선 아래로 떨어지면 등급표에서 수치 대신 '해탈 유지 필수'(30_optimize.js 한계가치의 req)
-  // 자버프(model.py selfBuff): 해탈 유지 중이면 사막의 장막(받는 피해 −50%)·진격타 날랜 몸놀림(회피 +40%, 사용자 "해탈때문에 무한유지가 항상 가능") 상시. 끊기면 둘 다 0
+  // 자버프(model.py selfBuff): 해탈이 끊기지 않으면(유지선 이상) 사막의 장막(받는 피해 −50%), 아니면 0. 진격타 날랜 몸놀림(회피 +40%)은 진격타 버프가 끊기지 않으면(재감에 달림 — 위 uD)
   if (up && U.rune(EPI, "a")) dr.push(CM.selfBuff.desertShroudDr);
   if (has(ITEM_ID.lefebvres_soliloquy)) dr.push(CM.selfBuff.lefebvreDr);   // 레페브레의 독백(용오름 시전 시 5초 받는 피해 −50%, 상시로 봄)
-  return {rate, dmgMult: (up ? 1 : E.failMult) * coeMult(build), dr, dodge: up && dashRune === "c" ? [CM.selfBuff.dashDodge] : [], move_speed: 0, armorMult, toughMult, extra: {epiphanyUp: up, cdrMin: E.cdrMin, gateOk: up, gateLabel: "해탈 유지"}}; }
+  return {rate, dmgMult: (uE + (1 - uE) * E.failMult) * coeMult(build), dr, dodge: uD >= 1 - 1e-9 && dashRune === "c" ? [CM.selfBuff.dashDodge] : [], move_speed: 0, armorMult, toughMult, extra: {epiphanyUp: up, cdrMin: E.cdrMin, gateOk: up, gateLabel: "해탈 유지"}}; }
 /* 성자 아츄 + 꼬맹이 → 꼬맹이 상시 최대(사용자 2026-11-08): 강인함 중 보호막 몫(shieldShare)만으로 150단을 버티면 본 체력에 피해가 안 들어온다고 보고
    '피해를 받지 않는 동안 공격력 최대 +100%' 를 상시로(squirtFull → 21_speed speedSolve 가 u = 1). 못 넘으면 직업 공통 유지율(신단 2분 ÷ 클리어 시간).
    꼬맹이 최대 중첩 중엔 받는 피해 +50%(taken) → 보호막이 버티는 강인함 ÷1.5. postOn = 경로 즉시 결과(50_path.js fromPath)가 활력을 더 넣어 이 조건을 켤지 판단 */
@@ -2048,6 +2081,7 @@ function fastPrep(sel, build, opts, rr){
   const AD = 1 + M.area_damage.procChance * (B.area_damage + FA[9]) * (M.area_damage.targets - 1) * M.area_damage.splashEff;
   /* 직업 규칙이 읽는 칸(iasBy = 무기별 공속 옵션 — 서포터 규칙 supHits) */
   const a = FAST_A; a.itemDex = FA[0]; a.itemVit = FA[1]; a.max_discipline = FA[17]; a.elite_damage = FA[8]; a.elite_damage_reduction = FA[16]; a.softcc = FA[20]; a.iasBy = FAST_IASBY; for (let q = 0; q < nW; q++) FAST_IASBY[K.wk[q].key] = FIAS[K.wk[q].ki];
+  a.gemDex = nA*(gA.main_stat||0); a.gemVit = nA*(gA.vitality||0);   // 20_stats 와 같이 — guardianMR 가 읽음
   const X = RULE.apply({build, opts, CM, a, sets, aps, apsBase, iasG, cdrTotal, rcrTotal});
   FP.gen++; FP.c = c; FP.K = K; FP.gH = gH; FP.gA = gA; FP.gW = gW; FP.nH = nH; FP.nA = nA; FP.cdrTotal = cdrTotal; FP.rcrTotal = rcrTotal; FP.chcT = chcT; FP.chdT = chdT; FP.W = W; FP.AD = AD; FP.X = X;
   return true; }
@@ -2055,8 +2089,8 @@ function fastTail(build, opts){
   const c = FP.c, K = FP.K, gH = FP.gH, gA = FP.gA, gW = FP.gW, nH = FP.nH, nA = FP.nA, rcrTotal = FP.rcrTotal, chcT = FP.chcT, chdT = FP.chdT, W = FP.W, AD = FP.AD, X = FP.X;
   const M = D.config.model, CM = c.CM, B = K.B, SB = c.SB, RULE = c.RULE, nW = K.nW, a = FAST_A;
   const PS = paragonSplitCached(opts, build, c), pg = M.paragon;
-  const dex = B.main_stat + PS.dexPts*pg.dexPerPoint + FA[0]*SB.statMult + nA*(gA.main_stat||0);
-  const vit = B.vitality + PS.vitPts*(pg.vitPerPoint||5) + FA[1]*SB.statMult + nA*(gA.vitality||0);
+  const dex = B.main_stat + PS.dexPts*pg.dexPerPoint + (FA[0] + nA*(gA.main_stat||0))*SB.statMult;   // 보석도 장비 기본 능력치(20_stats statsFromAcc 주석)
+  const vit = B.vitality + PS.vitPts*(pg.vitPerPoint||5) + (FA[1] + nA*(gA.vitality||0))*SB.statMult;
   let dmg = X.dmgMult * W * X.rate * (1 + dex*CM.dmgPerDex) * (1 + chcT*(chdT + (X.chdAdd || 0))) * (1 + FA[6]) * (1 + (B.skillDmg + FA[7])) * (1 + (B.eliteDmg + a.elite_damage + nW*(gW.elite_damage||0))*CM.eliteShare) * AD;
   const armor = (B.armor + (c.gearArmor + FA[13] + dex*CM.armorPerDex + PS.augStrStat*K.strArmorPer) * (1 + K.armorPct)) * (X.armorMult || 1) * K.oneArmorK * K.pbArmor;
   const res = (B.all_resist + FA[12] + nA*(gA.all_resist||0) + PS.augIntStat*K.intAllresPer + (CM.allresPerDex ? dex*CM.allresPerDex : 0) + (X.resAdd || 0)) * (X.resMult || 1) * K.oneResK * K.pbRes;
@@ -2084,7 +2118,7 @@ function fastVitTough(sel, build, o, rr){ const f = fastVitStats(sel, build, o, 
    2026-11-21 딜러 쪽에도(60_compare T·50_path fromPath 의 활력 탐색) — 사용자 "서포터 말고 다른 계산들은 빨라지는지 비교해보자." */
 function fastVitStats(sel, build, o, rr){
   const slow = v => { const s = computeStats(sel, build, {...o, paraVit: v}, rr, true); return {dmg: s.dmg, tough: s.tough}; };
-  if (FAST_OFF.on || !fastPrep(sel, build, o, rr)) return slow;
+  if (FAST_OFF.on || build.hero || !fastPrep(sel, build, o, rr)) return slow;   // 영웅 장비 갈래(20_stats slotOps 주석)는 빠른 평가를 안 씀 — 칸의 기여를 영웅 쪽 함수가 더함
   let gen = FP.gen; const oo = {...o};
   return v => { if (FP.gen !== gen) { fastPrep(sel, build, o, rr); gen = FP.gen; } oo.paraVit = v; const r = fastTail(build, oo); return {dmg: r.dmg, tough: r.tough}; }; }
 
@@ -2147,6 +2181,7 @@ function dominatorsFor(build, cands){
   return m; }
 /* 부위 후보 전부 = (돌릴 고정 옵션 r) × (풀에서 free(r)개 조합), 필수 옵션(mustHave) 포함한 것만 */
 function slotCandidates(cfg, build){
+  if (build && build.hero) return build.hero.cands.get(cfg);   // 영웅 장비 갈래(20_stats slotOps 주석): 후보 = 영웅의 실제 장비(와 한 줄을 마법 부여로 바꾼 것)
   const out = [], must = mustHave(cfg);
   for (const r of rerollOptions(cfg)) for (const c of combos(slotPool(cfg, build, r), slotFree(cfg, r))) if (must.every(a => c.includes(a))) out.push({r, c});
   return out; }
@@ -2998,8 +3033,9 @@ function pathPoint(vid, opts){
 /* 강인함 문턱으로 켜지는 직업 효과(stats.postOn — 수도사 성자 아츄 → 꼬맹이 상시): 최소 활력에서 꺼져 있고 더 넣으면 켜지면, 켜지는 최소 활력과 비교해 딜 높은 쪽. */
 /* → {sel, rr, gems, aug, paraVit, k, d, t, mode, fromPath} */
 function fromPath(build, pt, opts){
-  const M = D.config.model, C = M.score.gr150, G = M.score.gr, ref = gr150RefFor(build);
-  const o = {...opts, aug: pt.aug2, gems: pt.gems}, free = poolFree(o, build);
+  /* 영웅 장비 갈래(20_stats slotOps 주석 — tools/tough_calc.js heroModel): 단수는 그 영웅의 상수를 접은 기준점(build.heroRef)으로, 계산 옵션은 영웅 바탕(build.optsBase) 위에. 추천 세팅에는 둘 다 없어 그대로 */
+  const M = D.config.model, C = M.score.gr150, G = M.score.gr, ref = build.heroRef || gr150RefFor(build);
+  const o = {...(build.optsBase || {}), ...opts, aug: pt.aug2, gems: pt.gems}, free = poolFree(o, build);
   const st = v => computeStats(pt.sel, build, {...o, paraVit: v}, pt.rr), SV = fastVitStats(pt.sel, build, o, pt.rr), at = v => tiers150(SV(v), ref, C, G);   /* at = 합산 한 번 + 활력만(29_fast — 결과 같음), postOn 은 st */
   const {v, T, mode} = allocParaVitPost(at, w => st(w).postOn, free, C.target);   // 40_gr150 (꼬맹이 상시 판단 포함 — 계정 조회와 같은 함수)
   return {sel: pt.sel, rr: pt.rr, gems: pt.gems, aug: pt.aug2, paraVit: v, k: pt.k, d: T.d, t: T.t, mode, fromPath: true}; }
@@ -3396,8 +3432,12 @@ const GEM = n => /다이아몬드/.test(n) ? 'diamond' : /자수정/.test(n) ? '
    반환 true = 더함(부르는 쪽은 다른 처리로 넘어가지 않음). 2026-11-22: 글 정규식은 item_text.js 로 옮기고 여기는 '옵션 → 합산표'만 남김 */
 function applyCore(L, a, main, flat){ if (!L) return false; const cal = L.cal != null, g = MOD.M.addGroup;
   switch (L.affix) {
-    case 'Vitality_Item': if (cal) flat.vitality += L.v; else g(a, 'vitality', L.v); return true;
-    case IT.STAT[main]: if (cal) flat.main += L.v; else g(a, 'main_stat', L.v); return true;
+    case 'Vitality_Item': if (cal) { flat.vitality += L.v; flat.calVit = (flat.calVit || 0) + L.v; } else g(a, 'vitality', L.v); return true;   /* calVit·calMain = 그중 칼데산 몫: 수호자 2세트(장비 기본 능력치당 근접·투사체 감소)는 칼데산을 안 침 — 사용자 2026-11-28 01:58 "수호자는 칼데산을 안쳐줘. 근접 투사체 피해도 마찬가지." (20_stats guardianMR 가 뺌) */
+    case IT.STAT[main]: if (cal) { flat.main += L.v; flat.calMain = (flat.calMain || 0) + L.v; } else g(a, 'main_stat', L.v); return true;
+    /* 주능력치가 아닌 능력치 줄(일반 줄·칼데산 모두): 힘·민첩 1 = 방어도 1, 지능 1 = 모든 저항 0.1(모델의 칼데산 힘·지능과 같은 값 — config.model.augment.stats, 20_stats 'intelligence').
+       사용자 2026-11-28 01:58 "주능력치도 읽어야지." 그전에는 딜러 계산이 이 줄을 읽지 않았음(법사의 힘 칼데산 등이 강인함에 안 들어감) */
+    case 'Strength_Item': case 'Dexterity_Item': g(a, 'armor', L.v); return true;
+    case 'Intelligence_Item': g(a, 'intelligence', L.v); return true;
     case 'Resistance_All': g(a, 'all_resist', L.v); return true;
     case 'Armor_Bonus_Item': g(a, 'armor', L.v); return true;
     case 'Hitpoints_Max_Percent_Bonus_Item': g(a, 'life_percent', L.v); return true;
@@ -3416,7 +3456,7 @@ function applyRes(L, a, resOne, resPhys){ if (!L || L.affix !== 'Resistance') re
 function applyGems(it, slot, a, main, flat){ const hd = slot === 'head';
   for (const g of it.gems || []) { const k = g && GEM(g); if (!k) continue;
     if (hd) { if (k === 'amethyst') a.life_percent += 0.23; else if (k === 'diamond') a.cooldown_reduction.push(0.125); else if (k === 'topaz') a.resource_cost_reduction.push(0.125); }
-    else if (slot === 'torso' || slot === 'legs') { if (k === 'diamond') a.all_resist += 78; else if (k === 'amethyst') flat.vitality += 280; else if ((k === 'emerald' && main === '민첩') || (k === 'topaz' && main === '지능') || (k === 'ruby' && main === '힘')) flat.main += 280; } } }
+    else if (slot === 'torso' || slot === 'legs') { if (k === 'diamond') a.all_resist += 78; else if (k === 'amethyst') flat.gemVit = (flat.gemVit || 0) + 280; else if ((k === 'emerald' && main === '민첩') || (k === 'topaz' && main === '지능') || (k === 'ruby' && main === '힘')) flat.gemMain = (flat.gemMain || 0) + 280; } } }   /* gemVit·gemMain = 갑옷·바지 보석의 능력치: 장비 기본 능력치라 세트 배율을 받음(20_stats statsFromAcc 주석, 2026-11-28) → 부르는 쪽이 itemVit·itemDex 에 그대로 더함(flat.vitality·main 은 배율을 안 받는 것 = 칼데산) */
 /* 방어구 기본 방어도 합: 영웅의 실제 값(API items.<칸>.armor). 안 보이는 칸(축성)만 틀의 부위 평균값. 방어도를 저장하지 않은 옛 자료면 null(틀 평균 그대로).
    사용자 2026-11-17 "왜 방어구 방어도를 안쓰고 평균치를?" */
 function gearArmorOf(r, tpl){ if (!Object.values(r.items).some(x => x.armor != null)) return null; let ga = 0; const seen = new Set();
@@ -3456,7 +3496,11 @@ const MAIN = {wizard: '지능', dh: '민첩', crusader: '힘', monk: '민첩'};
    종수도(꿈의 유산)는 세트가 없어 '빛의 파동 기술 + 세트 4부위 미만'으로 가름. 일천은 기준 틀 rai_crimson 이지만 세트 수·착용품은 영웅 것이라 수호자 변형도 같은 식으로 계산됨. */
 const IT = require('./item_text.js');   // 옵션 글 읽기·쓰기(글 문법 한 곳)
 const HP = require('./hero_parse.js'), {SLOTMAP, idOf, num, GEM} = HP;   // 칸 이름·아이템 id·보석·옵션 줄 읽기는 공용(tools/hero_parse.js, 2026-11-19 모듈화)
-function setupOf(r){ const x = M.sampleRuleOf(r); return x ? x.id : null; }
+/* 장비가 두 칸 이상 안 보이는 영웅(API 누락)은 세팅을 판별하지 않음 → 표본(rank_calc)·계정 조회의 계산과 추천 전부에서 빠짐.
+   사용자 2026-11-28 10:58 "장비 두칸이상 누락은 표본, 후보, 세트감지 아무것도 유효하지않아." (한 칸 누락 = 축성 장비가 안 보이는 것 — 추정으로 채움, fillMissing)
+   손으로 넣은 캐릭터(region 'manual' — 34_herocalc heroManual: 칸을 하나씩 채워 가는 중)는 해당 없음 */
+const tooManyMissing = r => r.region !== 'manual' && (r.missing || []).length >= 2;
+function setupOf(r){ if (tooManyMissing(r)) return null; const x = M.sampleRuleOf(r); return x ? x.id : null; }
 /* opt.real(2026-11-21 시험): 기준점 산출용 squirtBase 대신 실제 꼬맹이·속도 풀이 → clearMin(예측 클리어 시간) 비교용. 사용자 "모델이 클리어타임을 잘 맞추는지부터 확인해볼까?" */
 function calc(r, paraVit, opt){ opt = opt || {};
   const setup = setupOf(r), tpl = M.findBuild(M.sampleRuleById(setup).tpl_setup), main = MAIN[r.cls], names = Object.values(r.items).map(x => x.name), cube = (r.cube || []).filter(Boolean), have = n => names.includes(n) || cube.includes(n);
@@ -3511,8 +3555,10 @@ function calc(r, paraVit, opt){ opt = opt || {};
   /* 2026-11-25: 철갑 피부 룬·아카라트 선지자 방어도·사막의 장막·수호 강화를 여기서 따로 빼던 손질은 식 안으로 옮김(src/model/22_skilluse.js — 기술 칸에 있을 때만). 여기엔 표본 자료의 한계 때문에 필요한 것만 남김(해탈 유지선) */
   build.toughWorst = true; if (r.cls === 'dh') build.dawn = have('새벽');   // 복수 무한 유지는 새벽이 있을 때만(사용자 2026-11-18 "아 새벽이 없으면 무한유지 안되지. 그건 빼야지." — 잠깐 '투검은 전원 무한 유지'로 넣었다가 되돌림. 새벽 없는 3명은 인검을 씀)
   const c = M.buildCache(build), sets = {};
-  /* 종수도 해탈 유지: 축성 무기(재감 10% 줄이 흔함)가 안 보여 재감 합이 유지선에 못 미치게 나오는 사람이 426명 중 75명 — 해탈·사막의 장막을 들었으면 유지한다고 봄, 받는 피해 50% 감소는 사막의 장막 룬일 때만(빌드 자체가 해탈 상시 전제) */
-  if (r.cls === 'monk' && hasSk('epiphany')) c.CM = {...c.CM, epiphany: {...c.CM.epiphany, cdrMin: 0}, };   // 받는 피해 50% 감소가 사막의 장막(a)일 때만인 것은 식이 봄(26_class_monk.js)
+  /* (없앰 2026-11-28) 종수도는 '해탈·사막의 장막을 들었으면 재감과 상관없이 유지한다'고 보던 손질이 여기 있었음 — 축성 무기가 안 보여 재감 합이 유지선에 못 미치게 나오던 때(426명 중 75명) 넣은 것.
+     지금은 안 보이는 칸을 추정으로 채우고(fillMissing), 유지선 아래도 켜진 시간 비율로 평균하므로(26_class_monk.js) 뺌 — 사용자 2026-11-28 22:39 "없애는게 좋겠네." */
+  /* (계획 방식 opt.plan 에서는 위 '해탈은 유지한다고 봄'을 안 씀 — 그대로 두면 재감이 쓸모없는 옵션이 돼 풀이기가 재감 줄을 전부 다른 것으로 돌리라고 함. 2026-11-27 종수도 표본에서 확인.
+     안 보이는 칸은 틀의 정옵(재감 포함)으로 채워지므로 유지 여부를 실제 재감 합으로 판단) */
   const jwHidden = r.missing.some(m => m === 'neck' || m === 'leftFinger' || m === 'rightFinger'), ewPair = jwHidden && r.sets['끝없는 걸음'] === 1;   // 아래 '축성 칸이 목걸이·반지일 때' 주석
   if (ewPair) r = {...r, sets: {...r.sets, '끝없는 걸음': 2}};
   for (const k in r.sets) sets[k] = r.sets[k] >= 2 ? r.sets[k] + rorg : r.sets[k];
@@ -3546,7 +3592,12 @@ function calc(r, paraVit, opt){ opt = opt || {};
     for (const it of Object.values(r.items)) lodUnits += /고대/.test(it.type || '') ? 2 : 1; lodUnits += 2 * r.missing.length;
     build.legGems = lg; }
   const elemBy = {}, skillOther = {}, wov = {};
-  for (const [slot, it] of Object.entries(r.items)) { const wk = SLOTMAP[slot], isW = c.wKeys.includes(wk);
+  /* 한 칸 읽기(2026-11-27 반복문 몸통을 함수로 떼어 냄 — 값은 그대로): 장비 한 칸(it)의 주요·보조 줄과 보석을 합산표 a 에 더함. S = 칸 밖에 모으는 것{flat(칼데산·능력치), elemBy(속성별 피해),
+     skillOther(주 기술이 아닌 기술 피해), wov(무기 공격력 덮어쓰기), healSrc, notes, extra(카리니 감소)}.
+     떼어 낸 까닭: 계정 조회의 "지금 바꿀 것"(TODO O3)을 풀이기로 풀 때, 풀이기가 칸마다 후보 장비(실제 줄 / 한 줄을 마법 부여로 바꾼 것)의 기여를 이 함수로 읽게 하려고(opt.hero — 아래) —
+     화면의 지금 수치와 풀이기가 같은 코드로 장비를 읽어야 답이 맞음. 사용자 2026-11-27 19:34 "이것들은 서로 맞물립니다. << 맞는말이야. 한번에 풀어야해." 설계: docs/O3_지금_바꿀_것_설계.md */
+  const S0 = {flat, elemBy, skillOther, wov, healSrc, notes, extra: 1};
+  const readItem = (a, slot, it, S) => { const flat = S.flat, elemBy = S.elemBy, skillOther = S.skillOther, wov = S.wov, healSrc = S.healSrc, notes = S.notes, wk = SLOTMAP[slot], isW = c.wKeys.includes(wk);
     /* 옵션 글은 tools/item_text.js 가 읽는다(글 문법 한 곳 — 2026-11-22 3단계). 여기서는 읽힌 옵션(공식 id)을 합산표에 더하기만 함. 순서·조건은 옛 정규식 줄과 같음 */
     for (const t of it.primary) { const L = IT.read(t, 'p'); if (!L) continue;
       if (HP.applyCore(L, a, main, flat) || HP.applyHeal(L, a, healSrc)) continue;   // 활력·주능력치(칼데산은 flat)·저항·방어도·생명력·정예 감소·자감·재감·적생·초생 = 서포터와 공통(hero_parse)
@@ -3564,7 +3615,7 @@ function calc(r, paraVit, opt){ opt = opt || {};
         case 'Damage_Min': a.dmgAvg += (L.lo + L.hi)/2; break;
         case 'Damage_Weapon_Percent_All': if (isW) a.dmgpBy[wk] = (a.dmgpBy[wk] || 0) + L.v/100; break; } }
     for (const t of it.secondary) { const L = IT.read(t, 's'); let m;
-      if (!L) { if (it.name === '카리니의 후광' && (m = t.match(/받는 피해 ([\d.]+)% 감소/))) { if (r.skills.some(s => s[0] === 'storm-armor')) { extra *= 1 - m[1]/100; notes.push('카리니 ' + m[1] + '%'); } else notes.push('카리니(천둥 갑옷 없음 — 0)'); } continue; }
+      if (!L) { if (it.name === '카리니의 후광' && (m = t.match(/받는 피해 ([\d.]+)% 감소/))) { if (r.skills.some(s => s[0] === 'storm-armor')) { S.extra *= 1 - m[1]/100; notes.push('카리니 ' + m[1] + '%'); } else notes.push('카리니(천둥 갑옷 없음 — 0)'); } continue; }
       switch (L.affix) {
         case 'On_Hit_Chill_Proc_Chance': case 'On_Hit_Slow_Proc_Chance': a.softcc = (a.softcc || 0) + M.softK(L.affix === 'On_Hit_Chill_Proc_Chance' ? 'chill_on_hit' : 'slow_on_hit', L.v); break;
         case 'Hitpoints_On_Kill': a.life_on_kill = (a.life_on_kill || 0) + L.v; healSrc.life_on_kill += L.v; break;
@@ -3572,16 +3623,25 @@ function calc(r, paraVit, opt){ opt = opt || {};
         case 'Resource_Max_Bonus': if (L.param === 'Discipline' || L.param === 'Spirit') a.max_discipline += L.v; break;
         case 'Resistance': HP.applyRes(L, a, resOne, resPhys); break;   /* 단일 저항 → 모든 저항 환산(딜러 값) */
         case 'Damage_Percent_Reduction_From_Melee': case 'Damage_Percent_Reduction_From_Ranged': M.addGroup(a, L.affix.endsWith('Melee') ? 'mrdrM' : 'mrdrR', L.v); if (it.name === '귀 꿰미') notes.push('귀 꿰미'); break; } }   /* 종류대로(근접끼리·원거리끼리 곱, 둘은 더해 ⅓ — 20_stats) */
-    HP.applyGems(it, slot, a, main, flat); }
+    HP.applyGems(it, slot, a, main, flat); };
+  for (const [slot, it] of Object.entries(r.items)) readItem(a, slot, it, S0);
+  extra *= S0.extra;
   /* 안 보이는 칸(축성 = 원시 고대)이 한 칸이면 틀(우리 세팅)의 그 칸 정옵을 최댓값으로 채움 — 무기·장신구의 공격 옵션(극대화·속성·무기 공격력 등)과 재감이 빠지지 않게.
      어떤 옵션이 붙었는지는 모르므로 '우리 세팅의 정옵'이라고 가정(축성은 원시 고대라 수치는 최대가 맞음). 칼데산은 보이는 칸에서 가장 흔한 주능력치 값을 줌. 여러 칸이 안 보이면(API 누락) 채우지 않음. */
   const calMain = (() => { const cn = {}; for (const it of Object.values(r.items)) for (const t of it.primary) { const m = /칼데산/.test(t) && t.match(new RegExp('^' + main + ' \\+([\\d,]+)')); if (m) cn[m[1]] = (cn[m[1]] || 0) + 1; }
     const e = Object.entries(cn).sort((x, y) => y[1] - x[1])[0]; return e ? num(e[0]) : 0; })();
+  /* (2026-11-27 함수로 감쌈 — 값·순서는 그대로. 풀이기용 영웅 세팅(opt.hero)이 '바탕' 연산으로 다시 부름) */
+  const fillMissing = (a, flat, notes) => {
   if (r.missing.length === 1 && !opt.noFill) { const k = SLOTMAP[r.missing[0]], cfg = tpl.slots[k], item = D.itemsById[cfg.item], goal = cfg.goal || [];
     const sel = goal.filter(x => !item.fixed.some(f => f.affix === x)), off = item.fixed.filter(f => !goal.includes(f.affix)).map(f => f.affix); a.curKey = k;
     M.eachSlotAffix(tpl, k, sel, off, null, (aid, n) => D.affixes[aid].group === 'single_resist' ? M.addAffix(a, tpl, 'all_resist', M.affixMax(aid, item.id) * resOne, item.slot, n) : M.addAffix(a, tpl, aid, M.affixMax(aid, item.id), item.slot, n));
-    a.sockets = {}; flat.main += calMain; notes.push('축성 칸 채움'); }
-  const elemTop = Object.entries(elemBy).sort((x, y) => y[1] - x[1])[0]; if (elemTop) a.elem += elemTop[1];   // 속성 피해: 가장 많이 챙긴 속성(영웅의 룬 속성이 우리 세팅과 달라도 그 속성을 쓴다고 봄)
+    if (!opt.plan) a.sockets = {}; else for (const k2 of Object.keys(a.sockets)) if (k2 !== 'head' && k2 !== 'chest' && k2 !== 'pants') delete a.sockets[k2];   /* 계획 방식(opt.plan — heroModel)은 투구·갑옷·바지의 홈만 살려 둠: 그 보석을 풀이기가 고름. 채운 칸(안 보이는 장신구·무기)의 홈은 지금 계산처럼 지움(2026-11-28 — 결과 수치는 그대로였음, 두 계산의 누적값을 같게 맞춘 것) */ if (!opt.plan) { flat.main += calMain; flat.calMain = (flat.calMain || 0) + calMain; }   /* 계획 방식은 칼데산을 능력치 풀로(optsBase.augRank) */ notes.push('축성 칸 채움'); } };
+  fillMissing(a, flat, notes);
+  /* 속성 피해: 주 공격 기술 룬의 속성 줄만 침(mainElemOf — 종수도는 종(빛의 파동) 룬의 속성). 다른 속성 줄은 0.
+     사용자 2026-11-28 01:34 "종수도말고는 그게 맞을걸. 종수도는 종 속성이랑 용오름 속성이 좀 섞이긴 하는데.. 그냥 무시하고 종 속성으로 하면될듯."
+     그 전(~2026-11-28)에는 장비에 가장 많이 챙긴 속성을 쳤음 — 룬은 번개인데 화염·신성 줄을 낀 용기 3명(솔로 표본 141명 중)의 공격력이 높게 나왔음.
+     주 기술이 기술 칸에 없어 룬을 모르면 예전처럼 가장 많이 챙긴 속성 */
+  const runeEl = tpl ? mainElemOf(r, tpl) : null, elemTop = runeEl ? [runeEl, elemBy[runeEl] || 0] : Object.entries(elemBy).sort((x, y) => y[1] - x[1])[0]; if (elemTop) a.elem += elemTop[1];
   /* 전설 보석의 공격력(읽는 쪽) — 영웅이 낀 보석을 있는 그대로 절대 배율로 곱함(변형이 달라도 한 잣대). 모델(M.stats)은 보석 공격력을 식에 안 넣으므로 여기서 곱함. 문구의 수치 = 영웅의 실제 등급.
      사용자 2026-11-18: "내생각엔 보석을, 데이터를 읽을때와 추천할때를 구분해서 식을짜야할거같아. 데이터를 읽을때는 다 읽더라도, 추천보석 풀에는 주류보석위주로, 내 컨펌을 받아서."
      · 갇힌 자의 파멸: 문구 % × 유지율. 유지율 1("갇힌자는 무조건 cc와 같이쓰기때문에 상시로 봐야해"). 단 용기는 0.33 —
@@ -3619,13 +3679,24 @@ function calc(r, paraVit, opt){ opt = opt || {};
   for (const g of GD) if (!GID[g.name]) gemNote.push('목록 밖: ' + g.name);
   const strickenSlot = heroG.includes(LG.stricken) || heroG.includes(LG.powerful);
   if (heroG.includes(LG.gogok)) { a.attack_speed += 0.15; a.cooldown_reduction.push(0.15); }
-  a.itemVit += flat.vitality / sm; a.itemDex += flat.main / sm;
+  a.itemVit += flat.vitality / sm + (flat.gemVit || 0); a.itemDex += flat.main / sm + (flat.gemMain || 0);   /* 보석 몫은 세트 배율을 받음(나누지 않음 — hero_parse applyGems 주석) */ a.calVit = (a.calVit || 0) + (flat.calVit || 0) / sm; a.calDex = (a.calDex || 0) + (flat.calMain || 0) / sm;   // calVit·calDex = 그중 칼데산 몫(hero_parse applyCore 주석)
   if (r.cls === 'wizard' && have('집중의 어깨걸이')) { extra *= 1 - D.config.classes.dh.model.ue.mantleDR;   /* 값 = gen/effects.py item/P4_Unique_Shoulder_103(2026-11-20 정본) */ notes.push('어깨걸이'); }
   if (have('화합의 반지')) { if ((r.cls !== 'crusader' || !c.CM.unityDR) && !(r.cls === 'monk' && M.wears(build, M.ITEM_ID.unity))) extra *= 1 - D.config.classes.crusader.model.unityDR; notes.push('화합'); }   // 0.5 = 화합(gen/effects.py item/unity — 둘이 나눠 받음). 수도사는 착용이면 직업 규칙이 넣음(카나이일 때만 여기서)
   build.lodUnits = lodUnits; M.rebuildOne(build);   // 2026-11-19: 한 방 전용 효과는 세팅 캐시(20_stats buildCache ★)가 영웅의 기술·보석·꿈의 유산 단위로 정함 → 다 채운 뒤 캐시를 다시 만들게 함
   /* 무기 보석: 계정 조회 탭이 r.weaponGem(무기에 낀 보석 id)을 주면 그것으로, 없으면 모델 기본(목록 첫째 = 에메랄드). 표본 기준점(rank_calc)은 주지 않으므로 그대로.
      사용자 2026-11-19 "축성 무기에 보석도 못끼네?" */
-  const st = M.statsFromAcc(a, build, {paragon: r.P, paraVit, gemMode: 'solo', augRank: 1e-9, oneShot: true, lodUnits, squirtBase: !opt.real, ...(r.weaponGem ? {gems: {weapon: r.weaponGem}} : {}), valOverride: Object.fromEntries(Object.entries(wov).map(([k, v]) => { const f = D.itemsById[build.slots[k].item].fixed.find(f => D.affixes[f.affix].group === 'random_weapon_damage'); return [k, f ? {[f.affix]: v} : {}]; }))}, {}, false);
+  const SO = {paragon: r.P, paraVit, gemMode: 'solo', augRank: 1e-9, oneShot: true, lodUnits, squirtBase: !opt.real, ...(r.weaponGem ? {gems: {weapon: r.weaponGem}} : {}), valOverride: Object.fromEntries(Object.entries(wov).map(([k, v]) => { const f = D.itemsById[build.slots[k].item].fixed.find(f => D.affixes[f.affix].group === 'random_weapon_damage'); return [k, f ? {[f.affix]: v} : {}]; }))};
+  /* opt.hero(2026-11-27, TODO O3 "지금 바꿀 것" — 설계 docs/O3_지금_바꿀_것_설계.md): 계산하지 않고, 풀이기(tools/milp)가 이 영웅을 같은 코드로 읽을 수 있게 조각을 내줌.
+       build·c = 위에서 영웅 것으로 만든 세팅과 그 캐시(세트 수·방어구 방어도·한 방 효과가 들어간 그대로 — 같은 객체라 M.buildCache(build) 가 이 c 를 돌려줌)
+       slotFn(slot, it) = 그 칸의 장비 it 를 합산표에 더하는 함수(readItem + 칸 밖 모음 접기: 칼데산·능력치 ÷ 세트 배율, 속성은 elem 하나만)
+       baseFn = 칸에 속하지 않는 더하기(안 보이는 칸 채우기, 신속의 곡옥) / opts = statsFromAcc 옵션(정복자·활력 빼고 그대로 쓸 것) / gemK·extra = 결과에 곱하고 나누는 상수(dmg = st.dmg × gemK, T = st.toughOne ÷ extra)
+     elem = 지금 장비에서 가장 많이 챙긴 속성(calc 와 같은 값이 나오게). heroModel(아래)이 이것으로 세팅에 갈래(build.hero)를 답 */
+  if (opt.hero) { const E = opt.plan ? opt.plan.elem : opt.strict ? opt.strict.elem : elemTop ? elemTop[0] : null,   /* 계획 방식: 속성 = 추천 세팅의 속성(사용자 2026-11-27 20:46 "다른속성의 경우 다른 세팅으로 봐야해") */ mkS = () => ({flat: {vitality: 0, main: 0}, elemBy: {}, skillOther: {}, wov: {}, healSrc: {life_on_hit: 0, life_regen: 0, life_on_kill: 0, potionBonus: 0}, notes: [], extra: 1});
+    const slotFn = (slot, it) => a2 => { const S = mkS(), ck = a2.curKey; a2.curKey = undefined;   /* calc 의 칸 읽기는 curKey 없이 돎(모델의 칸별 처리에 안 걸림) — 같은 값이 나오게 그대로(2026-11-27: 켜 두면 성전사 2명의 강인함이 0.2~0.3% 달랐음) */
+      readItem(a2, slot, it, S); a2.curKey = ck; a2.itemVit += S.flat.vitality / sm + (S.flat.gemVit || 0); a2.itemDex += S.flat.main / sm + (S.flat.gemMain || 0); a2.calVit = (a2.calVit || 0) + (S.flat.calVit || 0) / sm; a2.calDex = (a2.calDex || 0) + (S.flat.calMain || 0) / sm; if (E && S.elemBy[E]) a2.elem += S.elemBy[E]; };
+    const baseFn = a2 => { const fl = {vitality: 0, main: 0}; fillMissing(a2, fl, []); a2.itemVit += fl.vitality / sm; a2.itemDex += fl.main / sm; a2.calDex = (a2.calDex || 0) + (fl.calMain || 0) / sm; if (heroG.includes(LG.gogok)) { a2.attack_speed += 0.15; a2.cooldown_reduction.push(0.15); } };
+    return {build, c, sm, main, tpl, setup, elem: E, slotFn, baseFn, opts: SO, gemK, extra, calMain, resOne, items: Object.entries(r.items).map(([slot, it]) => ({key: SLOTMAP[slot], slot, it})), guessed}; }
+  const st = M.statsFromAcc(a, build, SO, {}, false);
   /* 용기의 갇힌 자 유지율 — 장비의 적중 시 오한·감속이 있을 때. 유지율 = 1 − (1 − 0.33) × Π(1 − 확률)^(초당 시전 횟수 × 지속 시간)   (기절 33% 와 따로 걸린다고 보고 합침)
      · 발동 기회 = 초당 주 공격기 시전 횟수(= 공속), 계수 1. 사용자 2026-11-19: "발동계수는 적중계수랑 범위공격이랑 서로 상쇄된다고 쳐서, 초당 주공격기 발동횟수랑 같다치면돼", "그냥 가정대로 가자."
        (천상의 주먹 균열의 적중 계수는 maxroll·위키·인벤·DiabloFans 어디에도 없었음 — 2026-11-19 조사 실패)
@@ -3665,7 +3736,7 @@ function vitFor(r, setup){ const x = M.sampleRuleById(setup); if (x.vit_points !
    서포터 setupOf: 공포의 땅 4~5부위(왕실 권위 포함 — 6세트는 딜러) = 서사시 악사, 래코르 6세트(왕실 권위 포함) = 작살 야만용사 */
 /* SUP_MAX: 공포의 땅은 4세트(5부위 이하)만 서포터 — 6세트는 딜러(공포 악사, 계산기에 없음). 사용자 2026-11-19 "숙면유도제는 공포6셋이잖아? 그거 서폿아니고 딜러야. 서폿은 공포4셋." */
 const SUP_MAIN = {dh: '민첩', barbarian: '힘'}, SUP_SET = {dh: '공포의 땅의 장비', barbarian: '래코르의 유산'}, SUP_NEED = {dh: 4, barbarian: 6}, SUP_MAX = {dh: 5, barbarian: 99};
-function supSetupOf(r){ const k = SUP_SET[r.cls]; if (!k) return null; const names = Object.values(r.items || {}).map(x => x.name), cube = (r.cube || []).filter(Boolean), rn = D.config.model.rorgName;
+function supSetupOf(r){ const k = SUP_SET[r.cls]; if (!k || tooManyMissing(r)) return null; const names = Object.values(r.items || {}).map(x => x.name), cube = (r.cube || []).filter(Boolean), rn = D.config.model.rorgName;
   const n = r.sets[k] || 0, rorg = names.includes(rn) || cube.includes(rn) || (cube.length < 3 && (n === SUP_NEED[r.cls] - 1 || n === 5)) ? 1 : 0;   // API 카나이가 장신구 칸을 안 주는 경우: 세트가 반지 하나로 채워지는 수(4세트 직전 3·6세트 직전 5)면 왕실 권위로 봄(딜러 calc 의 '5부위면 반지'와 같은 추정)
   const tot = n + (n >= 2 ? rorg : 0); return tot >= SUP_NEED[r.cls] && tot <= SUP_MAX[r.cls] ? {cls: r.cls, rorg} : null; }
 function calcSupport(r, tplId, paraVit){ const tpl = M.findBuild(tplId), main = SUP_MAIN[r.cls], names = Object.values(r.items).map(x => x.name), cube = (r.cube || []).filter(Boolean), sup = supSetupOf(r);
@@ -3693,7 +3764,7 @@ function calcSupport(r, tplId, paraVit){ const tpl = M.findBuild(tplId), main = 
       else if (L.affix === 'Damage_Percent_Reduction_From_Melee' || L.affix === 'Damage_Percent_Reduction_From_Ranged') M.addGroup(a, L.affix.endsWith('Melee') ? 'mrdrM' : 'mrdrR', L.v); }
     HP.applyGems(it, slot, a, main, flat); }
   if (Object.values(build.legGems).includes(LG.gogok)) { a.attack_speed += 0.15; a.cooldown_reduction.push(0.15); }
-  a.itemVit += flat.vitality / sm; a.itemDex += flat.main / sm;
+  a.itemVit += flat.vitality / sm + (flat.gemVit || 0); a.itemDex += flat.main / sm + (flat.gemMain || 0);   /* 보석 몫은 세트 배율을 받음(나누지 않음 — hero_parse applyGems 주석) */ a.calVit = (a.calVit || 0) + (flat.calVit || 0) / sm; a.calDex = (a.calDex || 0) + (flat.calMain || 0) / sm;   // calVit·calDex = 그중 칼데산 몫(hero_parse applyCore 주석)
   const st = M.statsFromAcc(a, build, {paragon: r.P, paraVit, gemMode: 'solo', augRank: 1e-9, squirtBase: true, ...(r.weaponGem ? {gems: {weapon: r.weaponGem}} : {})});
   return {T: st.tough, life: st.life, vitality: st.vitality, main: st.main_stat, cooldown_reduction: st.cdrTotal, aps: st.parts.aps, fire: st.parts.xExtra && st.parts.xExtra.fire != null ? st.parts.xExtra.fire : null, iasItem, build}; }
 if (require.main === module) {
@@ -3715,9 +3786,191 @@ if (require.main === module && process.argv.includes('--explain')) { const tag =
 function buildGemK(build){ const isRai = build.dmgModel === 'raiment', foth = build.id.startsWith('foth'), G = D.config.model.gemDmg; let k = 1;   /* 수치 = gen/common.py gemDmg(정본 gen/effects.py). 태극은 모델 식(더하기 묶음)에 있어 뺌 — 2026-11-20 */
   for (const g of new Set(Object.values(build.legGems || {}))) k *= g === LG.trapped ? 1 + G.trapped * (foth ? G.trappedFoth : 1) : g === LG.zei ? 1 + G.zei : g === LG.simplicity ? (isRai ? 1 + G.simplicity : 1) : g === LG.legacyofdreams ? 1 + G.lod * G.lodUnits : 1;
   return k; }
-module.exports = {calc, setupOf, vitFor: (r, s) => vitFor(r, s), buildGemK, calcSupport, supSetupOf};
+/* 풀이기용 영웅 세팅(2026-11-27, TODO O3): calc(r, 0, {hero}) 의 조각으로 세팅에 '영웅 장비' 갈래(build.hero)를 달아 돌려줌.
+   모델의 칸 층이 이 갈래를 봄(src/model/20_stats.js slotOps·applyOps·computeStats, 30_optimize.js slotCandidates):
+     build.hero.cands = 칸 설정(build.slots[k]) → 후보 목록 [{c: 후보 표식, r: null}] / build.hero.ops(key, c) = 그 후보를 합산표에 더하는 연산 [["@fn", f]] / build.optsBase = 계산 옵션 바탕
+   지금은 후보가 칸마다 하나(실제 장비 그대로) — 이것으로 M.computeStats(sel, build, {paragon, paraVit}) 가 calc 와 같은 값을 내는지부터 확인(tools/milp/hero_now.js). 마법 부여 후보는 그다음.
+   바탕 연산(baseFn)은 마지막 칸의 모든 후보 뒤에 붙임(칸마다 후보 하나는 반드시 골리므로 한 번만 더해짐). 마지막인 까닭: 안 보이는 칸 채우기에 든 '종류 모르는 근접·원거리 감소'(20_stats mrdrAdd)는
+   그때까지 쌓인 근접·원거리 합 중 작은 쪽에 붙어서 순서를 탐 — calc 는 장비를 다 읽은 뒤에 채움(2026-11-27: 앞에 붙였더니 성전사 2명의 강인함이 0.2~0.3% 달랐음). */
+/* 옵션 문장 → 모델의 옵션 id (src/ui/36_heroitems.jsx heroAidOf·heroAidMatch 와 같은 규칙 — 화면은 그쪽, 풀이기용 계획은 이쪽. 규칙을 바꾸면 둘 다) */
+const AID_SKIP = new Set(['Gold_PickUp_Radius', 'Health_Globe_Bonus_Health', 'CrowdControl_Reduction', 'Spending_Resource_Heals_Percent']), AID_STATS = new Set(['Dexterity_Item', 'Strength_Item', 'Intelligence_Item']);
+function aidOf(text, slotId){ const L = IT.read(text); if (!L || AID_SKIP.has(L.affix)) return null; let pool = []; try { pool = M.poolOf(slotId).map(e => e[0]); } catch (e) {} let hit = null, hitW = null;
+  for (const aid in D.affixes) { const a = D.affixes[aid], at = (a && a.attr) || []; if (!a || !a.name) continue; let ok;
+    if (AID_STATS.has(L.affix)) ok = at[0] === '@main' || at[0] === 'Intelligence_Item'; else if (!at.includes(L.affix)) ok = false;
+    else if (L.affix === 'Resistance') ok = (a.attrParam === 'Physical') === (L.param === 'Physical'); else if (L.affix === 'Damage_Weapon_Min') ok = !!L.param;
+    else if (L.affix === 'Power_Damage_Percent_Bonus') ok = /\{skill\}/.test(a.name) || a.name.replace(/(?:\(으\)로|으로|로) 주는.*$/, '') === L.param; else ok = !a.attrParam || a.attrParam === L.param;
+    if (!ok) continue; if (pool.includes(aid)) return aid; if (!hitW && a.weight) hitW = aid; hit = hit || aid; }
+  return hitW || hit; }
+/* 풀이기용 영웅 세팅(2026-11-27, TODO O3 — 설계 docs/O3_지금_바꿀_것_설계.md): calc(r, 0, {hero}) 의 조각으로 세팅에 '영웅 장비' 갈래(build.hero)를 달아 돌려줌.
+   모델의 칸 층이 이 갈래를 봄(src/model/20_stats.js slotOps·applyOps·computeStats, 30_optimize.js slotCandidates):
+     build.hero.cands = 칸 설정(build.slots[k]) → 후보 목록 [{c: 후보 표식 ['@hero', 칸, 번호], r: null}] / build.hero.ops(key, c) = 그 후보를 합산표에 더하는 연산 [["@fn", f]] / build.optsBase = 계산 옵션 바탕
+   바탕 연산(baseFn)은 마지막 칸의 모든 후보 뒤에 붙임(칸마다 후보 하나는 반드시 골리므로 한 번만 더해짐). 마지막인 까닭: 안 보이는 칸 채우기에 든 '종류 모르는 근접·원거리 감소'(20_stats mrdrAdd)는
+   그때까지 쌓인 근접·원거리 합 중 작은 쪽에 붙어서 순서를 탐 — calc 는 장비를 다 읽은 뒤에 채움(2026-11-27: 앞에 붙였더니 성전사 2명의 강인함이 0.2~0.3% 달랐음).
+   ── 두 방식 ──
+   · opt.plan 없음 = 지금 그대로: 후보가 칸마다 하나(실제 장비). M.computeStats 가 calc 와 같은 값(tools/milp/hero_now.js — 286명 1e-13%).
+   · opt.plan = {tpl: 화면이 가려낸 틀(34_herocalc heroSetupOf 의 S.tpl)} = "지금 바꿀 것"(사용자 2026-11-27 19:34 "한번에 풀어야해", 20:46·20:53 의 결정 — TODO O3):
+       기술·패시브 = 틀의 것으로 바꾼 상태("스킬은 추천세팅으로 바꿨을때를 가정하고 계산") / 속성 = 틀의 속성 / 카나이 = 틀의 것(내가 낀 아이템은 빼고, 틀이 끼는 것을 내가 카나이에 넣었으면 그대로 — 맞바꾼 것은 같은 구성)
+       후보 = 실제 줄 그대로 + 한 줄을 그 칸의 다른 주요 옵션(최대치)으로 바꾼 것. 돌릴 수 있는 줄은 enchLv(35_account acctFetch): 1 = 이미 돌린 그 줄만, 2·3 = 홈을 돌렸으므로 없음, 0·모름 = 주요 줄 아무거나 하나
+       plan.noEnchant = 마법 부여 후보 없이(견줄 바탕: 기술·카나이·보석·칼데산·정복자만 다시 맞춘 것)
+       일반 보석(투구·갑옷·바지) = 낀 것을 빼고 홈 수만 넘김 → 풀이기가 종류를 고름(opts.gems) / 칼데산 = 줄을 빼고 능력치 풀로(등급은 그대로, 없는 장비·안 보이는 칸은 125 — "빼먹은 칼데산이 있으면 125로 계산") → 풀이기가 주능력치/활력으로 나눔
+       전설 보석 = 틀의 보석으로(등급은 그 자리의 지금 등급 — planR, plan.gemRank = data/leg_gem_rank.json 을 넘길 때만) / 보조 줄도 후보(아이템의 보조 풀에서, 계산에 들어가는 것만) / 무기 공격력 줄도 후보
+     아직 안 한 것: 무기 보석은 모델 기본(에메랄드)
+   돌려주는 meta[k][번호] = {line: [갈래, 몇째] | null, from: 뺀 줄 문장, to: 넣은 옵션 id} — 답을 사람이 읽게 옮길 때 씀 */
+const SOCK_SLOTS = {head: 1, chest: 1, pants: 1};
+/* 전설 보석 한 개의 그 등급 문장(계획 방식 — 추천 보석으로 바꿨을 때): data/leg_gem_rank.json(tools/gem_rank.py — 블리자드 0등급 문장 + 수집 기록으로 확인한 등급당 증가)의 식으로 숫자를 채움 */
+function gemTextAt(G, rank){ let i = -1; const t = G.text0.replace(/\d[\d,]*(?:\.\d+)?/g, m => { i++; const st = G.steps.find(x => x.i === i); return st ? (st.v0 + st.per * rank).toFixed(2) : m; }); return G.name + ' - ' + rank + '등급 ' + t; }
+function planR(r, tv, gemRank, own0){ const slug = id => String(id || '').split('/').pop(), sb = tv.skillbar || {skills: [], passives: []}, worn = Object.values(r.items).map(x => x.name);
+  const nameOf = id => (D.itemsById[String(id).split('@')[0]] || {}).name, tplWorn = Object.values(tv.slots).map(x => nameOf(x.item)), tplCube = (tv.cube || []).filter(Boolean);
+  const cube = tplCube.filter(n => !worn.includes(n)).concat((r.cube || []).filter(n => n && tplWorn.includes(n) && !worn.includes(n)));
+  /* 전설 보석 = 틀의 보석으로, 등급은 바꿔 끼는 자리의 지금 보석 등급(그 보석의 최대 등급까지). 사용자 2026-11-27 20:46 "보석에 대해서는 같은 등급, 종류는 바꾸는데 비용이들지 않으므로 추천보석으로의 교체추천."
+     영웅이 이미 가진 틀 보석은 그대로, 틀에 없는 보석을 틀에 있고 영웅에게 없는 보석으로 차례대로 바꿈. 안 보이는 장신구 칸의 보석은 건드리지 않음(calc 의 추정 그대로). 등급별 수치 표(gemRank)가 없으면 바꾸지 않음 */
+  let items = r.items, gemsFull = r.gemsFull || []; const swaps = [];
+  if (gemRank && gemRank.gems) { const LGN = Object.fromEntries(Object.entries(D.config.legGems || {}).map(([id, g]) => [g.name, id])), want = [...new Set(Object.values(tv.legGems || {}))].map(id => (D.config.legGems[id] || {}).name).filter(Boolean);
+    const haveN = [...new Set(Object.values(r.items).flatMap(it => (it.gems || []).filter(n => n && LGN[n])))], need = want.filter(n => !haveN.includes(n)), extra = haveN.filter(n => !want.includes(n));
+    for (let i = 0; i < Math.min(need.length, extra.length); i++) { const G = gemRank.gems[LGN[need[i]]], old = gemsFull.find(g => g.name === extra[i]); if (!G || !old) continue;
+      const cap = parseInt((D.config.legGems[LGN[need[i]]] || {}).rank, 10) || 150, rank = Math.min(old.rank || 0, cap); swaps.push({from: extra[i], to: need[i], rank});
+      items = Object.fromEntries(Object.entries(items).map(([k, it]) => [k, (it.gems || []).includes(extra[i]) ? {...it, gems: it.gems.map(n => n === extra[i] ? need[i] : n)} : it]));
+      gemsFull = gemsFull.map(g => g.name === extra[i] ? {name: need[i], rank, text: gemTextAt(G, rank)} : g); } }
+  /* own = 내 것 그대로 둘 것 {skills, passives, cube, gems} — 추천 것으로 바꾼 쪽이 더 낮은 영웅을 가려 보려고(tools/milp/hero_plan.js --steps) */
+  const own = own0 || {};
+  return {...r, ...(own.gems ? {} : {items, gemsFull}), gemSwaps: own.gems ? [] : swaps, ...(own.skills ? {} : {skills: (sb.skills || []).map(s => [slug(s[0]), s[1]])}), ...(own.passives ? {} : {passives: (sb.passives || []).map(slug)}), ...(own.cube ? {} : {cube: [...new Set(cube)]})}; }
+/* 영웅의 속성 = 주 공격 기술(틀의 mainSkill)에 낀 룬의 속성(data/skills.json 의 elements — 블리자드 게임 가이드). 장비의 속성 피해 줄이 아니라 룬으로 정함:
+   사용자 2026-11-27 20:46 "다른속성의 경우 다른 세팅으로 봐야해. 예를들어 투검(냉기)와 투검(화염)은 다른 세팅이야." 틀 속성과 다르면 다른 세팅(TODO O8).
+   2026-11-28 수집 기록: 룬은 번개인데 장비 속성 줄이 화염·신성·물리인 용기가 여럿 — 장비 줄로 속성을 정하면 이들이 '화염 용기'로 잘못 읽힘.
+   돌려줌: 속성 이름('번개' 등) 또는 null(그 기술이 기술 칸에 없음) */
+const RUNE_EL = {fir: '화염', lit: '번개', hol: '신성', col: '냉기', phy: '물리', arc: '비전', psn: '독'};
+function mainElemOf(r, tpl){ const ent = Object.entries(D.skills.skills).find(([id, s]) => s.name === tpl.mainSkill && (r.skills || []).some(x => id.endsWith('/' + x[0]))); if (!ent) return null;
+  const mine = r.skills.find(x => ent[0].endsWith('/' + x[0])), code = (ent[1].elements || {})[mine[1] || 'x']; return RUNE_EL[code] || null; }
+/* 가장 변경이 적은 추천 세팅(변형) 고르기 — "지금 바꿀 것"이 어느 변형의 기술·패시브·카나이·전설 보석을 추천할지.
+   사용자 2026-11-27 20:53 "다. 가장 변경이 적은 추천 세팅으로 추천해. 카나이는 변경비용이 안든다고 판단하고. 가. 맞아. 알아서 더 수치가 좋은쪽을 넣었을테니 그것까지 고려해줄 필요가 없어."
+   후보 = 영웅 세팅 묶음(groupId)의 변형 중 속성이 영웅의 주 기술 룬 속성과 같은 것(다르면 다른 세팅 — mainElemOf).
+   비용 = 바꿔 껴야 하는 장비 수: 변형이 끼는 아이템 중 영웅이 안 낀 것. 세지 않는 것:
+     · 안 보이는 칸(r.missing — 추정으로 채우는 칸)
+     · 세트 부위의 자리만 다른 것: 세트 아이템은 이름이 아니라 세트별 부위 수로 견줌(어둠 바지 + 크림슨 장화 ↔ 크림슨 바지 + 어둠 장화는 같은 것)
+     · 끼는 것과 카나이가 서로 뒤바뀐 짝(가): 변형은 A 를 끼고 B 를 카나이에, 영웅은 B 를 끼고 A 를 카나이에 → 같은 것으로 봄
+   장비 수가 같으면 돈 안 드는 변경(카나이·기술 룬·패시브·전설 보석 가운데 영웅과 다른 것)이 적은 쪽, 그것도 같으면 묶음의 변형 순서(db/grp_variant.csv).
+   돌려줌: [{id, tpl, gear: [바꿔 낄 아이템 이름], free: 돈 안 드는 변경 수}] 비용 낮은 순(빈 배열 = 속성이 맞는 변형 없음) */
+function leastChange(r, groupId){ let grp = null, builds = []; for (const sn of D.builds.seasons) for (const c of sn.classes) { const g = (c.groups || []).find(x => x.id === groupId); if (g) { grp = g; builds = c.builds; } } if (!grp) return [];
+  const nameOf = id => (D.itemsById[String(id).split('@')[0]] || {}).name, slug = id => String(id || '').split('/').pop(), worn = Object.values(r.items || {}).map(x => x.name), myCube = (r.cube || []).filter(Boolean);
+  const hidden = (r.missing || []).map(m => HP.SLOTMAP[m]).filter(Boolean), ring = k => k === 'ring_left_slot' || k === 'ring_right_slot';
+  const myGems = [...new Set(Object.values(r.items || {}).flatMap(it => (it.gems || []).filter(Boolean)))], mySk = (r.skills || []).map(x => x[0] + ':' + x[1]), myPa = r.passives || [];
+  const byName = {}; for (const it of Object.values(D.itemsById)) if (it.quality === 'set' && it.set && !byName[it.name]) byName[it.name] = it.set; const setOf = n => byName[n] || null;
+  const out = []; grp.variants.forEach((v, seq) => { const tpl = builds.find(b => b.id === v.build); if (!tpl) return; const el = mainElemOf(r, tpl); if (el && tpl.elementLabel && el !== tpl.elementLabel) return;
+    let need = Object.entries(tpl.slots).map(([k, x]) => ({k, n: nameOf(x.item)})).filter(x => !worn.includes(x.n));
+    for (const h of hidden) { const i = need.findIndex(x => x.k === h || (ring(h) && ring(x.k))); if (i >= 0) need.splice(i, 1); }
+    { const cnt = {}; for (const x of Object.values(tpl.slots)) { const sid = setOf(nameOf(x.item)); if (sid) cnt[sid] = (cnt[sid] || 0) + 1; } for (const n of worn) { const sid = setOf(n); if (sid && cnt[sid] != null) cnt[sid]--; }
+      need = need.filter(x => { const sid = setOf(x.n); if (!sid) return true; if (cnt[sid] > 0) { cnt[sid]--; return true; } return false; }); }
+    const tCube = (tpl.cube || []).filter(Boolean), tWorn = Object.values(tpl.slots).map(x => nameOf(x.item)), extra = worn.filter(n => !tWorn.includes(n) && tCube.includes(n));
+    need = need.filter(x => { if (myCube.includes(x.n) && extra.length) { extra.pop(); return false; } return true; });
+    const sb = tpl.skillbar || {skills: [], passives: []}, tGems = [...new Set(Object.values(tpl.legGems || {}))].map(id => (D.config.legGems[id] || {}).name).filter(Boolean), LG = new Set(Object.values(D.config.legGems || {}).map(g => g.name));
+    const free = tCube.filter(n => !myCube.includes(n) && !worn.includes(n)).length + (sb.skills || []).filter(x => !mySk.includes(slug(x[0]) + ':' + x[1])).length + (sb.passives || []).filter(x => !myPa.includes(slug(x))).length + (myGems.some(n => LG.has(n)) ? tGems.filter(n => !myGems.includes(n)).length : 0);
+    out.push({id: tpl.id, tpl, gear: need.map(x => x.n), free, seq}); });
+  return out.sort((a, b) => a.gear.length - b.gear.length || a.free - b.free || a.seq - b.seq); }
+/* opt.strict = {elem} (계획 방식이 아닐 때): "지금 바꿀 것"이 견줄 바탕 — 지금 장비 그대로지만 계획 계산과 같은 잣대로(속성 = elem 고정, 종수도 해탈은 재감 문턱을 실제로 맞춰야 유지).
+   사용자 2026-11-27 23:28 "종수도는 해탈  문턱을 맞춰서 계산해야지." 순위표의 지금 수치(calc 기본)는 그대로 */
+function heroModel(r0, opt){ opt = opt || {}; const plan = opt.plan || null, r = plan ? planR(r0, plan.tpl, plan.gemRank, plan.own) : r0;
+  const P = calc(r, 0, {...opt, hero: true, plan: plan ? {elem: plan.tpl.elementLabel || null} : null}), b = P.build, keys = Object.keys(b.slots), byKey = Object.fromEntries(P.items.map(x => [x.key, x])), cands = new Map(), sel = {}, memo = {}, meta = {}, fns = {};
+  const last = keys[keys.length - 1], cal = [];
+  for (const k of keys) { const x = byKey[k], item = D.itemsById[b.slots[k].item], list = [], M0 = meta[k] = [], F = fns[k] = [];
+    const add = (f, m, wOff) => { list.push({c: ['@hero', k, list.length], r: null, ...(wOff != null ? {wOff} : {})}); F.push(f); M0.push(m); };
+    if (!x) { add(null, {line: null}); if (plan) cal.push(r.missing.length === 1 ? (P.calMain ? P.calMain / 5 : 125) : 0); }   /* 안 보이는 칸의 칼데산: 지금 계산(fillMissing)이 채우는 경우(한 칸만 안 보임)에만 — 여러 칸이 안 보이면(API 누락) 지금 계산처럼 없는 것으로. 2026-11-28 검산에서 찾음(四十賽季: 5칸 누락인데 칼데산 5개를 더 쳐서 0.8단 높았음) */
+    else if (!plan) add(P.slotFn(x.slot, x.it), {line: null});
+    else { const it = x.it, slotId = item.slot, sock = SOCK_SLOTS[slotId] ? (it.gems || []).filter(Boolean).length : 0;
+      const calLine = (it.primary || []).find(t => /칼데산/.test(t)), cr = calLine && IT.read(calLine, 'p'); cal.push(cr && cr.cal != null ? cr.cal : 125);
+      const base = {...it, primary: (it.primary || []).filter(t => !/칼데산/.test(t)), gems: SOCK_SLOTS[slotId] ? [] : it.gems};
+      /* 무기 공격력(무기 칸): 값이 칸 밖(계산 옵션의 덮어쓰기)이 아니라 후보를 따라가게 a.wdmgBy[칸] 에 적음(20_stats 가 읽음). wv = 최대치, w0 = 실제 굴림(줄이 없으면 calc 처럼 최대치로 봄).
+         무기 공격력 줄을 돌리면 무기 공격력만 다시 나옴 — 사용자 2026-11-27 23:05 "무기공격력줄은 돌리면 무기공격력밖에 안나와. 공격력줄이 없어지긴 무슨." → 그 줄의 후보는 '무기 공격력 최대치' 하나뿐 */
+      const wF = item.fixed.find(f => D.affixes[f.affix].group === 'random_weapon_damage'), isWK = !!wF && P.c.wKeys.includes(k), wv = isWK ? M.affixMax(wF.affix, item.id) : 0, w0 = isWK ? ((P.opts.valOverride[k] || {})[wF.affix] != null ? P.opts.valOverride[k][wF.affix] : wv) : 0;
+      const mk = (it2, aid, wd) => { const f0 = P.slotFn(x.slot, it2); return a => { f0(a); if (sock) a.sockets[slotId] = (a.sockets[slotId] || 0) + sock; if (isWK) (a.wdmgBy || (a.wdmgBy = {}))[k] = wd != null ? wd : w0;
+        if (aid) { const g = D.affixes[aid].group, v = M.affixMax(aid, item.id), ck = a.curKey; a.curKey = k;
+          if (g === 'single_resist') M.addAffix(a, b, 'all_resist', v * P.resOne, slotId, 1); else M.addAffix(a, b, aid, v, slotId, aid === 'sockets' ? (D.slotDefs[slotId].socketN || 1) : 1); a.curKey = ck; } }; };
+      const wOff0 = isWK && wv > 0 ? 1 - w0 / wv : null;
+      add(mk(base, null), {line: null}, wOff0);
+      const lv = it.enchLv != null ? it.enchLv : it.ench ? 1 : undefined;   /* 확신 단계가 없는 옛 기록: 돌린 줄 표시가 있으면 1, 없으면 모름(아무 줄) */
+      const can = (kind, i) => !plan.noEnchant && (lv === 1 ? !!(it.ench && it.ench[0] === kind && it.ench[1] === i) : !(lv === 2 || lv === 3));
+      /* ── 주요 줄 하나를 그 칸의 다른 주요 옵션(최대치)으로 */
+      const aids = (it.primary || []).map(t => /칼데산/.test(t) ? null : aidOf(t, item.id)), hasSock = (it.gems || []).filter(Boolean).length > 0;
+      let pool = []; try { pool = M.poolOf(item.id).map(e => e[0]).filter(aid => D.affixes[aid] && D.affixes[aid].kind !== 'secondary' && D.affixes[aid].group !== 'random_weapon_damage' && !(aid === 'sockets' && (!D.slotDefs[slotId].socketN || hasSock || !SOCK_SLOTS[slotId]))); } catch (e) {}
+      (it.primary || []).forEach((t0, i) => { if (!can('primary', i) || /칼데산/.test(t0) || !aids[i]) return;   /* 못 읽는 줄(전설 효과 등)은 돌릴 수 없는 줄로 봄 */
+        if (D.affixes[aids[i]].group === 'random_weapon_damage') { if (isWK && w0 < wv - 1e-9) add(mk(base, null, wv), {line: ['primary', i], from: t0, to: wF.affix}, 0); return; }
+        const others = new Set(aids.filter((a2, j) => a2 && j !== i).map(a2 => M.rollKey(a2)));
+        /* 같은 옵션을 최대치로 다시 돌리는 것도 후보(aid === aids[i]) — 이미 돌린 줄만 돌릴 수 있는 장비에서 흔한 추천 */
+        for (const aid of pool) { if (others.has(M.rollKey(aid))) continue;
+          add(mk({...base, primary: base.primary.filter(t => t !== t0)}, aid), {line: ['primary', i], from: t0, to: aid}, wOff0); } });
+      /* ── 보조 줄 하나를 그 아이템의 보조 풀(표 item_secondary_pool — 00_core secInfo, 출처 d3recipes 시즌 40)에 있는 다른 보조 옵션으로. 사용자 2026-11-27 20:46 "보조도 돌릴 수 있어야지.", 22:45 "보조옵션 자료도 있을텐데"
+           계산에 들어가는 것만 후보: 단일 저항(→ 모든 저항 환산), 근접·원거리 피해 감소, 적중 시 오한·감속, 최대 자원. 풀을 모르는 아이템(표에 없음)은 후보 없음. 못 읽는 줄(전설 효과 문구)은 못 돌리는 줄 */
+      const SU = L => !L ? null : L.affix === 'Resistance' ? 'single_resist' : L.affix === 'Damage_Percent_Reduction_From_Melee' ? 'melee_damage_reduction' : L.affix === 'Damage_Percent_Reduction_From_Ranged' ? 'ranged_damage_reduction'
+        : L.affix === 'On_Hit_Chill_Proc_Chance' ? 'chill_on_hit' : L.affix === 'On_Hit_Slow_Proc_Chance' ? 'slow_on_hit' : L.affix === 'Resource_Max_Bonus' ? (L.param === 'Spirit' ? 'max_spirit' : L.param === 'Discipline' ? 'max_discipline' : 'max_other') : 'x:' + L.affix;
+      const sInfo = M.secInfo(item) || (item.rangeAs && D.itemsById[item.rangeAs] && M.secInfo(D.itemsById[item.rangeAs])) || null, sUnits = (it.secondary || []).map(t => SU(IT.read(t, 's')));
+      const SADD = {single_resist: a => M.addGroup(a, 'all_resist', M.affixMax('single_resist', item.id) * P.resOne), melee_damage_reduction: a => M.addGroup(a, 'mrdrM', M.affixMax('melee_or_ranged_reduction', item.id)), ranged_damage_reduction: a => M.addGroup(a, 'mrdrR', M.affixMax('melee_or_ranged_reduction', item.id)),
+        chill_on_hit: a => { a.softcc = (a.softcc || 0) + M.softK('chill_on_hit', M.affixMax('chill_on_hit', item.id)); }, slow_on_hit: a => { a.softcc = (a.softcc || 0) + M.softK('slow_on_hit', M.affixMax('slow_on_hit', item.id)); },
+        max_discipline: r.cls === 'dh' ? a => { a.max_discipline += M.affixMax('max_discipline', item.id); } : null, max_spirit: r.cls === 'monk' ? a => { a.max_discipline += M.affixMax('max_spirit', item.id); } : null};
+      if (sInfo) (it.secondary || []).forEach((t0, i) => { if (!can('secondary', i) || !sUnits[i]) return;
+        for (const [u] of sInfo.units) { const fa = SADD[u]; if (!fa || sUnits.includes(u)) continue; try { fa(M.newAcc()); } catch (e) { continue; }   /* 범위를 모르는 옵션은 건너뜀 */
+          const f0 = mk({...base, secondary: it.secondary.filter(t => t !== t0)}, null); add(a => { f0(a); fa(a); }, {line: ['secondary', i], from: t0, to: u}, wOff0); } }); }
+    cands.set(b.slots[k], list); sel[k] = list[0].c; }
+  b.hero = {...(plan && plan.noTie ? {noTie: true} : {}) /* 값만 필요한 풀이(장비 교체 순서 tools/milp/hero_gear.js)는 동점 처리를 건너뜀 — point.js 가 읽음(2026-11-29) */, cands, ops: (key, c) => { const id = key + '|' + c[2]; return memo[id] || (memo[id] = (fns[key][c[2]] ? [['@fn', fns[key][c[2]]]] : []).concat(key === last ? [['@fn', P.baseFn]] : [])); }};
+  const {paragon, paraVit, ...base} = P.opts; b.optsBase = plan ? {...base, valOverride: {}, augRank: cal.reduce((s2, x) => s2 + x, 0) / keys.length} : base;   /* 계획 방식의 무기 공격력은 후보가 들고 감(a.wdmgBy) */
+  /* 영웅용 기준점: 화면의 지금 단수(34_herocalc heroEval)는 공격력 = st.dmg × gemK ÷ (세팅의 보석 배율 buildGemK(tpl)), 강인함 = st.toughOne ÷ extra 를 세팅 기준점에 견줌.
+     풀이기는 st.dmg·st.tough 를 기준점에 견주므로(40_gr150 tiers150) 그 상수를 기준점 쪽에 접음: D × (세팅 배율 ÷ gemK), T × extra → 같은 단수가 나옴(딜러는 st.tough = st.toughOne).
+     이 기준점은 풀이기(tools/milp/point.js)와 50_path fromPath 만 읽음 — 모델 안에서 기준점을 보는 곳(꼬맹이 보호막 상시 판단 26_class_monk·28_class_wizard, 속도 풀이 21_speed)은 화면 계산과 같이 세팅 기준점 그대로
+     (2026-11-27: 모델의 gr150RefFor 에 걸었더니 불새 1명의 공격력이 화면 계산과 84% 달라져 되돌림). 꼬맹이를 끼고 상수가 1 이 아닌 영웅은 풀이기의 보호막 갈래 문턱이 모델과 그 상수만큼 어긋날 수 있음(답은 다시 계산해 내므로 수치는 맞고, 고른 것이 최선이 아닐 수 있음).
+     opt.refTpl = 화면이 이 영웅의 세팅으로 가려낸 틀(S.tpl — 변형까지 가림). calc 의 틀(표본 규칙의 tpl_setup)과 다를 수 있고 기준점·보석 배율은 화면과 같은 틀 것을 써야 단수가 같음(2026-11-27: calc 의 틀로 했더니 종수도 3명의 딜이 0.6~0.9단 달랐음) */
+  { const rt = opt.refTpl || (plan && plan.tpl) || P.tpl, f = M.gr150RefFor(rt), gk = buildGemK(rt); b.heroRef = {...f, D: f.D * gk / P.gemK, T: f.T * P.extra}; }
+  return {build: b, sel, rr: Object.fromEntries(keys.map(k => [k, null])), meta, cal, gemSwaps: r.gemSwaps || [], gemK: P.gemK, extra: P.extra, elem: P.elem, setup: P.setup, tpl: P.tpl, guessed: P.guessed, r, mainLabel: P.main}; }
+module.exports = {tooManyMissing, leastChange, mainElemOf, calc, setupOf, vitFor: (r, s) => vitFor(r, s), buildGemK, calcSupport, supSetupOf, heroModel};
 
-  __heroLib = module.exports; return __heroLib; }
+  __heroLib = module.exports;
+  { const module = {exports: {}};
+/* "지금 바꿀 것" 풀이기의 답을 영웅 자료(장비 글)로 다시 적음 — 2026-11-28, TODO O3(설계 docs/O3_지금_바꿀_것_설계.md).
+   쓰는 곳: ① 검산 — 다시 적은 영웅을 화면의 지금 수치를 내는 계산(tools/tough_calc.js calc, 장비 글을 읽는 길)으로 계산해 풀이기가 말한 단수와 같은지 봄(tools/milp/hero_plan.js).
+            ② 바꿀 것 목록 — 무엇을 무엇으로 바꾸는지(마법 부여 줄, 일반 보석, 칼데산 종류).
+   넣는 것: m = tough_calc heroModel(r, {plan}) 의 결과, s = 풀이기 답(point.js pointSolver — sel·gems·v), o = {tpl: 추천 변형, P, line(aid, 아이템 id) → 주요 옵션 글(최대치), mainLabel: 주능력치 이름, gemName: {diamond: 글 …}}
+   돌려줌: {r: 다시 적은 영웅 자료, changes: [{slot, kind, from, to}], calVit: 활력 칼데산 합, calExact: 칼데산을 장비 단위로 나눠도 풀이기의 활력 포인트를 정확히 맞출 수 있었는지}
+
+   칼데산(사용자 2026-11-27 20:46 "등급은 두고 종류만. 빼먹은 칼데산이 있으면 125로 계산하고 추천 변경에 포함."):
+     풀이기는 칼데산과 정복자를 한 능력치 풀로 보고 그중 활력 포인트 v 를 정함. 칼데산은 장비 하나가 통째로 주능력치나 활력(등급 × 5)이라, 활력 칼데산의 합 C 는
+     v − (정복자로 찍을 수 있는 포인트) ≤ C ≤ v 이기만 하면 나머지를 정복자가 메워 풀이기의 답과 똑같아짐. 그 범위 안에서 종류를 바꾸는 장비 수가 가장 적은 조합을 고름(같으면 C 가 큰 쪽 — 정복자 활력을 덜 씀).
+     범위에 드는 조합이 없으면 가장 가까운 조합(calExact = false) — 그때는 검산 단수가 풀이기 답과 조금 다를 수 있음.
+     안 보이는 칸의 칼데산은 건드리지 않음(calc 의 추정 = 주능력치). */
+const {D, M} = require('./engine.js'), IT = require('../item_text.js'), HP = require('../hero_parse.js');   // 페이지에도 실림(build.py hero_calc — heroCalcLib().applyPlan): require 는 이 세 꼴만(그쪽 흉내가 이름으로 가려 줌)
+const SOCK = {head: 'head', chest: 'armor', pants: 'armor'};   // 부위 → 풀이기 답의 보석 자리(gems.head / gems.armor). tough_calc SOCK_SLOTS 와 같은 세 부위
+const SEC = {single_resist: (id) => IT.write({affix: 'Resistance', param: 'Cold', v: M.affixMax('single_resist', id)}), melee_damage_reduction: id => IT.write({affix: 'Damage_Percent_Reduction_From_Melee', v: M.affixMax('melee_or_ranged_reduction', id)}),
+  ranged_damage_reduction: id => IT.write({affix: 'Damage_Percent_Reduction_From_Ranged', v: M.affixMax('melee_or_ranged_reduction', id)}), chill_on_hit: id => IT.write({affix: 'On_Hit_Chill_Proc_Chance', v: M.affixMax('chill_on_hit', id)}),
+  slow_on_hit: id => IT.write({affix: 'On_Hit_Slow_Proc_Chance', v: M.affixMax('slow_on_hit', id)}), max_discipline: id => IT.write({affix: 'Resource_Max_Bonus', param: 'Discipline', v: M.affixMax('max_discipline', id)}),
+  max_spirit: id => IT.write({affix: 'Resource_Max_Bonus', param: 'Spirit', v: M.affixMax('max_spirit', id)})};
+const MAINGEM = {'민첩': 'emerald', '지능': 'topaz', '힘': 'ruby'};
+function applyPlan(m, s, o){ const r0 = m.r, items = {}, changes = [], cals = [], b = m.build, mainRe = new RegExp('^' + o.mainLabel + ' \\+');
+  for (const [slot, it0] of Object.entries(r0.items)) { const k = HP.SLOTMAP[slot], cfg = b.slots[k], item = cfg && D.itemsById[cfg.item]; if (!item || !s.sel[k]) { items[slot] = it0; continue; }
+    const x = m.meta[k][s.sel[k][2]] || {line: null}, slotId = item.slot; let primary = (it0.primary || []).slice(), secondary = (it0.secondary || []).slice(), gems = (it0.gems || []).slice(), addSock = 0;
+    if (x.line && x.line[0] === 'primary') { const i = x.line[1];
+      if (x.to === 'sockets') { primary[i] = null; addSock = D.slotDefs[slotId].socketN || 1; changes.push({slot, kind: '마법 부여', from: x.from, to: '홈'}); }
+      else { const t = o.line(x.to, item.id); if (!t) throw new Error('hero_apply: 글로 못 쓰는 옵션 ' + x.to); primary[i] = t; changes.push({slot, kind: '마법 부여', from: x.from, to: t}); } }
+    if (x.line && x.line[0] === 'secondary') { const f = SEC[x.to]; if (!f) throw new Error('hero_apply: 글로 못 쓰는 보조 옵션 ' + x.to); const t = f(item.id); changes.push({slot, kind: '마법 부여(보조)', from: x.from, to: t}); secondary[x.line[1]] = t; }
+    if (SOCK[slotId]) { const n = gems.filter(Boolean).length + addSock, want0 = s.gems[SOCK[slotId]], want = slotId !== 'head' && want0 === 'emerald' ? MAINGEM[o.mainLabel] || want0 : want0, nm = o.gemName[want], old = gems.filter(Boolean);   /* 모델의 갑옷·바지 'emerald' = 주능력치 보석(config.model.gems — 이름표가 민첩 기준) → 직업의 주능력치 보석으로 적음 */
+      if (n && (addSock || old.some(g => HP.GEM(g) !== want))) changes.push({slot, kind: '보석', from: old.join(', ') || '없음', to: nm + ' × ' + n}); gems = Array.from({length: n}, () => nm); }
+    const ci = primary.findIndex(t => t && /칼데산/.test(t)), cr = ci >= 0 ? IT.read(primary[ci], 'p') : null, rank = cr && cr.cal != null ? cr.cal : 125;
+    cals.push({slot, rank, pts: rank * 5, cur: ci < 0 ? 'none' : /^활력 \+/.test(primary[ci]) ? 'vit' : mainRe.test(primary[ci]) ? 'main' : 'other', old: ci >= 0 ? primary[ci] : null});
+    if (ci >= 0) primary[ci] = null; items[slot] = {...it0, primary: primary.filter(Boolean), secondary, gems}; }
+  /* 칼데산 종류 나누기 — 조합 전부(장비 13개 이하 → 8192 가지)에서 고름 */
+  /* 풀이기가 고른 '주능력치가 아닌 칼데산' 개수(s.aug — 힘 = 방어도, 지능 = 저항. 주능력치가 그것인 직업에는 없음): 이미 그 종류인 장비를 먼저, 모자라면 등급 높은 순으로 채움. 그 장비들은 아래 활력 나누기에서 뺌 */
+  const offOf = {}; for (const [stat, lab] of [['strength', '힘'], ['intelligence', '지능']]) { let need = lab === o.mainLabel ? 0 : Math.round((s.aug && s.aug[stat]) || 0);
+    if (need <= 0) continue; const re = new RegExp('^' + lab + ' \\+'), idx = cals.map((c, i) => i).filter(i => offOf[i] == null), mean = cals.reduce((t, c) => t + c.pts, 0) / cals.length; let bestM = null;
+    /* 풀이기는 칼데산 등급을 평균 하나로 봄(optsBase.augRank) → 장비마다 등급이 다르면 고른 장비들의 합이 '개수 × 평균'과 다름. 이미 그 종류인 장비를 가장 많이 살리고, 그다음 합이 평균에 가장 가까운 조합 */
+    for (let mask = 0; mask < (1 << idx.length); mask++) { let k = 0, sum = 0, keep = 0; for (let b = 0; b < idx.length; b++) if (mask >> b & 1) { k++; sum += cals[idx[b]].pts; if (re.test(cals[idx[b]].old || '')) keep++; } if (k !== Math.min(need, idx.length)) continue;
+      const key = [-keep, Math.abs(sum - k * mean)]; if (!bestM || key[0] < bestM.key[0] || (key[0] === bestM.key[0] && key[1] < bestM.key[1])) bestM = {mask, key}; }
+    if (bestM) idx.forEach((i, b) => { if (bestM.mask >> b & 1) { offOf[i] = lab; if (re.test(cals[i].old || '')) cals[i].cur = 'off:' + lab; } }); }
+  const pf = M.paragonFree(o.P), lo = Math.max(0, s.v - pf), hi = s.v, n = cals.length; let best = null;
+  for (let mask = 0; mask < (1 << n); mask++) { let C = 0, ch = 0; for (let i = 0; i < n; i++) { const vit = mask >> i & 1; if (offOf[i] != null) { if (vit) { C = -1; break; } continue; } if (vit) C += cals[i].pts; if (cals[i].cur !== (vit ? 'vit' : 'main')) ch++; }
+    if (C < 0) continue;
+    const miss = C < lo ? lo - C : C > hi ? C - hi : 0, key = [miss, ch, -C]; if (!best || key[0] < best.key[0] || (key[0] === best.key[0] && (key[1] < best.key[1] || (key[1] === best.key[1] && key[2] < best.key[2])))) best = {mask, C, key}; }
+  cals.forEach((c, i) => { const vit = best.mask >> i & 1, kind = offOf[i] != null ? 'off:' + offOf[i] : vit ? 'vit' : 'main', t = (offOf[i] || (vit ? '활력' : o.mainLabel)) + ' +' + c.pts + ' (칼데산의 절망 ' + c.rank + '등급)'; items[c.slot] = {...items[c.slot], primary: items[c.slot].primary.concat([t])};
+    if (c.cur !== kind) changes.push({slot: c.slot, kind: '칼데산', from: c.old || '없음', to: t}); });
+  return {r: {...r0, items}, changes, calVit: best.C, calExact: best.key[0] === 0}; }
+module.exports = {applyPlan};
+
+    __heroLib.applyPlan = module.exports.applyPlan; }
+  return __heroLib; }
 </script>
 <script id="milp-src" type="text/plain">
 function milpLib(highsFactory){ const process = {env: {}, argv: []}, cache = {}, defs = {
@@ -3882,7 +4135,7 @@ function setup0(b, dom, withCost){
   for (const k of keys) { cands[k] = M.slotCandidates(b.slots[k], b); const item = D.itemsById[b.slots[k].item], wF = item.fixed.find(f => D.affixes[f.affix].group === 'random_weapon_damage');
     contrib[k] = cands[k].map(cd => { const a = M.newAcc(); a.curKey = k; M.applyOps(a, M.slotOps(c, b, k, cd.c, cd.r, undefined));
       return {itemDex: a.itemDex, itemVit: a.itemVit, life_on_hit: a.life_on_hit, life_regen: a.life_regen, life_on_kill: a.life_on_kill, melee_or_ranged_reduction: a.melee_or_ranged_reduction || 0, softcc: a.softcc || 0, crit_chance: a.crit_chance, crit_damage: a.crit_damage, elem: a.elem, skill: a.skill, elite_damage: a.elite_damage, area_damage: a.area_damage, attack_speed: a.attack_speed, life_percent: a.life_percent, all_resist: a.all_resist, armor: a.armor, dmgAvg: a.dmgAvg, elite_damage_reduction: a.elite_damage_reduction,
-        sH: a.sockets.head || 0, sA: (a.sockets.chest || 0) + (a.sockets.pants || 0), weapon_damage_percent: a.dmgpBy[k] || 0, iasW: a.iasBy[k] || 0, cdrLog: a.cooldown_reduction.reduce((s, x) => s + Math.log(1 - x), 0), wOff: wF && cd.r === wF.affix ? 1 : 0, ...Object.fromEntries(xf.map(f => [f, EXTRA[f](a)])),
+        sH: a.sockets.head || 0, sA: (a.sockets.chest || 0) + (a.sockets.pants || 0), weapon_damage_percent: a.dmgpBy[k] || 0, iasW: a.iasBy[k] || 0, cdrLog: a.cooldown_reduction.reduce((s, x) => s + Math.log(1 - x), 0), wOff: cd.wOff != null ? cd.wOff /* 영웅 장비 갈래: 무기 공격력이 최대치에 못 미치는 몫(1 − 값 ÷ 최대) — 식은 '기본 + 최대 × (1 − wOff)' 라 그대로 맞음(tools/tough_calc.js heroModel) */ : wF && cd.r === wF.affix ? 1 : 0, ...Object.fromEntries(xf.map(f => [f, EXTRA[f](a)])),
         ...(hat ? {cost: hat(k, cd)} : withCost ? {cost: 1 / Math.max(1e-12, M.matProb(k, b, cd.r, cd.c))} : {})}; }); }   // cost = 1 ÷ (1회당 정옵 확률) = 기대 시도 횟수(재료). 동점 처리 'mat' 일 때만 — 지배 판정에도 들어감(더 싼 후보는 남김)
   const nBefore = keys.reduce((s, k) => s + cands[k].length, 0);
   const EX = dom && form.exactFields ? Object.fromEntries(form.exactFields(b, {keys, contrib, c}).map(f => [f, 1])) : {};
@@ -3902,7 +4155,7 @@ const path = require('path'); const {D, M} = require(path.resolve(__dirname, '..
 const {E, V, plus, mul, LP} = require('./lp.js'), {setup} = require('./candidates.js'), {makeTangents} = require('./tangents.js');
 const key7 = v => Math.round(v * 1e7) / 1e7;
 function context(b, P, dom, withCost){
-  const S = setup(b, dom, withCost), {keys, c, CM, B, MD, cands, contrib} = S, G = MD.gems.options, nW = c.wKeys.length, lp = new LP(), pf = M.paragonFree(P), per = M.augPer({paragon: P, gemMode: 'solo'}), nSlots = keys.length;
+  const S = setup(b, dom, withCost), {keys, c, CM, B, MD, cands, contrib} = S, G = MD.gems.options, nW = c.wKeys.length, lp = new LP(), pf = M.paragonFree(P), per = M.augPer({...(b.optsBase || {}), paragon: P, gemMode: 'solo'}), nSlots = keys.length;
   /* 부위: 후보 하나씩 */
   const sum = f => { const e = E(); for (const k of keys) contrib[k].forEach((x, i) => { const v = f(x, k); if (v) e.t['x_' + k + '_' + i] = v; }); return e; };
   const slotSum = (k, f) => E(0, Object.fromEntries(contrib[k].map((x, i) => ['x_' + k + '_' + i, f(x)])));
@@ -3929,6 +4182,7 @@ function context(b, P, dom, withCost){
     lp.add(cells.reduce((e, cl) => plus(e, V(cl.y)), E()), '=', 1); axes.forEach(([expr], i) => lp.add(plus(cells.reduce((e, cl) => plus(e, V(cl.y, cl.vals[i])), E()), mul(expr, -1)), '=', 0)); return cells; };
   return {b, P, S, keys, c, CM, B, MD, G, nW, cands, contrib, lp, pf, per, nSlots, sum, slotSum, gH, gA, gW, mainPts, range, tans, tan, tanLog, tanCond, pw, levels, table, tables, E, V, plus, mul}; }
 module.exports = {context};
+/* (2026-11-27) 계산 옵션 앞의 ...(b.optsBase || {}) = 영웅 장비 갈래(b.optsBase — src/model/20_stats.js slotOps 주석, tools/tough_calc.js heroModel)의 바탕 옵션. 추천 세팅에는 없어 그대로 */
 
 },
 "form_wol": function(module, exports, require, process, __dirname){
@@ -3937,7 +4191,7 @@ module.exports = {context};
    ★ 계산식을 바꾸면(26_class_monk.js·20_stats.js) 이 파일도 같이 고칠 것. 한쪽만 고치면 check.js(굽기 전 자동 대조)가 어긋남을 잡고 굽기를 멈춤.
      수치만 바뀌는 수정(config 값)은 여기서 config 를 그대로 읽으므로 손댈 필요 없음. 근거: 사용자 2026-11-15 "모듈화해서, 수정시 계산식만 고치고"
    반환  {obj = ln 딜(꼬맹이 배율 빼고), lnT = ln 강인함, toughTans = 몸 쪽 접선 이름}. 꼬맹이(유지율·보호막 상시)는 point.js 가 처리
-   딜   해탈 문턱(재감 합 ≥ cdrMin 아니면 ×failMult) × 무기 × 공속 × (1 + 민첩) × (1 + 극확×극피) × (1 + 원소) × (1 + 기술) × (1 + 정예×비중) × 광역
+   딜   해탈(재감 합 ≥ cdrMin 이면 1, 아니면 켜진 비율로 평균 — 조각 직선) × 무기 × 공속 × (1 + 민첩) × (1 + 극확×극피) × (1 + 원소) × (1 + 기술) × (1 + 정예×비중) × 광역
    몸   생명력 × 방어도 × 저항 × 정예 피해 감소 × 상수(화합·성자 아츄 생명력 등). 생명력 = (기본 + 활력×계수)(1 + 생명력%) + 회복 1.5초분(적생×공속 + 초생)
    대조  2026-11-15 무작위 490개(4세팅): 최대 차 ln 딜 7e-8, ln 몸 8e-8
    ============================================================================================ */
@@ -3946,16 +4200,28 @@ function relaxTotals(b, S, r){ const path = require('path'), {D, M} = require(pa
   const key = cd => (cd.r || '') + '|' + cd.c.slice().sort().join(','), idx = k => cands[k].findIndex(cd => key(cd) === key({r: r.rr[k] || null, c: r.sel[k]}));
   const gH = MD.gems.options.head.find(g => g.id === r.gems.head), sH = keys.reduce((s, k) => s + contrib[k][idx(k)].sH, 0);
   const base = Math.log(1 - B.cooldown_reduction) + c.SB.cooldown_reduction.reduce((s, x) => s + Math.log(1 - x), 0) + (sH && gH && gH.cooldown_reduction ? Math.log(1 - gH.cooldown_reduction) : 0), cur = keys.reduce((s, k) => s + contrib[k][idx(k)].cdrLog, 0), gate = Math.log(1 - (E0.cdrMin - 1e-9));
-  return {cdrLog: base + cur <= gate ? {op: '<=', rhs: gate - base} : 'free'}; }
+  return base + cur <= gate ? {cdrLog: {op: '<=', rhs: gate - base}} : {}; }   /* 못 넘었으면 재감이 '켜진 시간 비율'로 딜에 들어가므로(2026-11-28) 다른 합계처럼 '같다'로 묶음 — 그전에는 'free'(유지선 아래는 무조건 × failMult 라 재감이 아무래도 좋았음) */
 module.exports = function formWol(ctx){
   const {b, c, CM, B, MD, G, nW, contrib, lp, per, sum, slotSum, gH, gA, gW, mainPts, range, tanLog, levels, table, E, V, plus, mul} = ctx, path = require('path'), {D, M} = require(path.resolve(__dirname, '../model.js'));
   const pg = MD.paragon, SB = c.SB, AU = MD.augment.stats;
-  const dex = plus(E(B.main_stat), mul(mainPts, pg.dexPerPoint), mul(sum(x => x.itemDex), SB.statMult), gA(g => g.main_stat));
-  const vit = plus(E(B.vitality), V('v', pg.vitPerPoint || 5), mul(sum(x => x.itemVit), SB.statMult), gA(g => g.vitality));
+  const dex = plus(E(B.main_stat), mul(mainPts, pg.dexPerPoint), mul(plus(sum(x => x.itemDex), gA(g => g.main_stat)), SB.statMult));   // 갑옷·바지 보석도 장비 기본 능력치(20_stats statsFromAcc 주석, 2026-11-28)
+  const vit = plus(E(B.vitality), V('v', pg.vitPerPoint || 5), mul(plus(sum(x => x.itemVit), gA(g => g.vitality)), SB.statMult));
   let obj = E();
   /* 해탈 문턱: ln(1 − 재감 합) = Σ ln(1 − 각 재감) 이라 일차식. up = 1 이면 문턱을 넘어야 함 */
   const E0 = CM.epiphany, LC = plus(E(Math.log(1 - B.cooldown_reduction) + SB.cooldown_reduction.reduce((s, x) => s + Math.log(1 - x), 0)), sum(x => x.cdrLog), gH(g => g.cooldown_reduction ? Math.log(1 - g.cooldown_reduction) : 0));
-  lp.v('up', 0, 1, 'b'); lp.add(plus(LC, V('up', 10)), '<=', Math.log(1 - (E0.cdrMin - 1e-9)) + 10); obj = plus(obj, E(Math.log(E0.failMult) + Math.log(M.coeMult(b)) + Math.log(M.skillDmgK(b) * M.gearDmgK(b, M.buildCache(b).sets))   /* 기술·패시브 × 장비·세트·주 기술 계수(28y_gearfx — 2026-11-25). 둘 다 이 세팅에선 상수 */), V('up', -Math.log(E0.failMult)));   // + 원소의 회동(상수 — 20_stats coeMult) + 기술·패시브 배율(상수 — 28z_skillfx, 2026-11-24)
+  lp.v('up', 0, 1, 'b'); lp.add(plus(LC, V('up', 10)), '<=', Math.log(1 - (E0.cdrMin - 1e-9)) + 10);
+  /* 유지선 아래(up = 0)의 딜 배율 = 켜진 비율 u 로 평균: u + (1 − u) × failMult, u = K ÷ (1 − 재감) = K·e^(−LC), K = duration ÷ (cooldown × (1 − zodiacCdr)) — 26_class_monk.js MONK_WOL 의 uE(2026-11-28, 근거 gen/classes/monk/model.py epiphany 주석).
+     ln 배율 g(LC) = ln(failMult + (1 − failMult)·K·e^(−LC)) 는 LC 의 굽은 함수(아래로 볼록)라 조각 직선으로 넣음: 마디 x_0(유지선) … x_n(재감 0), 무게 w_i(이웃한 둘만 0 이 아님 — 조각 고르기 y_j), LC = Σ w_i·x_i, 딜에 Σ w_i·g(x_i).
+     up = 1 이면 w 는 전부 0(배율 1). 조각 사이에서는 직선이 곡선보다 조금 위(최대 4e-6 ln — 조각 48개, 검산 허용 1e-5 안) — 고른 답의 값은 모델(computeStats)로 다시 내므로 고르는 데만 쓰임 */
+  { const K = E0.duration / (E0.cooldown * (1 - E0.zodiacCdr)), f = E0.failMult, x0 = Math.log(1 - E0.cdrMin), n = 48, xs = Array.from({length: n + 1}, (_, i) => x0 * (1 - i / n)), g = x => Math.log(Math.min(1, f + (1 - f) * K * Math.exp(-x)));
+    let sw = V('up'), sy = V('up'), lcw = E(), gw = E();
+    xs.forEach((x, i) => { const w = lp.v('ew' + i, 0, 1); sw = plus(sw, V(w)); lcw = plus(lcw, V(w, x)); gw = plus(gw, V(w, g(x))); });
+    for (let j = 1; j <= n; j++) { lp.v('ey' + j, 0, 1, 'b'); sy = plus(sy, V('ey' + j)); }
+    lp.add(sw, '=', 1); lp.add(sy, '=', 1);
+    xs.forEach((x, i) => { let e = V('ew' + i); if (i >= 1) e = plus(e, V('ey' + i, -1)); if (i < n) e = plus(e, V('ey' + (i + 1), -1)); lp.add(e, '<=', 0); });
+    lp.add(plus(LC, mul(lcw, -1), V('up', -10)), '<=', 0); lp.add(plus(LC, mul(lcw, -1), V('up', 10)), '>=', 0);
+    obj = plus(obj, gw); }
+  obj = plus(obj, E(Math.log(M.coeMult(b)) + Math.log(M.skillDmgK(b) * M.gearDmgK(b, M.buildCache(b).sets))   /* 기술·패시브 × 장비·세트·주 기술 계수(28y_gearfx — 2026-11-25). 둘 다 이 세팅에선 상수 */));   // + 원소의 회동(상수 — 20_stats coeMult) + 기술·패시브 배율(상수 — 28z_skillfx, 2026-11-24)
   /* 무기: 평균 = Σ 무기별 (기본 + 무기 공격력(돌리면 빠짐) + 장신구 피해 + 루비) × (1 + 피해%) ÷ 무기 수. 피해% 유무(0·1) × 합계는 U 로 정확히 일차화 */
   let W = E();
   for (const wk of c.wKeys) { const it = D.itemsById[b.slots[wk].item], wF = it.fixed.find(f => D.affixes[f.affix].group === 'random_weapon_damage'), wBase = it.baseDamage ? (it.baseDamage[0] + it.baseDamage[1]) / 2 : MD.weapon.baseAvg, wv = wF ? M.affixMax(wF.affix, it.id) : 0;
@@ -4048,8 +4314,10 @@ const classIsWizardShield = (b, X0) => !!(M.wears(b, M.ITEM_ID.squirts) && X0.ex
 /* 칸 하나의 규칙 결과. a 는 빈 합산표(가정 ②③④ 몫은 따로 식으로 들어감) */
 /* 적중 시 오한·감속의 합(softcc — 20_stats softK): 보조 정옵이라 풀이기가 고르지 않음 → 세팅마다 상수여야 함(부위의 후보마다 같은지 확인하고 합). 직업 규칙(성전사 갇힌 자 유지율)에 그대로 넘김 */
 const SOFT = new Map();
+/* 이 합을 실제로 쓰는 세팅인가: 갇힌 자의 파멸을 낀 성전사(27_class_crusader.js — 유지율)뿐. 다른 세팅은 값이 쓰이지 않으니 후보마다 달라도 멈추지 않음(2026-11-29 — 영웅 장비 갈래에서 보조 옵션이 다른 장비를 견줄 때 걸렸음) */
+const softUsed = (b, c) => !!(c.CM.trapped && Object.values(b.legGems || {}).includes(M.LEG_GEM.trapped));
 function softOf(b){ if (SOFT.has(b)) return SOFT.get(b); const c = M.buildCache(b); let s = 0;
-  for (const k of Object.keys(b.slots)) { let v = null; for (const cd of M.slotCandidates(b.slots[k], b)) { const a = M.newAcc(); a.curKey = k; M.applyOps(a, M.slotOps(c, b, k, cd.c, cd.r, undefined)); if (v == null) v = a.softcc; else if (Math.abs(a.softcc - v) > 1e-12) throw new Error('form_rule: 적중 시 오한·감속이 후보마다 다름(식에 없음) — ' + b.id + ' ' + k); } s += v || 0; }
+  for (const k of Object.keys(b.slots)) { let v = null; for (const cd of M.slotCandidates(b.slots[k], b)) { const a = M.newAcc(); a.curKey = k; M.applyOps(a, M.slotOps(c, b, k, cd.c, cd.r, undefined)); if (v == null) v = a.softcc; else if (Math.abs(a.softcc - v) > 1e-12 && softUsed(b, c)) throw new Error('form_rule: 적중 시 오한·감속이 후보마다 다름(식에 없음) — ' + b.id + ' ' + k); } s += v || 0; }
   SOFT.set(b, s); return s; }
 function cellRule(b, apsBase, iasG, cdrTotal, Tc, Tt){ const c = M.buildCache(b); if (c.one && c.one.rcrDr) throw new Error('form_rule: 자감으로 정해지는 한 방 감소(성전사 크림슨 3세트)는 식에 없음 — ' + b.id); const X = c.RULE.apply({build: b, opts: {paragon: 2000, gemMode: 'solo'}, CM: c.CM, a: {...M.newAcc(), softcc: softOf(b)}, sets: c.sets, aps: apsBase * (1 + iasG), apsBase, iasG, cdrTotal, rcrTotal: 0});
   /* 자버프(2026-11-16): 기술 회피(X.dodge)는 피해 감소와 같은 꼴(−ln(1 − 회피))로 lnT 에, 적생 증가·처생 환산·초생 증가(lohAdd·lpkLoh·regenAdd)는 회복 식에(아래 formRule) */
@@ -4071,8 +4339,8 @@ function exactFields(b, S){ const {keys, contrib, c} = S, B = c.CM.base, SB = c.
   if (cdrBad) out.push('cdrLog'); if (iasBad) out.push('attack_speed', 'iasW'); return out; }
 function formRule(ctx){
   const {b, c, CM, B, MD, G, nW, contrib, lp, per, sum, slotSum, gH, gA, gW, mainPts, range, tanLog, tanCond, pw, levels, table, E, V, plus, mul} = ctx, pg = MD.paragon, SB = c.SB, AU = MD.augment.stats, PB = b.partyBuffs || null, PR = probe(b);
-  const dex = plus(E(B.main_stat), mul(mainPts, pg.dexPerPoint), mul(sum(x => x.itemDex), SB.statMult), gA(g => g.main_stat));
-  const vit = plus(E(B.vitality), V('v', pg.vitPerPoint || 5), mul(sum(x => x.itemVit), SB.statMult), gA(g => g.vitality));
+  const dex = plus(E(B.main_stat), mul(mainPts, pg.dexPerPoint), mul(plus(sum(x => x.itemDex), gA(g => g.main_stat)), SB.statMult));   // 갑옷·바지 보석도 장비 기본 능력치(20_stats statsFromAcc 주석, 2026-11-28)
+  const vit = plus(E(B.vitality), V('v', pg.vitPerPoint || 5), mul(plus(sum(x => x.itemVit), gA(g => g.vitality)), SB.statMult));
   let obj = E(), lnT = E(), shieldLn = E();
   /* 무기(form_wol.js 와 같음): 평균 = Σ 무기별 (기본 + 무기 공격력(돌리면 빠짐) + 루비) × (1 + 피해%) ÷ 무기 수 + 장신구 피해 */
   let W = E();
@@ -4130,7 +4398,7 @@ const addRate = (R, y) => { rateMax = Math.max(rateMax, R.hits); const L = lp.v(
   /* 근접·원거리 피해 감소 합(mrdr, 보조 옵션 — 2026-11-16): 강인함 ÷ (1 − 합 × defAvg). 합이 가질 수 있는 값마다 칸(정예 피해 감소 er 과 같은 표 방식 — 근사 없음) */
   /* 칸마다(옵션 개수 k → 근접 ⌈k/2⌉·원거리 ⌊k/2⌋, 20_stats mrdrAdd) 받는 피해 T0. 수호자 2세트(mG·rG)가 있으면 T = T0 − ⅓(a·mG + b·rG)(a·b = 그 칸의 근접·원거리 통과율):
      −ln T = −ln T0 − ln(1 − ⅓L/T0), L = a·mG + b·rG(일차식) — 칸을 고를 때만 L 을 쓰게 l(0~1) × U ≤ L, l ≤ 칸 → 볼록 → 현 조각(정확). 2026-11-20 사용자 "근접·원거리 피해 감소는 같게 맞추고." */
-  const mrP = M.affixRange('melee_or_ranged_reduction', '*')[1] / 100, mGE = sum(x => PR.gm * x.itemVit), rGE = sum(x => PR.gr * x.itemDex), mrNames = []; let mi = 0;
+  const mrP = M.affixRange('melee_or_ranged_reduction', '*')[1] / 100, mGE = plus(sum(x => PR.gm * x.itemVit), mul(gA(g => g.vitality), PR.gm)), rGE = plus(sum(x => PR.gr * x.itemDex), mul(gA(g => g.main_stat), PR.gr)),   /* 보석 몫도(2026-11-28) */ mrNames = []; let mi = 0;
   for (const cl of table('mr', [[sum(x => x.melee_or_ranged_reduction || 0), levels(x => x.melee_or_ranged_reduction || 0)]])) { const s = M.mrSplitOfSum(cl.vals[0], mrP), T0 = M.mrTaken(s.mM, s.mR); lnT = plus(lnT, V(cl.y, -Math.log(T0)));
     if (PR.gm > 0 || PR.gr > 0) { const LE = plus(mul(mGE, Math.exp(-s.mM)), mul(rGE, Math.exp(-s.mR))), U = range(LE)[1], dA = MD.defAvg / T0;
       if (U > 1e-12) { const l = 'mrl' + mi; lp.v(l, 0, 1); lp.add(plus(V(l, U), mul(LE, -1)), '<=', 0); lp.add(plus(V(l), V(cl.y, -1)), '<=', 0);
@@ -4316,7 +4584,7 @@ module.exports = {solve, reassign, setup, context, formFor, loadHighs, hatredCos
    vitNorm(b, {sel, rr, gems, aug}, P, v) → {sel, rr, v, changed} */
 const {D, M} = require('../model.js');
 function vitNorm(b, r, P, v0){ const sel = {...r.sel}, rr = {...r.rr}, MP = D.config.model.paragon; let v = Math.round(v0 || 0), changed = 0; if (!MP.optimizeSplit) return {sel, rr, v, changed};
-  const o = {paragon: P, gemMode: 'solo', gems: r.gems, aug: r.aug}, free = M.poolFree(o, b), sm = M.CLASS_RULES[M.classIdOf(b)].itemStatMult(b);
+  const o = {...(b.optsBase || {}), paragon: P, gemMode: 'solo', gems: r.gems, aug: r.aug}, free = M.poolFree(o, b), sm = M.CLASS_RULES[M.classIdOf(b)].itemStatMult(b);
   for (const key of Object.keys(b.slots)) { const cfg = b.slots[key], item = D.itemsById[cfg.item], slotId = item.slot, goal = item.fixed.map(f => f.affix).filter(a => a !== rr[key]).concat(sel[key]);
     if (!goal.includes('vitality') || goal.includes('main_stat')) continue; const amt = M.affixMax('vitality', b.slots[key].item); if (Math.abs(M.affixMax('main_stat', b.slots[key].item) - amt) > 1e-9) continue;
     const pts = amt * sm / (MP.vitPerPoint || 5); if (v + pts > free) continue; let nSel, nRr;
@@ -4326,6 +4594,7 @@ function vitNorm(b, r, P, v0){ const sel = {...r.sel}, rr = {...r.rr}, MP = D.co
     sel[key] = nSel; rr[key] = nRr; v += pts; changed++; }
   return {sel, rr, v, changed}; }
 module.exports = {vitNorm};
+/* (2026-11-27) 계산 옵션 앞의 ...(b.optsBase || {}) = 영웅 장비 갈래(b.optsBase — src/model/20_stats.js slotOps 주석, tools/tough_calc.js heroModel)의 바탕 옵션. 추천 세팅에는 없어 그대로 */
 
 },
 "settle": function(module, exports, require, process, __dirname){
@@ -4351,7 +4620,7 @@ module.exports = {vitNorm};
 const path = require('path'), {D, M} = require(path.resolve(__dirname, '../model.js'));
 const {E, V, plus, mul, LP, evalE} = require('./lp.js'), {run} = require('./backend.js'), {setup} = require('./candidates.js'), {formFor} = require('./forms.js');
 async function settle(highs, b, r, P, costMode, tag){ const S = setup(b, true, costMode), {keys, cands, contrib, c} = S, MD = D.config.model, G = MD.gems.options, pg = MD.paragon, sm = c.SB.statMult, nW = c.wKeys.length, form = formFor(b);
-  const per = M.augPer({paragon: P, gemMode: 'solo'}), vMax = M.paragonFree(P) + (keys.length - ((r.aug && r.aug.intelligence) || 0) - ((r.aug && r.aug.strength) || 0)) * per, dpp = pg.dexPerPoint, vpp = pg.vitPerPoint || 5;
+  const per = M.augPer({...(b.optsBase || {}), paragon: P, gemMode: 'solo'}), vMax = M.paragonFree(P) + (keys.length - ((r.aug && r.aug.intelligence) || 0) - ((r.aug && r.aug.strength) || 0)) * per, dpp = pg.dexPerPoint, vpp = pg.vitPerPoint || 5;
   const key = cd => (cd.r || '') + '|' + cd.c.slice().sort().join(','), cur = {}; for (const k of keys) { const i = cands[k].findIndex(cd => key(cd) === key({r: r.rr[k] || null, c: r.sel[k]})); if (i < 0) return {status: 'NoCandidate', slot: k}; cur[k] = i; }
   const lp = new LP(), xs = f => { const e = E(); for (const k of keys) contrib[k].forEach((x, i) => { const v = f(x, k); if (v) e.t['x_' + k + '_' + i] = v; }); return e; }, cost = E();
   for (const k of keys) { const e = E(); cands[k].forEach((_, i) => { const n = lp.v('x_' + k + '_' + i, 0, 1, 'b'); e.t[n] = 1; if (contrib[k][i].cost) cost.t[n] = contrib[k][i].cost; }); lp.add(e, '=', 1); }
@@ -4365,7 +4634,7 @@ async function settle(highs, b, r, P, costMode, tag){ const S = setup(b, true, c
   const sH0 = keys.reduce((s, k) => s + contrib[k][cur[k]].sH, 0), sA0 = keys.reduce((s, k) => s + contrib[k][cur[k]].sA, 0);
   for (const g of G.head) { now['yhead_' + g.id] = g.id === r.gems.head ? 1 : 0; now['whead_' + g.id] = g.id === r.gems.head ? sH0 : 0; } for (const g of G.armor) { now['yarmor_' + g.id] = g.id === r.gems.armor ? 1 : 0; now['warmor_' + g.id] = g.id === r.gems.armor ? sA0 : 0; } for (const g of G.weapon) now['yweapon_' + g.id] = g.id === r.gems.weapon ? 1 : 0;
   const F = Object.keys(contrib[keys[0]][0]).filter(f => !['cost', 'sH', 'sA'].includes(f)), PER = {weapon_damage_percent: 1, iasW: 1, wOff: 1}, RELAX = form.relaxTotals ? form.relaxTotals(b, S, r) : {}, raw = form.rawVitDex ? form.rawVitDex(b) : false;
-  const extra = {itemDex: () => plus(gA(g => g.main_stat), V('v', -dpp)), itemVit: () => plus(gA(g => g.vitality), V('v', vpp)), all_resist: () => gA(g => g.all_resist), cdrLog: () => gH(g => lg(g.cooldown_reduction)), rcrLog: () => gH(g => lg(g.resource_cost_reduction)), life_percent: () => gH(g => g.life_percent), crit_damage: () => gW(g => nW * (g.crit_damage || 0)), elite_damage: () => gW(g => nW * (g.elite_damage || 0)), dmgAvg: () => gW(g => g.dmgAvg)};
+  const extra = {itemDex: () => plus(mul(gA(g => g.main_stat), sm), V('v', -dpp)), itemVit: () => plus(mul(gA(g => g.vitality), sm), V('v', vpp)),   /* 보석도 세트 배율(sm)을 받음 — 20_stats statsFromAcc 주석(2026-11-28) */ all_resist: () => gA(g => g.all_resist), cdrLog: () => gH(g => lg(g.cooldown_reduction)), rcrLog: () => gH(g => lg(g.resource_cost_reduction)), life_percent: () => gH(g => g.life_percent), crit_damage: () => gW(g => nW * (g.crit_damage || 0)), elite_damage: () => gW(g => nW * (g.elite_damage || 0)), dmgAvg: () => gW(g => g.dmgAvg)};
   for (const f of F) { if (PER[f]) { for (const k of c.wKeys) lp.add(E(0, Object.fromEntries(contrib[k].map((x, i) => ['x_' + k + '_' + i, x[f]]))), '=', contrib[k][cur[k]][f]); continue; }
     const e = plus(mul(xs(x => x[f]), f === 'itemDex' || f === 'itemVit' ? sm : 1), extra[f] ? extra[f]() : E()); if (!Object.keys(e.t).length) continue; const tot = evalE(e, now), rx = RELAX[f];
     if (rx === 'free') continue; if (rx) lp.add(e, rx.op, rx.rhs + (f === 'cdrLog' && sH0 ? lg((G.head.find(g => g.id === r.gems.head) || {}).cooldown_reduction) : 0)); else lp.add(e, '=', tot);   // 문턱 조건(relaxTotals)의 오른쪽 값은 '지금 머리 보석의 재감을 뺀' 값으로 주어지므로 보석 몫을 되돌려 더함
@@ -4379,6 +4648,7 @@ async function settle(highs, b, r, P, costMode, tag){ const S = setup(b, true, c
   for (const kind of ['head', 'armor', 'weapon']) if (gems[kind] !== r.gems[kind]) moved++;
   return {status: 'Optimal', sel, rr, gems, v: vStar, cost: total, moved}; }
 module.exports = {settle};
+/* (2026-11-27) 계산 옵션 앞의 ...(b.optsBase || {}) = 영웅 장비 갈래(b.optsBase — src/model/20_stats.js slotOps 주석, tools/tough_calc.js heroModel)의 바탕 옵션. 추천 세팅에는 없어 그대로 */
 
 },
 "point": function(module, exports, require, process, __dirname){
@@ -4402,7 +4672,7 @@ module.exports = {settle};
    ============================================================================================ */
 const path = require('path'), {solve, hatredCoster, formFor, D, M} = require('./engine.js'), {keepLast} = require('./backend.js'), {vitNorm} = require('./vitnorm.js'), {settle} = require('./settle.js');
 function pointSolver(highs, b){
-  const MD = D.config.model, Q = MD.squirt, C = MD.score.gr150, GR = MD.score.gr, CM = M.classModel(b), ref = M.gr150RefFor(b), sq = M.wears(b, M.ITEM_ID.squirts), two = sq && M.wears(b, M.ITEM_ID.archews_gage);
+  const MD = D.config.model, Q = MD.squirt, C = MD.score.gr150, GR = MD.score.gr, CM = M.classModel(b), ref = b.heroRef || M.gr150RefFor(b) /* 영웅 장비 갈래는 그 영웅의 상수를 접은 기준점(tools/tough_calc.js heroModel 의 heroRef) — 풀이기의 목표·단수에만 씀. 모델 안(꼬맹이·보호막 판단)은 세팅 기준점 그대로 */, sq = M.wears(b, M.ITEM_ID.squirts), two = sq && M.wears(b, M.ITEM_ID.archews_gage);
   const BAL = {target: C.target, refD: ref.D, refT: ref.T, lnSq: sq ? Math.log(1 + Q.max * Q.pylonP * (Q.pylonMin / Q.clearMin - Q.pylonMin * Q.pylonMin / (2 * Q.clearMin * Q.clearMin))) : 0};
   /* 끝없는 걸음(2026-11-19): 풀이기 식에는 150단 미만 몫(칸마다의 이동 시간으로 — form_rule cellRule)이 들어 있음. lnD0 는 그 척도(고정점이면 그 클리어 시간의 몫).
      VMAX = 이 세팅이 낼 수 있는 가장 큰 1 + 평균 이속(직업 규칙을 재감·공속 칸 여럿에 불러 최댓값 — 성전사 군마·악마사냥꾼 전술적 우위는 재감에 따라 커짐). tierOf 의 상한에 씀 */
@@ -4416,7 +4686,7 @@ function pointSolver(highs, b){
   if (SH) { COND.set(branches[1][1], SH.ok); SOPT.set(branches[1][1], {shield: true, noHeal: true}); }
   if (two) { COND.set(branches[1][1], st => !!st.squirtFull); SOPT.set(branches[1][1], {noHeal: true}); }
   /* 해 r 을 정복자 P 에서 기존 계산으로: 몸 ≥ Treq 인 최소 정복자 활력에서의 스탯(없으면 null) */
-  const atMinVit = (r, P, Treq) => { const o = {paragon: P, gemMode: 'solo', gems: r.gems, aug: r.aug}, free = M.poolFree(o, b), st = v => M.computeStats(r.sel, b, {...o, paraVit: v}, r.rr), ok = COND.get(Treq) || (s => s.tough >= Treq);
+  const atMinVit = (r, P, Treq) => { const o = {...(b.optsBase || {}), paragon: P, gemMode: 'solo', gems: r.gems, aug: r.aug}, free = M.poolFree(o, b), st = v => M.computeStats(r.sel, b, {...o, paraVit: v}, r.rr), ok = COND.get(Treq) || (s => s.tough >= Treq);
     /* 2026-11-17 고침: 전에는 '활력을 전부 넣어도 문턱이 안 되면 불가'(!ok(st(free)) → null)로 봤는데, 강인함은 활력에 대해 끝까지 늘지 않음 — 주능력치를 전부 빼면 방어도(민첩)·세트 감소가 줄어 다시 내려감
        (일천 크림슨 P4000: 활력 1,247 에서 ln 강인함 21.5184(문턱 21.5183 통과), 2,650 에서 21.73, 전부 넣으면 21.50 으로 미달). 문턱이 최대치에 가까워진 뒤(기준점 Exia 수행자의 사명 회피 반영) 처음 드러남:
        풀이기는 답을 냈는데 검산이 '불가'라 하고, 균형 쪽은 '150단 이상이라 상한으로 풀라'고 해서 그 지점 결과가 통째로 비었음. 이제 전부 넣은 값이 미달이면 풀이기가 낸 활력(r.v)을 위쪽 끝으로 씀 */
@@ -4435,7 +4705,7 @@ function pointSolver(highs, b){
        종수도 묶음(wol_sanct)에서 꼬맹이 변형(wol_soj·wol_soj_archew)이 P4000 근처에서 탈락했는데 실제로는 163.47단 > 승자 wol_archew 163.42단(구운 결과를 지금 모델로 대조해 발견) */
   const tierOf = (lnD, full) => { const d0 = Math.exp(lnD), S = sq ? M.speedSolve(b, d0, 0, sq, {}, !!full, 0, VMAX) : {u: 0}; return C.refTier + Math.log(d0 * (1 + Q.max * (sq ? S.u : 0)) / ref.D) / Math.log(GR.hpStep); };
   const capPossible = async P => { for (const [bn, Treq] of branches) { const r = await solve(highs, b, P, {Treq, ...(SOPT.get(Treq) || {}), inc: -1e9, boundOnly: true, tag: 'ub' + bn + ':P' + P}); if (r.status === 'Bound' && tierOf(r.zLP, bn === 's') >= C.target) return true; } return false; };
-  const solvePoint = async function(P, prev){ prev = prev || {}; const t0 = Date.now(), next = {...prev}, o = {paragon: P, gemMode: 'solo'}; let best = null, bal = null, capOk = prev.mode === 'cap', skip = false, Fn = null, rounds = 0, note = '';
+  const solvePoint = async function(P, prev){ prev = prev || {}; const t0 = Date.now(), next = {...prev}, o = {...(b.optsBase || {}), paragon: P, gemMode: 'solo'}; let best = null, bal = null, capOk = prev.mode === 'cap', skip = false, Fn = null, rounds = 0, note = '';
     const trace = [], flags = [], tg = st => st + ':P' + P, log = (st, r, x) => trace.push({st, status: r.status, rounds: r.rounds, ms: r.ms, trim: r.trimmed, G: r.G, Gt: r.Gtrue, Tt: r.Ttrue, ...(x || {})}),
       flag = (st, why) => { flags.push(st + ' ' + why); keepLast(tg(st), path.join(__dirname, 'out', 'flag', b.id + '_P' + P + '_' + st + '.lp')); };
     const warm = k => prev[k] ? {seed: prev[k].val, pts: prev[k].pts} : {};
@@ -4479,7 +4749,7 @@ function pointSolver(highs, b){
        적개심 시간은 정복자와 무관한 고정값이라 '같은 딜·같은 몸인 후보 중 가장 싼 것'은 후보 목록만으로 정해짐 → 답이 오가려면 딜·몸의 최적 자체가 바뀌어야 하고 그건 필요한 교체.
        측정: 종수도 4세팅 × 404지점에서 예전 구성으로 되돌아가는 변경 0번. 정의(wol_soj)는 후보가 2~11개인 268지점 모두에서 고른 것이 후보 중 최저가(모음으로 대조).
        진동이 다시 보이면 변경 최소를 넣기 전에 '가장 싼 후보를 못 찾는 곳'(아래 되풀이, reassign.js 의 묶음)을 먼저 볼 것 */
-    const TIE = process.env.MILP_TIE;
+    const TIE = b.hero && b.hero.noTie ? null : process.env.MILP_TIE;   /* 영웅 장비 갈래의 '장비 교체 순서'(tools/milp/hero_gear.js)는 값만 필요 — 동점 처리(2·3단계)를 건너뜀(b.hero.noTie, 2026-11-29). 추천 세팅에는 없는 표시라 그대로 */
     if (TIE && best) { const r1 = next[best.br], Treq = best.br === 'b' ? null : branches.find(x => x[0] === best.br)[1], base = Treq ? {Treq, ...(SOPT.get(Treq) || {}), clrT: r1.clrT} : {balance: BAL};
       const real = r => M.computeStats(r.sel, b, {...o, gems: r.gems, aug: r.aug, paraVit: r.v}, r.rr), st1 = real(best.br === 'b' ? r1 : {...r1, v: best.v}), G0 = best.br === 'b' ? r1.Gtrue : lnD0(st1, r1.clrT);
       /* 묶는 딜 G0 은 '검산을 통과한 정복자 활력'(best.v — 기존 계산으로 몸 150단을 지키는 최소)에서의 값. 2026-11-16 고침: 전에는 풀이기가 낸 활력(r1.v)에서 계산했는데,
@@ -4518,6 +4788,7 @@ function pointSolver(highs, b){
   solvePoint.info = {branches: branches.map(([bn, Treq]) => ({bn, Treq, opt: SOPT.get(Treq) || {}})), BAL, ref, sq, tierOf, EW};
   return solvePoint; }
 module.exports = {pointSolver};
+/* (2026-11-27) 계산 옵션 앞의 ...(b.optsBase || {}) = 영웅 장비 갈래(b.optsBase — src/model/20_stats.js slotOps 주석, tools/tough_calc.js heroModel)의 바탕 옵션. 추천 세팅에는 없어 그대로 */
 
 },
 "canon": function(module, exports, require, process, __dirname){
@@ -4538,7 +4809,7 @@ const cfgKey = (c, r) => c.slice().sort().join(',') + '/' + (r || '');
 const near = (a, b) => a === b || Math.abs(a - b) <= 1e-12 * Math.max(Math.abs(a), Math.abs(b));
 function canon(b, r){
   let hat = HAT.get(b.id); if (!hat) { hat = hatredCoster(b); HAT.set(b.id, hat); }
-  const keys = Object.keys(b.slots), item = k => D.itemsById[b.slots[k].item], opts = {paragon: r.P, gemMode: 'solo', gems: r.gems, aug: r.aug, paraVit: r.v};
+  const keys = Object.keys(b.slots), item = k => D.itemsById[b.slots[k].item], opts = {...(b.optsBase || {}), paragon: r.P, gemMode: 'solo', gems: r.gems, aug: r.aug, paraVit: r.v};
   const cset = k => { const id = b.id + '|' + k; let s = CAND.get(id); if (!s) { s = new Set(M.slotCandidates(b.slots[k], b).map(cd => cfgKey(cd.c, cd.r))); CAND.set(id, s); } return s; };
   let sel = {...r.sel}, rr = {...r.rr}, swaps = 0; const norm = (s, q) => [Object.fromEntries(keys.map(k => [k, s[k].slice().sort()])), Object.fromEntries(keys.map(k => [k, q[k] || null]))];
   for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) { const x0 = keys[i], y0 = keys[j]; if (item(x0).slot !== item(y0).slot) continue;
@@ -4553,6 +4824,7 @@ function canon(b, r){
     sel = s2; rr = r2; swaps++; }
   return {sel, rr, swaps}; }
 module.exports = {canon};
+/* (2026-11-27) 계산 옵션 앞의 ...(b.optsBase || {}) = 영웅 장비 갈래(b.optsBase — src/model/20_stats.js slotOps 주석, tools/tough_calc.js heroModel)의 바탕 옵션. 추천 세팅에는 없어 그대로 */
 
 },
 "hero_solve": function(module, exports, require, process, __dirname){
@@ -4574,7 +4846,42 @@ async function heroSolve(highs, b, P){ let r = await pointSolver(highs, b)(P, nu
   const sel = Object.fromEntries(keys.map(k => [k, r.sel[k].slice().sort()])), rr = Object.fromEntries(keys.map(k => [k, r.rr[k] || null]));
   const st = M.computeStats(sel, b, {paragon: P, gemMode: 'solo', gems: r.gems, aug: r.aug, paraVit: r.v}, rr);
   return {sel, rr, gems: r.gems, paraVit: st.para.paraVit, aug: r.aug, d: r.d, t: r.t, mode: r.mode, note: r.note || ''}; }
-module.exports = {heroSolve};
+/* "지금 바꿀 것"(TODO O3): 영웅 장비 갈래의 계획 세팅(tools/tough_calc.js heroModel(r, {plan}) 의 build — 후보·연산이 함수라 작업자 안에서 만들어야 함)을 풂.
+   정리(vitNorm·canon)는 하지 않음 — 답을 장비 글로 다시 적어(hero_apply.js) 화면 계산으로 값을 내므로 고른 후보 번호(sel)와 보석·활력만 있으면 됨 */
+async function heroPlanSolve(highs, b, P){ const r = await pointSolver(highs, b)(P, null);
+  if (!r || !r.mode) throw new Error('풀이기가 이 장비의 답을 내지 못했습니다' + (r && r.note ? '(' + r.note + ')' : ''));
+  return {sel: r.sel, rr: r.rr, gems: r.gems, aug: r.aug, v: r.v, d: r.d, t: r.t, mode: r.mode}; }
+/* 장비 교체 순서(TODO O3 3단계·O4 — 설계 docs/O3_지금_바꿀_것_설계.md, 설명·결정은 tools/milp/hero_gear.js 머리말): 가벼운 교체를 다 한 뒤, 어느 칸의 장비부터 목적지 것으로 바꾸면 단수가 많이 오르는지.
+   화면의 작업자(38_herolive)와 node(hero_gear.js)가 같이 씀 — 그래서 화면 함수에 기대지 않게 넣는 것을 글·숫자로만 받음:
+     mk(rr) = 영웅 자료 rr 의 계획 세팅(tools/tough_calc.js heroModel(rr, {plan: {…, noTie: true}}).build — 작업자·node 가 각자 만들어 줌)
+     dest = {칸: {api: API 칸 이름, item: 목적지 장비(34_herocalc heroSynthItem), dec·inc: 줄고 느는 세트 이름}} (34_herocalc heroGearDest 가 만듦 — heroSwapped 와 같은 내용)
+   → {base: 바탕 단수, steps: [{keys, gain, after}], rest: 바꿔도 안 오르는 칸, solves}. 단수 = 강인함 150 이상이면 공격력, 아니면 둘 중 낮은 쪽(순위표와 같은 목표) */
+const GEAR_EPS = 0.0005;   /* 번호를 붙이는 문턱 = 풀이기 오차보다 조금 큰 값. 사용자 2026-11-29 "번호는 다 붙이자." (전: 0.005단) */
+async function heroGearOrder(highs, P, mk, r, dest){ let solves = 0;
+  const score = s => s && s.mode ? (s.mode === 'cap' ? s.d : Math.min(s.d, s.t)) : -Infinity;
+  const swap = (rr, ks) => { const items = {...rr.items}, sets = {...(rr.sets || {})}, missing = (rr.missing || []).slice();
+    for (const k of ks) { const d = dest[k]; if (!d) continue; if (d.dec && sets[d.dec]) sets[d.dec]--; if (d.inc) sets[d.inc] = (sets[d.inc] || 0) + 1; items[d.api] = d.item; const mi = missing.indexOf(d.api); if (mi >= 0) missing.splice(mi, 1); }
+    for (const k in sets) if (!sets[k]) delete sets[k]; return {...rr, items, sets, missing}; };
+  const solve = async rr => { solves++; try { return await pointSolver(highs, mk(rr))(P, null); } catch (err) { return null; } };
+  let cur = r, curS = score(await solve(r)); const base = curS, steps = [], left = new Set(Object.keys(dest));
+  if (!(base > -Infinity)) throw new Error('풀이기가 이 장비의 답을 내지 못했습니다');
+  /* 게으른 탐욕: 칸마다 '마지막으로 잰 오름폭'을 들고 있다가, 가장 큰 칸만 지금 상태에서 다시 잼. 다시 잰 값이 여전히 맨 위면 그 칸으로 정함(다른 칸을 바꾼 뒤에는 오름폭이 줄어드는 쪽이 보통이라).
+     사용자 2026-11-29 02:01 "근데지름길로 하자. 꼬리칸 순서는 별로 안중요하니." — 0.05단 이상인 칸은 표본 3명에서 '번호마다 전부 다시 재기'와 같았고, 0.01~0.03단짜리 꼬리 칸만 순서가 달라질 수 있음.
+     숫자가 번호 순서대로 줄지 않는 곳(앞 칸을 바꾼 뒤 값어치가 커지는 칸)이 있어도 다시 매기지 않음 — 02:00 "애초에 다시순서를 매길 필요가 없는거였네."
+     아무 칸도 문턱 넘게 안 오르면 전부 다시 재 보고, 그래도 없으면 두 칸씩(맞물린 두 칸 — 같은 번호) */
+  const gain = new Map(), fresh = new Set(), meas = async k => { const sc = score(await solve(swap(cur, [k]))); gain.set(k, sc - curS); fresh.add(k); return sc; };
+  for (const k of left) await meas(k);
+  for (;;) { let pick = null;
+    for (;;) { const L = [...left].sort((a, b) => gain.get(b) - gain.get(a)), top = L[0]; if (top == null) break;
+      if (!fresh.has(top)) { await meas(top); continue; }
+      if (gain.get(top) > GEAR_EPS) pick = {keys: [top], sc: curS + gain.get(top)}; else { const stale = L.filter(k => !fresh.has(k)); if (stale.length) { for (const k of stale) await meas(k); continue; } }
+      break; }
+    if (!pick) { let pair = null; const L = [...left];
+      for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const sc = score(await solve(swap(cur, [L[i], L[j]]))); if (!pair || sc > pair.sc) pair = {keys: [L[i], L[j]], sc}; }
+      if (!pair || pair.sc - curS <= GEAR_EPS) break; pick = pair; }
+    steps.push({keys: pick.keys, gain: pick.sc - curS, after: pick.sc}); cur = swap(cur, pick.keys); curS = pick.sc; pick.keys.forEach(k => left.delete(k)); fresh.clear(); if (!left.size) break; }
+  return {base, steps, rest: [...left], solves}; }
+module.exports = {heroSolve, heroPlanSolve, heroGearOrder};
 
 }};
   const pathStub = {resolve: (...a) => a[a.length - 1], join: (...a) => a.join('/'), dirname: p => p};
@@ -4618,6 +4925,9 @@ async function loadData(){
   /* 우리 아이템 자료에 없는 아이템의 그림(계정 조회 탭): {이름: {icon(data URI), quality, w, h}} — 수집 기록(d3collect·d3top)의 API icon 이름으로 블리자드 CDN 에서 받음(2026-11-19, 사용자 "데이터는 수집됐는데 그림이 없는 아이템부터 수집하자."). 없어도 화면은 돎 */
   /* 그림은 data URI 로 한 파일에 담음(아티팩트 한 판의 파일 수 상한 512 — 낱개 png 123개는 못 올림). 1.3MB 라 첫 화면을 기다리게 하지 않고 따로 받음(39_heroview 가 받는 대로 다시 그림) */
   d.heroIcons = null; d.heroIconsP = fetch(dataUrl("hero_icons.json")).then(r => r.ok ? r.json() : null).catch(() => null).then(x => { d.heroIcons = x; return x; });
+  /* 아이템마다 반드시 붙는 주요 옵션 줄(tools/item_must.py) — 계정 조회가 홈으로 돌린 마법 부여를 가르는 데 씀(35_account acctSockEnch). 첫 화면을 기다리게 하지 않고 따로 받음. 못 받으면 조회가 오류를 냄 */
+  d.legGemRank = null; d.legGemRankP = fetch(dataUrl("leg_gem_rank.json")).then(r => r.ok ? r.json() : null).catch(() => null).then(x => { d.legGemRank = x; return x; });   // 전설 보석 등급별 수치(tools/gem_rank.py) — "지금 바꿀 것"(38_heroplan)이 같은 등급의 추천 보석 글을 만들 때
+  d.itemMust = null; d.itemMustP = fetch(dataUrl("item_must.json")).then(r => r.ok ? r.json() : null).catch(() => null).then(x => { d.itemMust = x; return x; });
   d.path = await fetch(dataUrl("path.json")).then(r => r.ok ? r.json() : null).catch(() => null);   // 정복자 800→20000 경로(tools/scan.js → tools/merge_path.py)
   for (const k in d.affixes) if (d.affixes[k] && typeof d.affixes[k] === "object") delete d.affixes[k].ranges;   // 범위는 d.db(affix_range)에서 affixRange 로만 읽음(00_core — 2026-11-22 4단계-1)
   d.itemsById = itemIndex(d);   /* 00_core — 세팅이 가리키는 "<id>@<능력치>" 도 여기서 만들어짐(2026-11-23 H) */
@@ -4860,7 +5170,7 @@ const pctS = v => { const a = Math.abs(v*100); return (v < -5e-7 ? "−" : "") +
 /* 줄 = [마름모(등급색)] 옵션 글 [ 공격력 / 강인함 ] 정복자 구간. 고정 옵션은 글자색이 등급색보다 우선(--fixed), 돌린 고정 옵션(마부)은 취소선.
    정복자 구간은 자리가 없을 때만 다음 줄(inline-block). 출처: 사용자 2026-11-10 '주요 옵션[ 공격력 / 강인함 ]', '안미뤄도 되면 옆에 붙여 쓰자'. */
 function Line({l, summary, gem, pr}){
-  return <li data-flip={l.aid} className={"line "+l.rank+(l.fixed?" fx":"")+(l.rerolled?" rr":"")+(l.special?" sp":"")}>
+  return <li data-flip={l.aid} className={"line "+l.rank+(l.fixed?" fx":"")+(l.rerolled?" rr":"")+(l.special?" sp":"")+(l.ench?" en":"")+(l.enq?" enq":"")}>
     <span className={"dia"+(l.util?" util":"")} aria-hidden="true"></span>
     <span className="txt"><span className="opt">{(summary?l.short:l.text).split("[기술 이름]").flatMap((t,j)=> j===0 ? [t] : [<span key={j} className="sk">[기술 이름]</span>, t])}</span>
       {l.aid === "sockets" && (gem || l.rama) && <span className="gemrow" title={gem ? gem.label : undefined}>{l.rama && <img src={D.config.ramaladniIcon} alt="라말라드니의 선물" title="라말라드니의 선물" className="gem rama"/>}{gem && <img src={gem.icon} alt="" className="gem"/>}</span>}
@@ -5507,6 +5817,8 @@ function heroSupVariant(r){ const its = Object.values(r.items || {}), names = it
   const h = [names.includes("명료의 손목싸개") || cube.includes("명료의 손목싸개"), eso, names.includes("양의 만곡궁")].map(Number), F = {zdh_support: [0, 0, 0], zdh_clarity: [1, 0, 0], zdh_eso: [1, 1, 0], zdh_yang: [1, 1, 1]};
   let best = null, bd = 9; for (const id in F) { const d = F[id].reduce((t, x, i) => t + Math.abs(x - h[i]), 0); if (d < bd) { bd = d; best = id; } } return best; }
 function heroSetupOf(r){ if (!r) return {why: "영웅 자료 없음"};
+  /* 장비가 두 칸 이상 안 보이면 세팅 판별·계산·추천을 하지 않음 — 사용자 2026-11-28 10:58 "장비 두칸이상 누락은 표본, 후보, 세트감지 아무것도 유효하지않아." (판정은 tools/tough_calc.js tooManyMissing 한 곳) */
+  if (heroCalcLib().tooManyMissing(r)) return {why: "장비가 " + r.missing.length + "칸 안 보여(배틀넷 응답 누락) 계산하지 않습니다"};
   if (HERO_SUP[r.cls]) { let sup = null; try { sup = heroCalcLib().supSetupOf(r); } catch (e) { sup = null; }
     if (sup) { const tpl = heroFindBuild(heroSupVariant(r)); if (tpl) return {setup: HERO_SUP[r.cls].setup, tpl, group: HERO_SUP[r.cls].group, prio: true}; } }
   if (!HERO_CLS_OK[r.cls]) return {why: "이 직업의 세팅은 계산기에 없습니다"};
@@ -5515,11 +5827,12 @@ function heroSetupOf(r){ if (!r) return {why: "영웅 자료 없음"};
   const tpl = heroFindBuild(heroSetups()[s].tpl); if (!tpl) return {why: "세팅 자료 없음: " + heroSetups()[s].tpl};
   return {setup: s, tpl, group: heroSetups()[s].group}; }
 /* 정복자 P, 활력 포인트 v 일 때의 값. value = 150단을 버티면(cap) 공격력 단수, 아니면 둘 중 낮은 쪽(valueOfPre 와 같은 규칙) */
-function heroEval(r, S, P, v){ const M = D.config.model, C = M.score.gr150, lib = heroCalcLib();
+/* opt = tough_calc calc 의 옵션(지금은 {strict: {elem}} 만 씀 — '지금 바꿀 것'이 견주는 잣대, 38_heroplan) */
+function heroEval(r, S, P, v, opt){ const M = D.config.model, C = M.score.gr150, lib = heroCalcLib();
   /* 서포터: 몸만(랭크표 ParagonLine 의 서포터 단수와 같은 식 — 40_gr150 prioToughTier — 몬스터 공격력 증가율로). 공격력은 재지 않음 */
   if (S.prio) { const x = lib.calcSupport({...r, P}, S.tpl.id, v), ref = prioRefTough(S.tpl.id), t = ref ? prioToughTier(x.T, ref) : null;
     return {v, d: null, t, mode: "prio", value: t, tough: x.T, life: x.life, vitality: x.vitality, main: x.main, cooldown_reduction: x.cooldown_reduction, aps: x.aps, fire: x.fire, iasItem: x.iasItem}; }
-  const x = lib.calc({...r, P}, v), gk = lib.buildGemK(S.tpl);
+  const x = lib.calc({...r, P}, v, opt), gk = lib.buildGemK(S.tpl);
   const T = tiers150({dmg: x.dmg / gk, tough: x.T}, gr150RefFor(S.tpl), C, M.score.gr), cap = T.t >= C.target - 1e-9;
   return {v, d: T.d, t: T.t, mode: cap ? "cap" : "balance", value: cap ? T.d : Math.min(T.d, T.t), postOn: x.postOn, dmg: x.dmg, dmgRaw: x.dmgRaw, tough: x.T, life: x.life, gemK: x.gemK, gemNote: x.gemNote, guessed: x.guessed, notes: x.notes, vitality: x.vitality, main: x.main_stat}; }
 /* 주능력치·활력에 나눌 수 있는 포인트(이동 속도 등 고정 몫을 뺀 것 — 모델의 poolFree) */
@@ -5527,7 +5840,7 @@ function heroEval(r, S, P, v){ const M = D.config.model, C = M.score.gr150, lib 
    영웅은 칼데산이 이미 장비 문구에 들어 있으므로(calc 가 문구에서 읽음) 나눌 수 있는 것은 정복자 포인트뿐 = paragonFree. */
 const heroFree = (S, P) => paragonFree(P);
 /* 실제 장비에서의 정복자 추천 분배(50_path fromPath 와 같은 규칙): 전부 활력에 넣어도 150단을 못 버티면 '강인함 ≥ 공격력'이 되는 최소 활력(균형), 버티면 150단을 지키는 최소 활력(나머지는 주능력치) */
-function heroRecommend(r, S, P){ const free = heroFree(S, P), C = D.config.model.score.gr150, memo = new Map(), at = v => { if (!memo.has(v)) memo.set(v, heroEval(r, S, P, v)); return memo.get(v); };
+function heroRecommend(r, S, P, opt){ const free = heroFree(S, P), C = D.config.model.score.gr150, memo = new Map(), at = v => { if (!memo.has(v)) memo.set(v, heroEval(r, S, P, v, opt)); return memo.get(v); };
   /* 서포터: 랭크표와 같은 '강인함 최대 분배'(35_priority — 강인함은 활력에 대해 봉우리 하나 → 삼분 탐색), 나머지 주능력치 */
   if (S.prio) { let lo = 0, hi = free; while (hi - lo > 2) { const m1 = lo + Math.floor((hi - lo) / 3), m2 = hi - Math.floor((hi - lo) / 3); if (at(m1).tough < at(m2).tough) lo = m1 + 1; else hi = m2 - 1; }
     let v = lo; for (let x = lo; x <= hi; x++) if (at(x).tough > at(v).tough) v = x; return {...at(v), free, main: free - v}; }
@@ -5590,6 +5903,12 @@ function heroSwapped(r, recBuild, keys, itemOf, lo){ const items = {...r.items},
     const o = cur && itemOf(cur.name), n = D.itemsById[recBuild.slots[key].item]; if (o && o.set && sets[heroSetName(o.set)]) sets[heroSetName(o.set)]--; if (n.set) sets[heroSetName(n.set)] = (sets[heroSetName(n.set)] || 0) + 1;
     items[api] = syn; const mi = missing.indexOf(api); if (mi >= 0) missing.splice(mi, 1); }
   for (const k in sets) if (!sets[k]) delete sets[k]; return {...r, items, sets, missing}; }
+/* 장비 교체 순서(tools/milp/hero_solve.js heroGearOrder — 작업자에서 돎)에 넘길 '칸마다의 목적지 장비': heroSwapped 가 하는 일을 글·숫자로만 적은 것(작업자에는 화면 함수가 없음).
+   → {칸: {api, item: 목적지 장비(추천 정옵·최대 수치), dec: 줄어드는 세트 이름, inc: 느는 세트 이름, name: 목적지 아이템 이름, same: 지금 것과 같은 아이템인가}}. 영웅 자료에 없는 칸(안 보이는 칸)은 뺌 */
+function heroGearDest(r, recBuild, itemOf){ const out = {};
+  for (const key of Object.keys(recBuild.slots)) { const api = HERO_API[key], cur = api && r.items[api]; if (!cur) continue; const syn = heroSynthItem(recBuild, key, cur); if (!syn) continue;
+    const o = itemOf(cur.name), n = D.itemsById[recBuild.slots[key].item]; out[key] = {api, item: syn, dec: o && o.set ? heroSetName(o.set) : null, inc: n.set ? heroSetName(n.set) : null, name: n.name, same: heroSameItem(o, n)}; }
+  return out; }
 /* 같은 아이템인가: 이름이 같거나, 같은 세트의 같은 부위(우리 자료에 같은 아이템이 직업별로 다른 이름으로 든 것이 있음 — 크림슨 선장의 장화: 악사 자료 "고래잡이", 수도사·마법사 자료·게임 "고무 장화". 사용자 2026-11-19 "다른템은 뭔소리야. 신발똑같은데.") */
 const heroSameItem = (o, n) => !!(o && n && (o.name === n.name || (o.set && o.set === n.set && o.slot === n.slot)));
 /* 칸마다: 그 칸만 추천 정옵(최대 수치)으로 바꿨을 때 공격력·강인함이 각각 얼마나 오르는지 → {칸: {dl 공격력 부족 비율, tl 강인함 부족 비율}}. 정복자 분배는 그대로(v) — 랭크표의 [공격력 / 강인함] 과 같은 뜻.
@@ -5976,6 +6295,7 @@ async function acctFetch(tag, reg, cred){
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, {headers: {Authorization: "Bearer " + tok}}); if (r.status === 404) return {code: 404}; if (r.ok) return await r.json(); } catch (e) {} await new Promise(f => setTimeout(f, 800)); } return null; };
   const base = "https://" + reg + ".api.blizzard.com/d3/profile/" + encodeURIComponent(tag.replace("#", "-"));
   const prof = await get(base + "/?locale=ko_KR");
+  const must = await D.itemMustP; if (!must || !must.items) throw new Error("아이템 고정 옵션 표(data/item_must.json)를 받지 못했습니다. 새로 고친 뒤 다시 해 보세요.");   // 홈 마법 부여 가르기에 필요(acctSockEnch) — 없으면 말없이 넘기지 않고 조회를 멈춤
   if (prof == null) return {error: "profile_failed"};
   if (prof.code) return {error: "not_found"};
   const tx = L => (L || []).map(e => typeof e === "string" ? e : (e && e.text) || "");
@@ -5985,7 +6305,17 @@ async function acctFetch(tag, reg, cred){
     const items = {}, sets = {}, gf = [];
     for (const s of ACCT_API_SLOTS) { const x = it[s]; if (!x) continue; const a = x.attributes || {};
       { const u = ITEM_TEXT.unread(a, x.attributesHtml); if (u.length) throw new Error("해석하지 못한 옵션 문장: " + x.name + " — " + u.map(v => v.text).join(" / ")); }   /* 모르는 옵션을 조용히 넘기지 않음(tools/item_text.js unread). 사용자 2026-11-22 "해석되지 않은 문장이 있는경우 오류를 발생시켜 반드시 해석할수 있게 하자고." */
-      items[s] = {name: x.name, armor: x.armor || 0, type: x.typeName, primary: tx(a.primary), secondary: tx(a.secondary), gems: (x.gems || []).map(g => (g.item || {}).name || null)};
+      /* 마법 부여 흔적(2026-11-27 담기 시작, TODO O6 — 전에는 버림. 그 전에 저장된 기록에는 이 칸들이 없음 = 모름, 다음 조회 때 채워짐):
+         ench   = 돌린 줄 [갈래("primary"|"secondary"), 그 갈래에서 몇째 줄] 또는 null — API attributesHtml 의 머리 아이콘 tooltip-icon-enchant(한 장비에 한 줄, 보조 옵션에도 붙음).
+         enchLv = 확신 단계. 사용자 2026-11-27 13:13 "3단계로 나눈 확신 단계를 두자. 1. Api에서 직접 마부를 했다고 응답된경우 2. 시즌 규칙등 다른 규칙이 없는경우, 홈을 돌린거라는 확신이 있는경우 3. 홈을 돌렸다고 추론되지만, 증거는 없는경우."
+           1 = API 가 돌린 줄을 알려 줌(ench 가 그 줄)
+           2 = 홈을 돌린 것이 확실(acctSockEnch): 홈이 있고, 표시가 어디에도 없고, 그 아이템에 반드시 붙는 주요 줄이 빠져 있음 — 그 줄이 빠지는 길이 마법 부여뿐이라는 전제(시즌 규칙 같은 다른 길은 지금 아는 것이 없음)
+           3 = 홈을 돌렸다고 추론(증거 없음): 홈이 있고 표시가 없고 반드시 붙는 줄이 다 있음(원래 홈이 붙어 나와 안 돌렸을 수도). 사용자 13:01 "모름의 경우에도 일단은 홈을 돌린걸로 계산하는게 맞는듯."
+           0 = 안 돌림(홈도 표시도 없음, 또는 홈이 반드시 붙는 아이템이라 홈을 돌린 것이 아님)
+         쓸 곳: 창의 아이콘(37_herotip), "마법 부여로 바꿀 수 있는 줄" 판단(O3 의 2단계 — 2·3 은 홈이 돌린 줄이라 다른 줄은 못 바꿈) */
+      const ench = (() => { const h = x.attributesHtml || {}; for (const k of ["primary", "secondary"]) { const i = (h[k] || []).findIndex(t => /tooltip-icon-enchant/.test(t || "")); if (i >= 0) return [k, i]; } return null; })();
+      const enchLv = ench ? 1 : acctSockEnch(x, must.items[x.id]);
+      items[s] = {name: x.name, armor: x.armor || 0, type: x.typeName, primary: tx(a.primary), secondary: tx(a.secondary), ench, enchLv, gems: (x.gems || []).map(g => (g.item || {}).name || null)};
       for (const g of x.gems || []) if (g.isJewel) gf.push({name: g.item.name, rank: g.jewelRank, text: (g.attributes || []).join(" ").replace(/\s+/g, " ")});
       if (x.set) sets[x.set.name] = (sets[x.set.name] || 0) + 1; }
     const sk = hero.skills || {}; o.P = hero.paragonLevel != null ? hero.paragonLevel : o.P; o.lastUpdated = hero.lastUpdated;
@@ -6006,6 +6336,14 @@ async function acctFetch(tag, reg, cred){
                               "카나이랑 스킬, 패시브까지 같은 조합의 경우, 다른게 하나라도 있으면 해당 alias를 업데이트를 해버려."
    → 기록을 가르는 기준 = 조합 서명(카나이·기술·패시브). 같은 조합의 기록이 있으면 새로 만들지 않고 그 기록을 이번 조회 내용으로 바꿔 맨 위로(이름·축성 설정은 그대로).
      장비까지 같으면(full 서명 같음) 내용은 그대로 두고 조회 시각만 바꿔 맨 위로. 다른 조합이면 새 기록을 맨 위에. */
+/* 홈으로 돌린 마법 부여 가르기(돌린 표시가 없는 장비 x 에 대해) → 2(확실) | 3(추론) | 0(안 돌림). m = data/item_must.json 의 그 아이템({f: 반드시 붙는 주요 줄, g: 이 가운데 하나는 반드시, s: 홈이 반드시 붙음} — 숫자는 #).
+   배틀넷은 홈을 옵션 줄로 주지 않아 돌린 표시가 붙을 자리가 없음 → 반드시 붙는 주요 줄이 빠졌는지로 가름(홈은 주요 옵션이라 홈을 얻으면 주요 줄 하나가 사라짐). 칼데산 줄은 옵션 줄이 아니라 뺌.
+   표에 없는 아이템(m 없음)은 빠진 줄을 알 수 없어 3. 같은 규칙의 도구: tools/ench_audit.py(수집 기록 겹침 빼고 3,203개: 1단계 2,821 / 2단계 126 / 3단계 155 / 안 돌림 101, 안 돌린 장비에서 빠진 줄 0).
+   사용자 2026-11-27 12:40 "안돌린거 맞아? 홈이나 보조옵션도 확인했어?" */
+const acctLineShape = t => String(t || "").replace(/[\d.,]+/g, "#").trim();
+function acctSockEnch(x, m){ const ns = (x.gems || []).length + (x.openSockets || 0); if (!ns || (m && m.s)) return 0; if (!m) return 3;
+  const have = new Set((((x.attributes || {}).primary) || []).map(e => typeof e === "string" ? e : (e && e.text) || "").filter(t => !/칼데산/.test(t)).map(acctLineShape));
+  return (m.f || []).some(t => !have.has(t)) || (m.g || []).some(g => !g.some(t => have.has(t))) ? 2 : 3; }
 const acctBuildSig = h => JSON.stringify(h.r ? [h.r.cube, (h.r.skills || []).map(String).sort(), (h.r.passives || []).slice().sort()] : null);
 const acctHeroSig = h => JSON.stringify(h.r ? [h.r.P, h.r.items, h.r.gemsFull, h.r.cube, h.r.skills, h.r.passives, h.r.missing] : null);
 function acctAddHist(doc){ const hist = {...ACCT.hist}; let added = 0, updated = 0;
@@ -6029,14 +6367,15 @@ function acctEditHist(hk, rid, patch){ const L = (ACCT.hist[hk] || []).map(x => 
   acctLsSet(ACCT_LS.hist, ACCT.hist); acctEmit(); }
 /* 저장된 탐색 결과 찾기(38_herolive heroPrecompute — 조회할 때 같은 것은 다시 계산하지 않으려고). 열쇠 k(34_herocalc heroLiveKey)가 같은 것만.
    GitHub 판 = 그 캐릭터의 조회 기록들(조합이 달라 기록이 나뉘어 있어도 열쇠가 같으면 같은 계산), 아티팩트 판 = 계정 문서의 영웅. 사용자 2026-11-26 22:17(위 heroLiveKey 주석) */
-function acctFindLive(docKey, heroId, k){ try {
-    if (ACCT.local) { for (const x of ACCT.hist[docKey + "_" + heroId] || []) if (x.hero && x.hero.live && x.hero.live.k === k) return x.hero.live; return null; }
-    const d = ACCT.docs.find(d => d.key === docKey), h = d && (d.heroes || []).find(h => h.id === heroId); return h && h.live && h.live.k === k ? h.live : null; } catch (e) { return null; } }
+/* field = 영웅 자료의 어느 칸인지: "live"(비교 기준 탐색 — 38_herolive) 또는 "plan"("지금 바꿀 것"의 풀이기 답 — 38_heroplan, 2026-11-28), "gear"(장비 교체 순서 — 38_heroplan, 2026-11-29). 모두 {k: 열쇠, …} 꼴 */
+function acctFindLive(docKey, heroId, k, field = "live"){ try {
+    if (ACCT.local) { for (const x of ACCT.hist[docKey + "_" + heroId] || []) if (x.hero && x.hero[field] && x.hero[field].k === k) return x.hero[field]; return null; }
+    const d = ACCT.docs.find(d => d.key === docKey), h = d && (d.heroes || []).find(h => h.id === heroId); return h && h[field] && h[field].k === k ? h[field] : null; } catch (e) { return null; } }
 /* 탐색 결과 저장(39_heroview — 저장된 결과가 없을 때 화면에서 탐색한 것). GitHub 판 = 그 기록의 hero.live, 아티팩트 판 = 계정 문서의 영웅 */
-function acctSaveLive(acc, rid, heroId, live){
+function acctSaveLive(acc, rid, heroId, live, field = "live"){
   if (ACCT.local) { for (const [hk, L] of Object.entries(ACCT.hist)) { const i = L.findIndex(x => x.rid === rid); if (i < 0) continue;
-      const N = L.slice(); N[i] = {...L[i], hero: {...L[i].hero, live}}; ACCT.hist = {...ACCT.hist, [hk]: N}; acctLsSet(ACCT_LS.hist, ACCT.hist); return; } return; }
-  try { if (ACCT.db) ACCT.db.doc("acct/a_" + acc.key).update({heroes: (acc.heroes || []).map(h => h.id === heroId ? {...h, live} : h)}).catch(() => {}); } catch (e) {} }
+      const N = L.slice(); N[i] = {...L[i], hero: {...L[i].hero, [field]: live}}; ACCT.hist = {...ACCT.hist, [hk]: N}; acctLsSet(ACCT_LS.hist, ACCT.hist); return; } return; }
+  try { if (ACCT.db) ACCT.db.doc("acct/a_" + acc.key).update({heroes: (acc.heroes || []).map(h => h.id === heroId ? {...h, [field]: live} : h)}).catch(() => {}); } catch (e) {} }
 /* 저장된 축성 설정의 옛 옵션 id 를 새 이름으로(acctOverNew) — 데이터(D)가 온 뒤에 한 번. 화면이 ACCT 를 읽는 곳(useAcct)에서 부름 */
 function acctOverReady(){ if (!ACCT.overRaw || !D || !D.db) return; try { ACCT.over = acctOverNew(ACCT.over); } catch (e) {} ACCT.overRaw = false; }
 function useAcct(){ acctOverReady(); const [, set] = useState(0); useEffect(() => { const f = () => set(x => x + 1); ACCT.subs.add(f); return () => { ACCT.subs.delete(f); }; }, []); return ACCT; }
@@ -6245,7 +6584,10 @@ function HeroTip({W, r, apiSlot, cls, classId, recBuild, tplLike, summary, spec,
   const mk = (t, i, sec) => { const cal = /칼데산/.test(t), aid = slotId ? heroAidOf(t, slotId) : null, f = !cal && aid && ours && ours.fixed.find(x => x.affix === aid);
     /* 칼데산의 절망 줄(민첩 +625 (칼데산의 절망 125등급))은 옵션 칸이 아님 → 등급 색·고정 밑줄·증감 숫자 없이 최하 등급(F) 색 고정(rank "cal" — style.css .line.cal).
        사용자 2026-11-21 "계정조회에서 칼데산은 뭐하러 랭크표시를 해줘?" → "칼데산은 밑줄도 없애고, 공격력·강인함 증감 숫자도 없애고, 색도 흰색으로 고정하자." */
-    return {aid: aid || ((sec ? "s" : "p") + i), cal, rank: cal ? "cal" : heroRankOf(recBuild, key, aid) || "F", text: t, short: heroShortOf(t, aid), util: !!(aid && D.affixes[aid].util), fixed: !!f, special: !!(f && f.special), mg: null, _sp: !!(f && f.special)}; };
+    /* ench = 이 줄이 마법 부여로 돌린 줄(35_account acctFetch 의 it.ench = [갈래, 몇째]) → Line 이 랭크 마름모 자리에 원본 마법 부여 아이콘을 그림(글자색은 랭크 그대로).
+       사용자 2026-11-26 01:21 "하는김에 마법부여 아이콘 원본 구해서 랭크 suffix 대신 넣어주자. 랭크 글자색은 그대로 두고." 홈으로 돌린 것은 API 에 표시가 없어 알 수 없음(TODO O6) */
+    const ench = !!(it.ench && it.ench[0] === (sec ? "secondary" : "primary") && it.ench[1] === i);
+    return {ench, aid: aid || ((sec ? "s" : "p") + i), cal, rank: cal ? "cal" : heroRankOf(recBuild, key, aid) || "F", text: t, short: heroShortOf(t, aid), util: !!(aid && D.affixes[aid].util), fixed: !!f, special: !!(f && f.special), mg: null, _sp: !!(f && f.special)}; };
   const gems = (it.gems || []).filter(Boolean).map(g => [g, heroGemOf(g, slotId, classId)]), nrm = gems.filter(x => x[1] && x[1].gem), lgs = gems.filter(x => x[1] && x[1].leg);
   const P1 = (it.primary || []).map((t, i) => mk(t, i, false)), S1 = (it.secondary || []).map((t, i) => mk(t, i, true));
   /* 주요 옵션 비교(랭크표와 같은 펼치기): 이 아이템에 없는 주요 옵션들 — 추천 구성의 그 칸에서 랭크표가 보여 주는 줄(buildLines)을 그대로 가져와, 이 아이템이 이미 가진 옵션만 뺌. 같은 아이템일 때만.
@@ -6269,7 +6611,8 @@ function HeroTip({W, r, apiSlot, cls, classId, recBuild, tplLike, summary, spec,
   else if (prio) { const mgOf = aid => (recCfg && recCfg.marginals && recCfg.marginals[aid]) || null;   // 서포터: 랭크표와 같은 '우선 n'·'강인함 x%'(추천 구성의 그 칸 값)
     P1.forEach(l => { l.mg = l._sp ? null : mgOf(l.aid); }); S1.forEach(l => { l.mg = mgOf(l.aid); }); restP = restP.map(l => ({...l, mg: mgOf(l.aid)})); }
   else restP = restP.map(l => ({...l, mg: null}));
-  if (gems.length) P1.unshift({aid: "sockets", rank: "S", text: "홈 (" + gems.length + ")", short: "홈 (" + gems.length + ")", util: false, fixed: true, special: lgs.length > 0, mg: null});
+  /* 홈 줄의 마법 부여 아이콘: enchLv 2(홈을 돌린 것이 확실) = 또렷하게, 3(추론, 증거 없음) = 흐리게(.enq) — 35_account 의 enchLv 주석. 사용자 2026-11-27 13:13 "3단계로 나눈 확신 단계를 두자." */
+  if (gems.length) P1.unshift({ench: it.enchLv === 2 || it.enchLv === 3, enq: it.enchLv === 3, aid: "sockets", rank: "S", text: "홈 (" + gems.length + ")", short: "홈 (" + gems.length + ")", util: false, fixed: true, special: lgs.length > 0, mg: null});
   return <Scaled W={W}><div className={"tip" + (summary ? " summary" : "")}>
     <div className="fb fb-top"></div><div className="fb fb-bottom"></div><div className="fb fb-left"></div><div className="fb fb-right"></div>
     <div className="tip-inner"><div className="tip-top"></div>
@@ -6327,10 +6670,12 @@ if (typeof window !== "undefined") setTimeout(() => { highsLoad().catch(() => {}
 /* 작업자 코드 = 모델(model-src) + HiGHS(받아 온 글 — module.exports 로 공장 함수를 내놓게 감쌈. 전역 process 를 만들면 HiGHS 가 node 로 착각하니 만들지 않음) + 풀이 모듈 묶음(milp-src) + 메시지 처리.
    wasm 은 메시지로 넘겨 instantiateWasm 으로 직접 올림(작업자마다 복사 — 주소로 다시 받지 않게. 이 HiGHS 빌드는 wasmBinary 인자를 안 읽고 주소에서 받으려 해, 주소 없는 작업자에서 "Invalid URL" 로 죽음 — 2026-11-27 확인). 작업자 하나가 영웅 하나를 풀고 끝남(전과 같음). */
 async function makeSolveWorker(){ const H = await highsLoad();
-  if (!SOLVE_URL) SOLVE_URL = URL.createObjectURL(new Blob([document.getElementById("model-src").textContent,
+  if (!SOLVE_URL) SOLVE_URL = URL.createObjectURL(new Blob([document.getElementById("model-src").textContent, "\n", document.getElementById("hero-calc").textContent,   /* hero-calc = 실제 장비 계산(tools/tough_calc.js — heroCalcLib): "지금 바꿀 것"(m.plan)의 계획 세팅을 작업자 안에서 만들려고(2026-11-28) */
     "\nconst __highsFactory = (() => { const module = {exports: {}}, exports = module.exports;\n", H.js, "\n  return module.exports; })();\n", document.getElementById("milp-src").textContent,
     "\nself.onmessage = async ev => { const m = ev.data; try { D = m.data; D.itemsById = itemIndex(D); D.slotDefs = D.slots.slots; D.layout = D.slots.layout;\n" +
     "    const highs = await __highsFactory({instantiateWasm: (info, done) => { WebAssembly.instantiate(m.wasm, info).then(r => done(r.instance, r.module)); return {}; }}), lib = milpLib(__highsFactory);\n" +
+    "    if (m.gear) { const cl = heroCalcLib(); self.postMessage({g: await lib.heroGearOrder(highs, m.P, rr => cl.heroModel(rr, m.gear.opt).build, m.gear.r, m.gear.dest)}); return; }\n" +   /* 장비 교체 순서(38_heroplan heroGearRun — tools/milp/hero_solve.js heroGearOrder) */
+    "    if (m.plan) { const mm = heroCalcLib().heroModel(m.plan.r, m.plan.opt); self.postMessage({s: await lib.heroPlanSolve(highs, mm.build, m.P)}); return; }\n" +
     "    self.postMessage({e: await lib.heroSolve(highs, m.build, m.P)}); } catch (err) { self.postMessage({error: String((err && err.message) || err)}); } };\n"], {type: "text/javascript"}));
   return {w: new Worker(SOLVE_URL), wasm: H.wasm}; }
 /* k(화면의 등급·증감 계산에 쓰는 딜↔강인함 교환비): 풀이기에는 k 가 없어 구운 경로의 값을 빌림(tools/milp/to_path.js 가 굽기 결과에 붙이는 것과 같은 생각). 장비·딜·몸에는 영향 없음.
@@ -6353,13 +6698,121 @@ function heroLiveOf(h){ try { const S = heroSetupOf(h.r); if (S.why || S.prio) r
 /* 2026-11-27 같은 것은 건너뜀: 저장된 기록에 열쇠(heroLiveKey — 정복자·장비·카나이·전설 보석·배포 버전)가 같은 결과가 있으면 그 결과를 그대로 붙이고 계산하지 않음(35_account acctFindLive).
    전에는 같은지 안 보고 모든 캐릭터를 다시 계산(캐릭터당 약 10초)하고, 장비가 같으면 그 결과를 버렸음. 사용자 2026-11-26 22:17 "조회 후에 이미 저장된거랑 똑같으면 매번 비교계산 다시할 필요 없잖아."
    onProg(끝난 수, 계산할 수, 건너뛴 수). 돌려주는 값 = 계산에 실패한 영웅 [{name, msg}] (2026-11-27 — 전에는 실패를 말없이 넘김. 사용자 01:25 "풀이기를 못받으면 에러를 띄워") */
-async function heroPrecompute(doc, onProg){ const L0 = (doc.heroes || []).filter(h => h.r).map(h => [h, heroLiveOf(h)]).filter(x => x[1]), L = []; let i = 0, done = 0, skip = 0;
-  for (const hx of L0) { const old = acctFindLive(doc.key, hx[0].id, hx[1].k); if (old) { hx[0].live = old; skip++; } else L.push(hx); }
-  if (onProg) onProg(0, L.length, skip);
-  const errs = [], one = async () => { while (i < L.length) { const [h, x] = L[i++]; try { const e = await heroLiveRun(x.b, x.P); h.live = {k: x.k, e: JSON.parse(JSON.stringify(e))}; } catch (err) { errs.push({name: h.name, msg: (err && err.message) || String(err)}); } if (onProg) onProg(++done, L.length, skip); } };
-  await Promise.all(Array.from({length: Math.min(4, L.length)}, one)); return errs; }
+async function heroPrecompute(doc, onProg){ const jobs = []; let i = 0, done = 0, skip = 0;
+  /* 캐릭터마다 계산 둘: 비교 기준 탐색(live)과 "지금 바꿀 것"(plan — 38_heroplan, 2026-11-28). 저장된 것과 열쇠가 같으면 그것을 쓰고 건너뜀. 둘 다 같아야 그 캐릭터를 '건너뜀'으로 셈 */
+  for (const h of (doc.heroes || []).filter(h => h.r)) { let need = false, any = false; const x = heroLiveOf(h);
+    if (x) { any = true; const old = acctFindLive(doc.key, h.id, x.k); if (old) h.live = old; else { need = true; jobs.push({h, run: async () => { const e = await heroLiveRun(x.b, x.P); h.live = {k: x.k, e: JSON.parse(JSON.stringify(e))}; }}); } }
+    try { const S = heroSetupOf(h.r), po = heroPlanOf(h.r, S); if (po && po.k) { any = true;
+        if (x) { const og = acctFindLive(doc.key, h.id, JSON.stringify([po.k, x.k]), "gear"); if (og) h.gear = og; }   /* 장비 교체 순서(38_heroplan — 영웅을 열 때 계산해 저장한 것): 열쇠가 같으면 새 조회 기록으로 물려줌. 여기서 새로 계산하지는 않음(한 명 10~55초) */ const old = acctFindLive(doc.key, h.id, po.k, "plan"); if (old) h.plan = old; else { need = true; jobs.push({h, run: async () => { h.plan = {k: po.k, s: await heroPlanRun(h.r, S, po.V)}; }}); } } } catch (e) {}
+    if (any && !need) skip++; }
+  if (onProg) onProg(0, jobs.length, skip);
+  const errs = [], one = async () => { while (i < jobs.length) { const {h, run} = jobs[i++]; try { await run(); } catch (err) { errs.push({name: h.name, msg: (err && err.message) || String(err)}); } if (onProg) onProg(++done, jobs.length, skip); } };
+  await Promise.all(Array.from({length: Math.min(4, jobs.length)}, one)); return errs; }
 /* 서포터 인형 아래 두 줄(랭크표 PriorityLine·서포터 ParagonLine 과 같은 꼴, 값은 이 영웅의 실제 장비):
    '재사용 감소 : x% (고통 감내 상시 63.5% 이상) / 공격 속도 : +n% (/ 주 기술 발사 : 초당 n발)', '대균열 : n단 / 정복자 활력 … · 주능력치 …'(강인함 최대 분배, 150 상한) */
+
+/* ============================================================================================
+   계정 조회: "지금 바꿀 것" — 지금 장비는 그대로 두고 바꿀 수 있는 것(기술·패시브·카나이·전설 보석·일반 보석·칼데산 종류·마법 부여·정복자)을 한 번에 풀어 보여 줌.
+   TODO O3, 설계·경과 docs/O3_지금_바꿀_것_설계.md. 39_heroview 가 씀.
+   사용자 2026-11-27 20:23 "이것들은 서로 맞물립니다. << 맞는말이야. 한번에 풀어야해. 스킬은 추천세팅으로 바꿨을때를 가정하고 계산해야하는것이 맞고."
+   흐름:
+     ① 추천할 변형 = 가장 변경이 적은 추천 세팅(tools/tough_calc.js leastChange — 속성이 주 기술 룬과 다른 변형은 후보가 아님)
+     ② 작업자(38_herolive makeSolveWorker)에서 그 변형의 기술·카나이·전설 보석을 가정한 계획 세팅을 만들어 풀이기로 풂(tough_calc heroModel(r, {plan}) + tools/milp/hero_solve.js heroPlanSolve) — 한 명 1초 안팎
+     ③ 답을 장비 글로 다시 적고(tools/milp/hero_apply.js applyPlan) 화면의 계산(heroRecommend)으로 지금·바꾼 뒤 단수를 냄 — 화면에 보이는 수치는 풀이기 답이 아니라 이 값.
+        견주는 잣대는 둘 다 같은 것(opt.strict: 속성 = 추천 변형의 속성, 종수도 해탈은 재감 문턱을 맞춰야 유지 — 사용자 2026-11-27 23:28 "종수도는 해탈  문턱을 맞춰서 계산해야지.")
+   화면에 적는 법(사용자 2026-11-28 11:31): 마법 부여 확신 단계는 구분해 보이지 않음("확신단계는 내부적일뿐. 확신있게 표기해."),
+     안 보이는 칸(축성 장비)은 안내문이 아니라 교체 추천의 한 항목으로("축성 장비도 교체 추천에 추가하라는거지.").
+   답은 조회할 때 미리 풀어 영웅 자료에 저장(hero.plan = {k, s} — 38_herolive heroPrecompute, 35_account acctFindLive·acctSaveLive 의 "plan" 칸). 저장된 것이 없거나 열쇠가 다르면(손으로 넣은 축성 칸 등) 영웅을 열 때 풂.
+   ============================================================================================ */
+const HERO_PLAN = new Map(), HERO_PLAN_ERR = new Map();   // 열쇠 = heroPlanOf 의 k → 풀이기 답 / 실패한 까닭
+const heroHash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+/* → {V: 추천 변형(leastChange 의 첫째), k: 열쇠} 또는 {why}. 열쇠 = 변형·정복자·장비 글 전체·카나이·배포 버전(장비 글이 한 줄이라도 다르면 다시 풂) */
+function heroPlanOf(r, S){ if (!r || !S || S.why || S.prio) return null; const lib = heroCalcLib(), L = lib.leastChange(r, S.group);
+  if (!L.length) return {why: "주 공격 기술의 속성(" + (lib.mainElemOf(r, S.tpl) || "?") + ")과 같은 추천 세팅이 아직 없어 바꿀 것을 계산하지 않습니다"};
+  return {V: L[0], k: JSON.stringify([L[0].id, r.P || 0, heroHash(JSON.stringify([r.items, r.cube, r.missing, r.skills, r.passives])), HERO_LIVE_VER])}; }
+const heroPlanOpt = (S, V) => ({plan: {tpl: V.tpl, gemRank: D.legGemRank}, refTpl: S.tpl});
+/* 작업자에서 풂 → 풀이기 답 s({sel, gems, aug, v, …}). 실패하면 거부(Error) */
+function heroPlanRun(r, S, V){ return Promise.all([makeSolveWorker(), D.legGemRankP]).then(([{w, wasm}, GR]) => new Promise((res, rej) => {
+  if (!GR) { w.terminate(); rej(new Error("전설 보석 등급 자료(data/leg_gem_rank.json)를 받지 못했습니다")); return; }
+  w.onmessage = ev => { w.terminate(); const m = ev.data || {}; if (m.error || !m.s) rej(new Error("바꿀 것 계산 오류: " + (m.error || "결과 없음"))); else res(m.s); };
+  w.onerror = ev => { w.terminate(); rej(new Error("바꿀 것 계산 오류(작업자): " + ((ev && ev.message) || "알 수 없음"))); };
+  w.postMessage({data: workerData(), plan: {r, opt: heroPlanOpt(S, V)}, P: r.P || 0, wasm}); })); }
+/* ── 장비 교체 순서(TODO O4, 2026-11-29): 가벼운 교체를 다 한 뒤, 어느 칸의 장비부터 목적지(같은 아이템 구성의 최고 정옵 — 비교 기준 recBuild) 것으로 바꾸면 단수가 많이 오르는지.
+   사용자 2026-11-29 00:15 "번호순서는 장비교체에 대한 것이고, 장비교체가 아닌 가벼운 교체는 번호 보다 앞순서지. 장비교체는 단수가 많이 오르는 것부터 하기로 했잖아." / "번호는 다 붙이자."
+   계산은 작업자에서(tools/milp/hero_solve.js heroGearOrder — 칸을 바꿀 때마다 가벼운 것을 풀이기로 다시 맞춤). 악사 약 10초·성전사 약 55초라 조회할 때가 아니라 영웅을 열 때 뒤에서 계산해 저장(hero.gear = {k, g}).
+   사용자 02:01 "근데지름길로 하자. 꼬리칸 순서는 별로 안중요하니." 숫자는 풀이기 답(가벼운 교체까지 한 값에서 얼마나 더 오르는지) */
+const HERO_GEAR = new Map(), HERO_GEAR_ERR = new Map();   // 열쇠 = [바꿀 것 열쇠, 비교 기준 열쇠]
+function heroGearRun(r, S, V, dest){ return Promise.all([makeSolveWorker(), D.legGemRankP]).then(([{w, wasm}, GR]) => new Promise((res, rej) => {
+  if (!GR) { w.terminate(); rej(new Error("전설 보석 등급 자료(data/leg_gem_rank.json)를 받지 못했습니다")); return; }
+  w.onmessage = ev => { w.terminate(); const m = ev.data || {}; if (m.error || !m.g) rej(new Error("장비 교체 순서 계산 오류: " + (m.error || "결과 없음"))); else res(m.g); };
+  w.onerror = ev => { w.terminate(); rej(new Error("장비 교체 순서 계산 오류(작업자): " + ((ev && ev.message) || "알 수 없음"))); };
+  w.postMessage({data: workerData(), gear: {r, opt: {plan: {tpl: V.tpl, gemRank: GR, noTie: true}, refTpl: S.tpl}, dest}, P: r.P || 0, wasm}); })); }
+const HERO_ORD = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬";
+/* 풀이기 답 → 화면에 보일 것. now·after = heroRecommend 결과(같은 잣대), 목록들은 글 */
+function heroPlanView(r, S, V, s){ const lib = heroCalcLib(), P = r.P || 0, m = lib.heroModel(r, heroPlanOpt(S, V)), tpl = V.tpl, slug = id => String(id || "").split("/").pop();
+  const ap = lib.applyPlan(m, s, {tpl, P, mainLabel: m.mainLabel, gemName: HERO_GEMNAME, line: (aid, id) => heroAffixLine(aid, id, tpl)});
+  const strict = {strict: {elem: tpl.elementLabel || null}}, now = heroRecommend(r, S, P, strict), after = heroRecommend(ap.r, S, P, strict);
+  const sb = tpl.skillbar || {skills: [], passives: []}, SK = D.skills || {skills: {}, passives: {}}, mySk = (r.skills || []).map(x => x[0] + ":" + x[1]), myPa = r.passives || [];
+  const skName = (id, rn) => { const x = SK.skills[id] || {}, ru = rn && rn !== "x" && x.runes && x.runes[rn]; return (x.name || slug(id)) + (ru ? " · " + ru.name : rn === "x" ? " · 룬 없음" : ""); };
+  const skills = (sb.skills || []).filter(x => !mySk.includes(slug(x[0]) + ":" + x[1])).map(x => { const mine = (r.skills || []).find(y => y[0] === slug(x[0]));   // 같은 기술의 룬만 다르면 '룬 → 룬', 기술이 없으면 '넣기'
+    return mine ? {from: skName(x[0], mine[1]), to: skName(x[0], x[1])} : {from: null, to: skName(x[0], x[1])}; });
+  const outSk = (r.skills || []).filter(y => !(sb.skills || []).some(x => slug(x[0]) === y[0])).map(y => { const id = Object.keys(SK.skills).find(k => slug(k) === y[0] && k.startsWith((tpl.skillbar.skills[0] || [""])[0].split("/")[0] + "/")); return skName(id || y[0], y[1]); });
+  const paName = id => (SK.passives[id] || {}).name || slug(id), tplPa = (sb.passives || []), passIn = tplPa.filter(id => !myPa.includes(slug(id))).map(paName), passOut = myPa.filter(p => !tplPa.some(id => slug(id) === p)).map(p => paName(Object.keys(SK.passives).find(k => slug(k) === p) || p));
+  const cube0 = (r.cube || []).filter(Boolean), cube1 = (m.r.cube || []).filter(Boolean), rorg = D.config.model.rorgName, cubeIn = cube1.filter(n => !cube0.includes(n) && !(n === rorg && cube0.length < 3)), cubeOut = cube0.filter(n => !cube1.includes(n));
+  /* 왕실 권위의 반지: 배틀넷 응답이 카나이 장신구 칸을 대부분 안 줌(39_heroview cubeNames 주석) → 카나이가 세 칸 미만으로 왔으면 이미 넣은 것으로 보고 바꿀 것에 올리지 않음 */
+  const itemName = slot => (r.items[slot] || {}).name || slot, by = kind => ap.changes.filter(c => c.kind === kind).map(c => ({item: itemName(c.slot), from: c.from, to: c.to}));
+  /* 안 보이는 칸(한 칸 — 축성 장비): 추천 변형의 그 칸 아이템과 정옵을 교체 추천의 한 항목으로 */
+  const hidden = (r.missing || []).length === 1 ? (() => { const key = HERO_PARSE.SLOTMAP[r.missing[0]], c = key && tpl.slots[key], it = c && D.itemsById[c.item]; if (!it) return null;
+    const goal = (c.goal || []).filter(a => a !== "sockets").map(a => heroAffixLine(a, it.id, tpl)).filter(Boolean); return {slot: (D.slotDefs[it.slot] || {}).label || r.missing[0], name: it.name, lines: goal}; })() : null;
+  return {V, now, after, skills, outSk, passIn, passOut, cubeIn, cubeOut, legGems: m.gemSwaps || [], gems: by("보석"), cal: by("칼데산"), ench: by("마법 부여").concat(by("마법 부여(보조)")), hidden,
+    solver: {d: s.d, t: s.t}, gear: V.gear}; }
+/* 화면: 맨 위 한 줄(지금 → 바꾼 뒤, 추천 변형) → 돈 안 드는 변경 → 마법 부여 → 축성 장비 */
+/* stored = 저장돼 있던 답(hero.plan — 조회할 때 미리 계산한 것, 38_herolive heroPrecompute). 열쇠가 같으면 다시 풀지 않음. onSolved(k, s) = 여기서 새로 푼 답을 저장할 곳(39_heroview) */
+function HeroPlanPanel({r, S, style, stored, onSolved, rec, liveK, itemOf, storedGear, onGear, onOrder}){ const po = useMemo(() => { try { return heroPlanOf(r, S); } catch (e) { return {why: "바꿀 것 계산 준비 실패: " + e.message}; } }, [r, S]), k = po && po.k;
+  const [, tick] = useState(0);
+  if (k && !HERO_PLAN.has(k) && stored && stored.k === k && stored.s) HERO_PLAN.set(k, stored.s);
+  useEffect(() => { if (!k || HERO_PLAN.has(k)) return; let stop = false; HERO_PLAN_ERR.delete(k);
+    heroPlanRun(r, S, po.V).then(s => { HERO_PLAN.set(k, s); if (onSolved) { try { onSolved(k, s); } catch (e) {} } if (!stop) tick(x => x + 1); }).catch(err => { HERO_PLAN_ERR.set(k, (err && err.message) || String(err)); if (!stop) tick(x => x + 1); });
+    return () => { stop = true; }; }, [k]);
+  const s = k && HERO_PLAN.get(k), err = k && !s ? HERO_PLAN_ERR.get(k) : null;
+  const v = useMemo(() => { if (!s) return null; try { return heroPlanView(r, S, po.V, s); } catch (e) { return {err: e.message}; } }, [s, k]);
+  /* 장비 교체 순서: 비교 기준(rec)이 준비된 뒤에 뒤에서 계산. 저장된 것(storedGear)의 열쇠가 같으면 그대로 */
+  const gk = k && rec && liveK ? JSON.stringify([k, liveK]) : null;
+  if (gk && !HERO_GEAR.has(gk) && storedGear && storedGear.k === gk && storedGear.g) HERO_GEAR.set(gk, storedGear.g);
+  useEffect(() => { if (!gk || HERO_GEAR.has(gk)) return; let stop = false; HERO_GEAR_ERR.delete(gk); let dest = null; try { dest = heroGearDest(r, rec, itemOf); } catch (e) { HERO_GEAR_ERR.set(gk, "장비 교체 순서 준비 실패: " + e.message); tick(x => x + 1); return; }
+    heroGearRun(r, S, po.V, dest).then(g => { HERO_GEAR.set(gk, g); if (onGear) { try { onGear(gk, g); } catch (e) {} } if (!stop) tick(x => x + 1); }).catch(err => { HERO_GEAR_ERR.set(gk, (err && err.message) || String(err)); if (!stop) tick(x => x + 1); });
+    return () => { stop = true; }; }, [gk]);
+  const g = gk && HERO_GEAR.get(gk) || null, gErr = gk && !g ? HERO_GEAR_ERR.get(gk) : null;
+  useEffect(() => { if (onOrder) onOrder(g); }, [g]);
+  if (!po) return null;
+  if (po.why) return <div className="pending" style={style}>{po.why}</div>;
+  if (err || (v && v.err)) return <div className="pending bad" role="alert" style={style}>{err || "바꿀 것 계산 실패: " + v.err}</div>;
+  if (!v) return <div className="pending" style={style}>지금 바꿀 것을 계산하는 중…</div>;
+  const f = x => x.toFixed(2), pg   /* 150단에서 자르지 않음(다른 곳은 tier1 로 150 상한) — 바꾼 뒤 얼마나 오르는지가 이 패널의 내용이라 */ = D.config.model.paragon, main = mainLabelOf(S.tpl) || "민첩", arrow = (a, b) => a ? <>{a} → <b>{b}</b></> : <b>{b}</b>;
+  const free = [].concat(
+    v.skills.map((x, i) => <li key={"s" + i}>기술: {x.from ? arrow(x.from, x.to) : <><b>{x.to}</b> 넣기{v.outSk.length ? " (빼는 것: " + v.outSk.join(", ") + ")" : ""}</>}</li>),
+    v.passIn.length ? [<li key="p">패시브: {v.passOut.length ? arrow(v.passOut.join(", "), v.passIn.join(", ")) : <b>{v.passIn.join(", ")}</b>}</li>] : [],
+    v.cubeIn.length ? [<li key="c">카나이: {v.cubeOut.length ? arrow(v.cubeOut.join(", "), v.cubeIn.join(", ")) : <b>{v.cubeIn.join(", ")}</b>}</li>] : [],
+    v.legGems.map((g, i) => <li key={"l" + i}>전설 보석: {arrow(g.from, g.to)} ({g.rank}등급 그대로)</li>),
+    v.gems.map((g, i) => <li key={"g" + i}>보석 — {g.item}: {arrow(g.from, g.to)}</li>),
+    v.cal.map((g, i) => <li key={"k" + i}>칼데산 — {g.item}: {arrow(g.from === "없음" ? null : g.from, g.to)}{g.from === "없음" ? " (빠져 있음 — 새로 넣기)" : ""}</li>));
+  const same = !free.length && !v.ench.length;
+  return <div className="heroplan" style={style}>
+    <div className="hp-head">지금 바꿀 것 <span className="dim">— {v.V.tpl.label} 기준</span></div>
+    <div className="hp-sum">공격력 <b>{f(v.now.d)}단</b> → <b>{f(v.after.d)}단</b> / 강인함 <b>{f(v.now.t)}단</b> → <b>{f(v.after.t)}단</b></div>
+    {same ? <div className="hp-none">기술·보석·칼데산·마법 부여 모두 더 바꿀 것이 없습니다.</div> : <>
+      {free.length > 0 && <><div className="hp-sec">바로 바꿀 수 있는 것</div><ul>{free}</ul></>}
+      {v.ench.length > 0 && <><div className="hp-sec">마법 부여</div><ul>{v.ench.map((e, i) => <li key={i}>{e.item}: {arrow(e.from, e.to)}</li>)}</ul></>}
+      <div className="hp-sec">정복자</div><ul><li>활력 <b>{v.after.v.toLocaleString()}</b> (+{(v.after.v * (pg.vitPerPoint || 5)).toLocaleString()}) / {main} <b>{v.after.main.toLocaleString()}</b> (+{(v.after.main * (pg.dexPerPoint || 5)).toLocaleString()})</li></ul></>}
+    {gk && <><div className="hp-sec">장비 교체 순서 <span className="dim">— 위의 것을 다 바꾼 뒤, 많이 오르는 칸부터</span></div>
+      {gErr ? <div className="hp-err">{gErr}</div> : !g ? <div className="dim">계산하는 중(십몇 초~1분)… 끝나면 인형 칸에도 번호가 뜹니다.</div>
+        : !g.steps.length ? <div className="hp-none">장비는 이미 같은 구성의 최고 정옵과 값어치가 같습니다.</div>
+        : <><div>같은 장비의 최고 정옵까지 <b>+{f(g.steps[g.steps.length - 1].after - g.base)}단</b> · 바꿀 칸 <b>{g.steps.reduce((n, s) => n + s.keys.length, 0)}개</b></div>
+          <ul className="hp-ord">{g.steps.map((s, i) => <li key={i}><span className="n">{HERO_ORD[i] || (i + 1) + "."}</span> {s.keys.map(key => (r.items[HERO_API[key]] || {}).name || key).join(" + ")} <b>+{f(s.gain)}단</b></li>)}</ul></>}</>}
+    {(v.hidden || v.gear.length > 0) && <><div className="hp-sec">장비 교체</div><ul>
+      {v.hidden && <li>축성 장비({v.hidden.slot}): <b>{v.hidden.name}</b>{v.hidden.lines.length ? " — " + v.hidden.lines.join(" / ") : ""}</li>}
+      {v.gear.map((n, i) => <li key={i}><b>{n}</b> <span className="dim">(이 변형이 끼는 장비 — 지금은 다른 것을 끼고 있음)</span></li>)}</ul></>}
+  </div>; }
 
 /* ============================================================================================
    계정 조회 탭의 캐릭터 화면 — 옵션 랭크표와 같은 모양(인형 칸 + 오른쪽 툴팁 + 아래 기술 줄)에 '실제 장비'를 넣음.
@@ -6420,9 +6873,12 @@ function HeroView({acc, hero, rid}){
     return () => { stop = true; }; }, [liveK]);
   const classId = D.dollImage[r0.cls] ? r0.cls : "dh", tplLike = recBuild || (ok ? S.tpl : {classId});
   const r = useMemo(() => { let x = r0; try { x = heroWithSpecs(r0, ov, tplLike, itemOf); } catch (e) {} try { return heroFillGems(x, recBuild, itemOf); } catch (e) { return x; } }, [hero.id, acc.fetchedAt, ovSig, recBuild]);   // 빈 홈 = 추천 보석 가정(34_herocalc heroFillGems)
+  /* "지금 바꿀 것"(38_heroplan)에 넣을 영웅 = API 장비 + 손으로 넣은 축성 칸(틀 = 세팅의 틀). 빈 홈을 추천 보석으로 채운 r(heroFillGems)이 아님 — 보석은 그쪽 풀이기가 고름 */
+  const rP = useMemo(() => { if (!ok || S.prio) return r0; try { return heroWithSpecs(r0, ov, S.tpl, itemOf); } catch (e) { return r0; } }, [hero.id, acc.fetchedAt, ovSig]);
   const rec = useMemo(() => { if (!ok) return null; try { return heroRecommend(r, S, P); } catch (e) { return {err: e.message}; } }, [r]);
   const [sel, setSel] = useState(null), [hover, setHover] = useState(null), curSlot = sel && !r.items[sel] ? sel : (hover || sel);
   const sameAt = key => { const c = recBuild && recBuild.slots[key], it = c && r.items[HERO_API[key]]; return !!(it && heroSameItem(itemOf(it.name), D.itemsById[c.item])); };
+  const [gearOrd, setGearOrd] = useState(null);   // 장비 교체 순서(38_heroplan — 패널이 계산·저장하고 여기로 알려 줌): 인형 칸에 번호
   const [gaps, setGaps] = useState(null); const [gemGaps, setGemGaps] = useState(null);
   /* 다음 세팅 전환점(34_herocalc heroNextSetup — 지금 장비의 저고점 비율을 새 장비에 그대로). 비율은 화면에 안 띄움(사용자 "손실비율은 표기하지마. 내부적 지표야.") */
   const [next, setNext] = useState(null);
@@ -6474,12 +6930,16 @@ function HeroView({acc, hero, rid}){
               const pt = prioTags && prioTags[key]; if (pt) out.push(<div key={key} className={"gaptag" + (narrow ? " narrow" : "")} title={pt.tip} style={{left: entry.x, width: entry.w, top: entry.y - (narrow ? 11 : 7)}}><span><em className={pt.ok ? "ok" : pt.bad ? "d" : ""}>{pt.txt}</em></span></div>);
               if (g && !g.err) out.push(<div key={key} className={"gaptag" + (narrow ? " narrow" : "")} style={{left: entry.x, width: entry.w, top: entry.y - (narrow ? 11 : 7)}}><span>{full && Math.abs(g.dl) < 0.0005 && Math.abs(g.tl) < 0.0005 ? <em className="ok">정옵</em> : two(g)}</span></div>);
               if (gg && !gg.err) out.push(<div key={key + "g"} className={"gaptag ofgem narrow" + (entry.x + entry.w + 1 > BW - 31 ? " rt" : "")} title={"추천 구성: " + gg.to} style={{left: Math.min(BW - 31, entry.x + entry.w + 1), width: 30, top: entry.slot === "amulet" ? entry.y + (entry.h - 21) / 2 : entry.y + entry.h - 16 - 21}}><span>{two(gg, false, true)}</span></div>);   // 전설 보석 표기 = 장신구 오른쪽에 두 줄(반지: 보석 위·반지 오른쪽, 목걸이: 목걸이 오른쪽 가운데). 사용자 2026-11-19 "보석은 보석 위, 반지 오른쪽에 띄우자. 반지위껏처럼 두줄로." / "목걸이보석도 목걸이 오른쪽에 띄워줘". 클래스 이름은 ofgem — gem 은 보석 그림의 높이 규칙(.gem)에 걸려 아랫줄이 상자 밖으로 나갔음
+              /* 장비 교체 순서 번호 + 오르는 단수(칸 아래쪽 — TODO O4, 사용자 2026-11-27 01:08 "번호 괜찮고 단수로 바꾸는것도 괜찮은데"). 맞물린 두 칸은 같은 번호 */
+              const oi = gearOrd ? gearOrd.steps.findIndex(s => s.keys.includes(key)) : -1; if (oi >= 0) out.push(<div key={key + "o"} className={"gaptag ordtag" + (narrow ? " narrow" : "")} title="장비 교체 순서 — 이 칸을 최고 정옵으로 바꾸면 오르는 단수" style={{left: entry.x, width: entry.w, top: entry.y + entry.h - (narrow ? 10 : 12)}}><span><em className="n">{HERO_ORD[oi] || oi + 1}</em> +{gearOrd.steps[oi].gain.toFixed(2)}</span></div>);
               return out; })}</div>
           </div></div>
 {ok && S.prio && rec && !rec.err ? <HeroPrioLines rec={rec} S={S} style={{width: Math.round(BW * k), marginLeft: Math.round((Math.max(W, BW * k) - BW * k) / 2)}}/>
           : ok && rec && !rec.err ? <HeroRecLines rec={rec} S={S} r={r} P={P} style={{width: Math.round(BW * k), marginLeft: Math.round((Math.max(W, BW * k) - BW * k) / 2)}}/>
           : <div className="paraline" style={{width: Math.round(BW * k), marginLeft: Math.round((Math.max(W, BW * k) - BW * k) / 2)}}><span className="pitem augline">{!ok ? S.why : rec && rec.err ? "계산 실패: " + rec.err : ""}</span></div>}
         {next && <HeroNextLines next={next} S={S} r={r} itemOf={itemOf} style={{width: Math.round(BW * k), marginLeft: Math.round((Math.max(W, BW * k) - BW * k) / 2)}}/>}
+        {ok && !S.prio && <HeroPlanPanel r={rP} S={S} stored={hero.plan} onSolved={(pk, ps) => { if (rP === r0) acctSaveLive(acc, okey, hero.id, {k: pk, s: JSON.parse(JSON.stringify(ps))}, "plan"); }}
+          rec={recBuild} liveK={liveK} itemOf={itemOf} storedGear={hero.gear} onOrder={setGearOrd} onGear={(gk, g) => { if (rP === r0) acctSaveLive(acc, okey, hero.id, {k: gk, g: JSON.parse(JSON.stringify(g))}, "gear"); }} style={{maxWidth: Math.round(BW * k), marginLeft: Math.round((Math.max(W, BW * k) - BW * k) / 2)}}/>}
         {liveBusy && <div className="pending" style={{maxWidth: Math.round(BW * k)}}>이 장비 구성의 최고 정옵을 계산하는 중(몇 초~십몇 초)… 끝나면 장비별 증감이 뜹니다.</div>}
         {liveErr && <div className="pending bad" role="alert" style={{maxWidth: Math.round(BW * k)}}>{liveErr}</div>}
         {sb && <div style={{width: Math.round(BW * k), height: Math.round(SKILLBAR_H * k), marginLeft: Math.round((Math.max(W, BW * k) - BW * k) / 2), overflow: "visible"}}>
@@ -6616,7 +7076,7 @@ function makeWorker(kind, body){
 }
 /* (탐색 작업자 makeModelWorker 는 2026-11-27 없앰 — 계정 조회의 비교 기준을 풀이기로 바꿈. 풀이기 작업자는 38_herolive makeSolveWorker. makeWorker 는 남겨 둠) */
 /* (획득 비교 작업자 makeCompareWorker 는 2026-11-23 없앰 — 구운 값만 보임. 남은 작업자는 계정 조회의 비교 기준 탐색(38_herolive)뿐) */
-const workerData = () => ({config: D.config, affixes: D.affixes, slots: D.slots, items: D.items, builds: D.builds, upgrade: D.upgrade, db: D.db});   // db = 옵션 범위 등 표 자료(affixRange 가 읽음 — 2026-11-22 부터 필요한데 빠져 있었음. 2026-11-23 넣음)
+const workerData = () => ({config: D.config, affixes: D.affixes, slots: D.slots, items: D.items, builds: D.builds, upgrade: D.upgrade, db: D.db, skills: D.skills});   /* skills = 주 기술 룬의 속성(tough_calc mainElemOf — 작업자에서 영웅 계획 세팅을 만들 때, 2026-11-28) */     // db = 옵션 범위 등 표 자료(affixRange 가 읽음 — 2026-11-22 부터 필요한데 빠져 있었음. 2026-11-23 넣음)
 const PRELOAD = [];   // 미리 받은 그림(참조를 들고 있어야 캐시가 유지됨)
 /* ---------- Shell 이 쓰는 훅 ---------- */
 /* 마지막 화면 기억(05_persist): 시즌·직업·세팅 묶음·정복자·페이지·스크롤. 주소의 #페이지가 저장값보다 우선. 출처: 사용자 2026-11-12. */

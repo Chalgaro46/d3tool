@@ -1502,7 +1502,7 @@
        },
        "partyBuffs": {
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         }
        },
@@ -1721,7 +1721,7 @@
        },
        "partyBuffs": {
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         }
        },
@@ -1940,7 +1940,7 @@
        },
        "partyBuffs": {
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         }
        },
@@ -2159,7 +2159,7 @@
        },
        "partyBuffs": {
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         }
        },
@@ -4223,7 +4223,7 @@
        "partyBuffs": {
         "armorPct": 0.2,
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         },
         "chcTaken": 0.08,
@@ -4487,7 +4487,7 @@
        "partyBuffs": {
         "armorPct": 0.2,
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         },
         "chcTaken": 0.08,
@@ -4749,7 +4749,7 @@
        "partyBuffs": {
         "armorPct": 0.2,
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         },
         "dodge": [
@@ -5462,7 +5462,7 @@
        "partyBuffs": {
         "armorPct": 0.2,
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         },
         "dodge": [
@@ -5718,7 +5718,7 @@
        "partyBuffs": {
         "armorPct": 0.2,
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         },
         "chcTaken": 0.08,
@@ -5982,7 +5982,7 @@
        "partyBuffs": {
         "armorPct": 0.2,
         "base": {
-         "attack_speed": 0.1594,
+         "attack_speed": 0.1,
          "cooldown_reduction": 0.1
         },
         "chcTaken": 0.08,
