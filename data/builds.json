@@ -14,6 +14,7 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "투검",
+       "mainSkillId": "demon-hunter/skill/impale",
        "skillGroup": 1,
        "weaponType": "onehand",
        "cube": [
@@ -243,6 +244,7 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "투검",
+       "mainSkillId": "demon-hunter/skill/impale",
        "skillGroup": 1,
        "weaponType": "onehand",
        "cube": [
@@ -470,6 +472,7 @@
        "element": "physical",
        "elementLabel": "물리",
        "mainSkill": "다발 사격",
+       "mainSkillId": "demon-hunter/skill/multishot",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -706,6 +709,7 @@
        "element": "physical",
        "elementLabel": "물리",
        "mainSkill": "다발 사격",
+       "mainSkillId": "demon-hunter/skill/multishot",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -942,6 +946,7 @@
        "element": "physical",
        "elementLabel": "물리",
        "mainSkill": "다발 사격",
+       "mainSkillId": "demon-hunter/skill/multishot",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -1178,6 +1183,7 @@
        "element": "physical",
        "elementLabel": "물리",
        "mainSkill": "다발 사격",
+       "mainSkillId": "demon-hunter/skill/multishot",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -1414,6 +1420,7 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "속박탄",
+       "mainSkillId": "demon-hunter/skill/entangling-shot",
        "skillGroup": -1,
        "weaponType": "onehand",
        "cube": [
@@ -1633,6 +1640,7 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "속박탄",
+       "mainSkillId": "demon-hunter/skill/entangling-shot",
        "skillGroup": -1,
        "weaponType": "onehand",
        "cube": [
@@ -1852,6 +1860,7 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "속박탄",
+       "mainSkillId": "demon-hunter/skill/entangling-shot",
        "skillGroup": -1,
        "weaponType": "onehand",
        "cube": [
@@ -2071,6 +2080,7 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "속박탄",
+       "mainSkillId": "demon-hunter/skill/entangling-shot",
        "skillGroup": -1,
        "weaponType": "twohand",
        "cube": [
@@ -2290,6 +2300,7 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "투검",
+       "mainSkillId": "demon-hunter/skill/impale",
        "skillGroup": 1,
        "weaponType": "onehand",
        "cube": [
@@ -2519,6 +2530,7 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "투검",
+       "mainSkillId": "demon-hunter/skill/impale",
        "skillGroup": 1,
        "weaponType": "onehand",
        "cube": [
@@ -2822,6 +2834,7 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "빛의 파동",
+       "mainSkillId": "monk/skill/wave-of-light",
        "skillGroup": 1,
        "weaponType": "dual",
        "cube": [
@@ -3054,6 +3067,7 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "빛의 파동",
+       "mainSkillId": "monk/skill/wave-of-light",
        "skillGroup": 1,
        "weaponType": "dual",
        "cube": [
@@ -3286,6 +3300,7 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "빛의 파동",
+       "mainSkillId": "monk/skill/wave-of-light",
        "skillGroup": 1,
        "weaponType": "dual",
        "cube": [
@@ -3518,6 +3533,7 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "빛의 파동",
+       "mainSkillId": "monk/skill/wave-of-light",
        "skillGroup": 1,
        "weaponType": "dual",
        "cube": [
@@ -3750,6 +3766,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -3979,6 +3996,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -4209,6 +4227,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -4473,6 +4492,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -4737,6 +4757,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -4991,6 +5012,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -5220,6 +5242,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -5450,6 +5473,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -5704,6 +5728,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -5968,6 +5993,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천지권법",
+       "mainSkillId": "monk/skill/way-of-the-hundred-fists",
        "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
@@ -6342,6 +6368,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -6581,6 +6608,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -6820,6 +6848,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -7059,6 +7088,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -7298,6 +7328,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -7537,6 +7568,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -7776,6 +7808,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -8012,6 +8045,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -8248,6 +8282,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -8486,6 +8521,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -8724,6 +8760,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -8962,6 +8999,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -9200,6 +9238,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -9438,6 +9477,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -9676,6 +9716,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -9911,6 +9952,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -10146,6 +10188,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -10380,6 +10423,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -10614,6 +10658,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -10848,6 +10893,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -11082,6 +11128,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -11316,6 +11363,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -11550,6 +11598,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -11781,6 +11830,7 @@
        "element": "lightning",
        "elementLabel": "번개",
        "mainSkill": "천상의 주먹",
+       "mainSkillId": "crusader/skill/fist-of-the-heavens",
        "skillGroup": 1,
        "weaponType": "twohand",
        "cube": [
@@ -12130,6 +12180,7 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "마력탄",
+       "mainSkillId": "wizard/skill/magic-missile",
        "skillGroup": 0,
        "weaponType": "wand",
        "cube": [
@@ -12357,6 +12408,7 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "마력탄",
+       "mainSkillId": "wizard/skill/magic-missile",
        "skillGroup": 0,
        "weaponType": "wand",
        "cube": [
@@ -12585,6 +12637,7 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "마력탄",
+       "mainSkillId": "wizard/skill/magic-missile",
        "skillGroup": 0,
        "weaponType": "wand",
        "cube": [
@@ -12812,6 +12865,7 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "마력탄",
+       "mainSkillId": "wizard/skill/magic-missile",
        "skillGroup": 0,
        "weaponType": "wand",
        "cube": [
@@ -13078,6 +13132,7 @@
        "element": "physical",
        "elementLabel": "물리",
        "mainSkill": "고대의 작살",
+       "mainSkillId": "barbarian/skill/ancient-spear",
        "skillGroup": -1,
        "weaponType": "dual",
        "cube": [
@@ -13304,6 +13359,7 @@
        "element": "physical",
        "elementLabel": "물리",
        "mainSkill": "고대의 작살",
+       "mainSkillId": "barbarian/skill/ancient-spear",
        "skillGroup": -1,
        "weaponType": "dual",
        "cube": [
@@ -13524,6 +13580,7 @@
        "element": "physical",
        "elementLabel": "물리",
        "mainSkill": "고대의 작살",
+       "mainSkillId": "barbarian/skill/ancient-spear",
        "skillGroup": -1,
        "weaponType": "dual",
        "cube": [
@@ -13750,6 +13807,7 @@
        "element": "physical",
        "elementLabel": "물리",
        "mainSkill": "고대의 작살",
+       "mainSkillId": "barbarian/skill/ancient-spear",
        "skillGroup": -1,
        "weaponType": "dual",
        "cube": [
@@ -14022,7 +14080,8 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "굶주린 화살",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/hungering-arrow",
+       "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
         "시리의 아홉 번째 가방",
@@ -14253,7 +14312,8 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "굶주린 화살",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/hungering-arrow",
+       "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
         "시리의 아홉 번째 가방",
@@ -14484,7 +14544,8 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "굶주린 화살",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/hungering-arrow",
+       "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
         "시리의 아홉 번째 가방",
@@ -14714,7 +14775,8 @@
        "element": "cold",
        "elementLabel": "냉기",
        "mainSkill": "굶주린 화살",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/hungering-arrow",
+       "skillGroup": 3,
        "weaponType": "dual",
        "cube": [
         "시리의 아홉 번째 가방",
@@ -14944,7 +15006,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -15174,7 +15237,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -15405,7 +15469,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -15636,7 +15701,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -15866,7 +15932,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -16097,7 +16164,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -16328,7 +16396,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -16558,7 +16627,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -16789,7 +16859,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -17020,7 +17091,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -17250,7 +17322,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -17481,7 +17554,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -17712,7 +17786,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -17942,7 +18017,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",
@@ -18173,7 +18249,8 @@
        "element": "fire",
        "elementLabel": "화염",
        "mainSkill": "쐐기 덫",
-       "skillGroup": 1,
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
        "weaponType": "dual",
        "cube": [
         "샤논 화살 쏘개",

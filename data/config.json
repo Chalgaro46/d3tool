@@ -447,6 +447,12 @@
     4
    ]
   ],
+  "gemStats": {
+   "Unique_Gem_008_x1": {
+    "attack_speed": 0.15,
+    "cooldown_reduction": 0.15
+   }
+  },
   "skillChc": {
    "demon-hunter/skill/caltrops/e": 0.1,
    "demon-hunter/passive/archery": 0.05
