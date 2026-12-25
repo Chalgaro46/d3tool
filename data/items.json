@@ -3716,6 +3716,572 @@
     392
    ],
    "type": "sword"
+  },
+  {
+   "id": "P69_Unique_Boots_Set_06",
+   "name": "골동품 포도 수확 장화",
+   "nameEn": "Antique Vintage Boots",
+   "slot": "boots",
+   "quality": "set",
+   "icon": "icons/raw_god_boots.png",
+   "iconRaw": "icons/raw_god_boots.png",
+   "iconTone": "icons/tone_god_boots.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    1,
+    24,
+    64,
+    109
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p69_unique_boots_set_06_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "vitality"
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/antique-vintage-boots-P69_Unique_Boots_Set_06",
+   "set": "gears_of_dreadlands",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 10466바이트 checksum 772424195.",
+   "type": "boots"
+  },
+  {
+   "id": "P69_Unique_Chest_Set_06",
+   "name": "아연도금 조끼",
+   "nameEn": "Galvanized Vest",
+   "slot": "chest",
+   "quality": "set",
+   "icon": "icons/raw_god_vest.png",
+   "iconRaw": "icons/raw_god_vest.png",
+   "iconTone": "icons/tone_god_vest.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    0,
+    6,
+    64,
+    127
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p69_unique_chest_set_06_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "sockets",
+     "n": 3
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/galvanized-vest-P69_Unique_Chest_Set_06",
+   "set": "gears_of_dreadlands",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 14571바이트 checksum 361481130. API 종류 = 세트 망토(Cloak).",
+   "type": "cloak"
+  },
+  {
+   "id": "P69_Unique_Pants_Set_06",
+   "name": "냉음극 바지",
+   "nameEn": "Cold Cathode Trousers",
+   "slot": "pants",
+   "quality": "set",
+   "icon": "icons/raw_god_cathode.png",
+   "iconRaw": "icons/raw_god_cathode.png",
+   "iconTone": "icons/tone_god_cathode.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    0,
+    16,
+    64,
+    116
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p69_unique_pants_set_06_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "sockets",
+     "n": 2
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/cold-cathode-trousers-P69_Unique_Pants_Set_06",
+   "set": "gears_of_dreadlands",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 13483바이트 checksum 314073962.",
+   "type": "pants"
+  },
+  {
+   "id": "P4_Unique_HandXBow_001",
+   "name": "새벽",
+   "nameEn": "Dawn",
+   "slot": "weapon",
+   "quality": "legendary",
+   "icon": "icons/raw_dawn.png",
+   "iconRaw": "icons/raw_dawn.png",
+   "iconTone": "icons/tone_dawn.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    11,
+    12,
+    62,
+    116
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p4_unique_handxbow_001_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "random_weapon_damage",
+     "elem": "holy"
+    },
+    {
+     "affix": "main_stat",
+     "stat": "dexterity"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/dawn-P4_Unique_HandXBow_001",
+   "baseDamage": [
+    126,
+    714
+   ],
+   "power": "복수의 재사용 대기시간 65% 감소 (악마사냥꾼 전용)",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 10338바이트 checksum 595154037. 기본 공격력 126~714: 랭커 원시 새벽 1491~2414 = 126+1365 ~ 714+1700 (API 아이템 쪽의 48~275 는 옛 표시). 신성 무기 공격력·민첩 고정(API).",
+   "type": "hand_crossbow",
+   "powerRoll": [
+    50,
+    65
+   ]
+  },
+  {
+   "id": "P4_Unique_HandXBow_02",
+   "name": "요새 쇠뇌",
+   "nameEn": "Fortress Ballista",
+   "slot": "weapon",
+   "quality": "legendary",
+   "icon": "icons/raw_fortress_ballista.png",
+   "iconRaw": "icons/raw_fortress_ballista.png",
+   "iconTone": "icons/tone_fortress_ballista.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    2,
+    20,
+    64,
+    110
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p4_unique_handxbow_02_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "random_weapon_damage",
+     "special": true
+    },
+    {
+     "affix": "main_stat",
+     "stat": "dexterity"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/fortress-ballista-P4_Unique_HandXBow_02",
+   "baseDamage": [
+    126,
+    714
+   ],
+   "power": "공격 시 최대 생명력의 3.0%만큼 피해를 흡수하는 보호막 발동. 최대 10회 중첩 (악마사냥꾼 전용)",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 7558바이트 checksum 491584990.",
+   "type": "hand_crossbow",
+   "powerRoll": [
+    2,
+    3
+   ],
+   "powerKind": "life"
+  },
+  {
+   "id": "P75_handXbow_norm_unique_03",
+   "name": "악마의 최후",
+   "nameEn": "The Demon's Demise",
+   "slot": "weapon",
+   "quality": "legendary",
+   "icon": "icons/raw_demons_demise.png",
+   "iconRaw": "icons/raw_demons_demise.png",
+   "iconTone": "icons/tone_demons_demise.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    1,
+    18,
+    64,
+    114
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p75_handxbow_norm_unique_03_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "random_weapon_damage",
+     "special": true
+    },
+    {
+     "affix": "main_stat",
+     "stat": "dexterity"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/the-demons-demise-P75_handXbow_norm_unique_03",
+   "baseDamage": [
+    126,
+    714
+   ],
+   "power": "쐐기 덫이 폭발할 때마다 1초 후에 모든 적에게 다시 한 번 피해를 주고, 200% 증가한 피해를 줌",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 5900바이트 checksum 47181318.",
+   "type": "hand_crossbow",
+   "powerRoll": [
+    150,
+    200
+   ],
+   "powerKind": "dmg"
+  },
+  {
+   "id": "Unique_HandXBow_003_x1",
+   "name": "나탈랴의 학살자",
+   "nameEn": "Natalya's Slayer",
+   "slot": "weapon",
+   "quality": "set",
+   "icon": "icons/raw_natalya_slayer.png",
+   "iconRaw": "icons/raw_natalya_slayer.png",
+   "iconTone": "icons/tone_natalya_slayer.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    1,
+    19,
+    62,
+    115
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/unique_handxbow_003_x1_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "random_weapon_damage",
+     "elem": "cold"
+    },
+    {
+     "affix": "main_stat",
+     "stat": "dexterity"
+    },
+    {
+     "affix": "weapon_damage_percent"
+    },
+    {
+     "affix": "skill_damage",
+     "skillOf": "skill_damage_demon_hunter_spike_trap"
+    }
+   ],
+   "randomPrimary": 1,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/natalyas-slayer-Unique_HandXBow_003_x1",
+   "set": "natalyas_vengeance",
+   "primaries": 5,
+   "baseDamage": [
+    126,
+    714
+   ],
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 6188바이트 checksum 395179530. 고정 4(쐐기 덫 피해·민첩·피해 %·냉기 무기 공격력 — API) + 랜덤 주요 1(랭커 원시: 광역). 기본 공격력은 랭커 원시 1640.1~2655.4 = (126+1365)×1.1 ~ (714+1700)×1.1.",
+   "type": "hand_crossbow"
+  },
+  {
+   "id": "Unique_Helm_009_x1",
+   "name": "나탈랴의 시야",
+   "nameEn": "Natalya's Sight",
+   "slot": "head",
+   "quality": "set",
+   "icon": "icons/raw_natalya_sight.png",
+   "iconRaw": "icons/raw_natalya_sight.png",
+   "iconTone": "icons/tone_natalya_sight.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    2,
+    23,
+    62,
+    95
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/unique_helm_009_x1_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "sockets",
+     "n": 1
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/natalyas-sight-Unique_Helm_009_x1",
+   "set": "natalyas_vengeance",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 6726바이트 checksum 222223986.",
+   "type": "helm"
+  },
+  {
+   "id": "Unique_Cloak_006_x1",
+   "name": "나탈랴의 포옹",
+   "nameEn": "Natalya's Embrace",
+   "slot": "chest",
+   "quality": "set",
+   "icon": "icons/raw_natalya_embrace.png",
+   "iconRaw": "icons/raw_natalya_embrace.png",
+   "iconTone": "icons/tone_natalya_embrace.png",
+   "iconSize": [
+    82,
+    164
+   ],
+   "iconBox": [
+    1,
+    23,
+    81,
+    150
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/unique_cloak_006_x1_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "sockets",
+     "n": 3
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/natalyas-embrace-Unique_Cloak_006_x1",
+   "set": "natalyas_vengeance",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 14649바이트 checksum 498138489. API 종류 = 세트 망토(Cloak).",
+   "type": "cloak"
+  },
+  {
+   "id": "P2_Unique_Gloves_01",
+   "name": "나탈랴의 손길",
+   "nameEn": "Natalya's Touch",
+   "slot": "gloves",
+   "quality": "set",
+   "icon": "icons/raw_natalya_touch.png",
+   "iconRaw": "icons/raw_natalya_touch.png",
+   "iconTone": "icons/tone_natalya_touch.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    6,
+    27,
+    45,
+    109
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p2_unique_gloves_01_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "crit_chance"
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/natalyas-touch-P2_Unique_Gloves_01",
+   "set": "natalyas_vengeance",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 8115바이트 checksum 517951605.",
+   "type": "gloves"
+  },
+  {
+   "id": "P2_Unique_Pants_01",
+   "name": "나탈랴의 각반",
+   "nameEn": "Natalya's Leggings",
+   "slot": "pants",
+   "quality": "set",
+   "icon": "icons/raw_natalya_leggings.png",
+   "iconRaw": "icons/raw_natalya_leggings.png",
+   "iconTone": "icons/tone_natalya_leggings.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    3,
+    22,
+    63,
+    103
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p2_unique_pants_01_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "sockets",
+     "n": 2
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/natalyas-leggings-P2_Unique_Pants_01",
+   "set": "natalyas_vengeance",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 12837바이트 checksum 748806378.",
+   "type": "pants"
+  },
+  {
+   "id": "Unique_Boots_011_x1",
+   "name": "나탈랴의 핏빛 발자국",
+   "nameEn": "Natalya's Bloody Footprints",
+   "slot": "boots",
+   "quality": "set",
+   "icon": "icons/raw_natalya_footprints.png",
+   "iconRaw": "icons/raw_natalya_footprints.png",
+   "iconTone": "icons/tone_natalya_footprints.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    0,
+    33,
+    63,
+    108
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/unique_boots_011_x1_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "all_resist"
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/natalyas-bloody-footprints-Unique_Boots_011_x1",
+   "set": "natalyas_vengeance",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 8377바이트 checksum 814378288.",
+   "type": "boots"
+  },
+  {
+   "id": "Unique_Ring_011_x1",
+   "name": "나탈랴의 심사숙고",
+   "nameEn": "Natalya's Reflection",
+   "slot": "ring",
+   "quality": "set",
+   "icon": "icons/raw_natalya_reflection.png",
+   "iconRaw": "icons/raw_natalya_reflection.png",
+   "iconTone": "icons/tone_natalya_reflection.png",
+   "iconSize": [
+    64,
+    64
+   ],
+   "iconBox": [
+    14,
+    13,
+    54,
+    52
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/unique_ring_011_x1_demonhunter_male.png",
+   "fixed": [
+    {
+     "affix": "sockets",
+     "n": 1,
+     "special": true
+    },
+    {
+     "affix": "main_stat",
+     "variable": "stat"
+    }
+   ],
+   "randomPrimary": 2,
+   "src": "https://kr.diablo3.blizzard.com/ko-kr/item/natalyas-reflection-Unique_Ring_011_x1",
+   "set": "natalyas_vengeance",
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 2864바이트 checksum 170122288. ring_ornament right = 그림에서 장식(해골)이 오른쪽 위.",
+   "type": "ring"
+  },
+  {
+   "id": "P66_Unique_Helm_014",
+   "name": "오길드의 가시",
+   "nameEn": "Aughild's Spike",
+   "slot": "head",
+   "quality": "set",
+   "icon": "icons/raw_aughild_spike.png",
+   "iconRaw": "icons/raw_aughild_spike.png",
+   "iconTone": "icons/tone_aughild_spike.png",
+   "iconSize": [
+    64,
+    128
+   ],
+   "iconBox": [
+    4,
+    3,
+    56,
+    108
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p66_unique_helm_014_demonhunter_male.png",
+   "fixed": [],
+   "randomPrimary": 4,
+   "src": "",
+   "set": "aughilds_authority",
+   "crafted": {
+    "crystal": 30,
+    "_doc": "수호자의 위기 제작법과 같은 비용으로 가정"
+   },
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 10289바이트 checksum 552456712. 제작 세트(대장장이 도안 aughilds-spike — API 아이템 주소 없음). 랜덤 주요 4 = 오길드의 권력·탐색과 같게.",
+   "type": "helm"
+  },
+  {
+   "id": "P66_Unique_Chest_026",
+   "name": "오길드의 법도",
+   "nameEn": "Aughild's Rule",
+   "slot": "chest",
+   "quality": "set",
+   "icon": "icons/raw_aughild_rule.png",
+   "iconRaw": "icons/raw_aughild_rule.png",
+   "iconTone": "icons/tone_aughild_rule.png",
+   "iconSize": [
+    82,
+    164
+   ],
+   "iconBox": [
+    3,
+    24,
+    81,
+    137
+   ],
+   "iconSrc": "https://assets.diablo3.blizzard.com/d3/icons/items/large/p66_unique_chest_026_demonhunter_male.png",
+   "fixed": [],
+   "randomPrimary": 4,
+   "src": "",
+   "set": "aughilds_authority",
+   "crafted": {
+    "crystal": 30,
+    "_doc": "수호자의 위기 제작법과 같은 비용으로 가정"
+   },
+   "_doc": "그림: 2026-12-26 PC 브라우저로 CDN 에서 내려받음(사용자 허락 01:14 \"그래.\") 16758바이트 checksum 25111392. 제작 세트(도안 aughilds-rule). 랜덤 주요 4 = 오길드의 권력·탐색과 같게.",
+   "type": "chest_armor"
   }
  ]
 }

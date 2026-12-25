@@ -1001,10 +1001,34 @@
       "weight": 100
      },
      {
+      "name": "새벽",
+      "nameEn": "Dawn",
+      "quality": "legendary",
+      "weight": 100
+     },
+     {
+      "name": "요새 쇠뇌",
+      "nameEn": "Fortress Ballista",
+      "quality": "legendary",
+      "weight": 100
+     },
+     {
+      "name": "악마의 최후",
+      "nameEn": "The Demon's Demise",
+      "quality": "legendary",
+      "weight": 100
+     },
+     {
+      "name": "나탈랴의 학살자",
+      "nameEn": "Natalya's Slayer",
+      "quality": "set",
+      "weight": 100
+     },
+     {
       "name": "그 외",
       "nameEn": "others",
       "quality": "legendary",
-      "weight": 1000
+      "weight": 600
      }
     ],
     "_doc": "d3recipes S40 pools[DemonHunter] HandXbow 11종 1,100(2026-11-13, 서포터 세팅용 — 세팅 아이템만 이름으로)"

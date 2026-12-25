@@ -447,6 +447,10 @@
     4
    ]
   ],
+  "skillChc": {
+   "demon-hunter/skill/caltrops/e": 0.1,
+   "demon-hunter/passive/archery": 0.05
+  },
   "gearFx": [
    {
     "id": "demon-hunter/skill/impale",
@@ -538,11 +542,147 @@
     "id": "set/bastions_of_will/2",
     "dm": [
      "impale",
-     "ue"
+     "ue",
+     "god",
+     "nat"
     ],
     "set": "bastions_of_will",
     "n": 2,
     "mul": 2.25
+   },
+   {
+    "id": "demon-hunter/skill/hungering-arrow",
+    "dm": [
+     "god"
+    ],
+    "use": "demon-hunter/skill/hungering-arrow",
+    "mul": 1.55
+   },
+   {
+    "id": "demon-hunter/skill/hungering-arrow/c",
+    "dm": [
+     "god"
+    ],
+    "use": "demon-hunter/skill/hungering-arrow",
+    "rune": "c",
+    "mul": 12.0
+   },
+   {
+    "id": "set/gears_of_dreadlands/2",
+    "dm": [
+     "god"
+    ],
+    "set": "gears_of_dreadlands",
+    "n": 2,
+    "v": 2.0
+   },
+   {
+    "id": "set/gears_of_dreadlands/6",
+    "dm": [
+     "god"
+    ],
+    "set": "gears_of_dreadlands",
+    "n": 6,
+    "v": 275.0
+   },
+   {
+    "id": "item/P69_Unique_Quiver_101",
+    "dm": [
+     "god"
+    ],
+    "name": "시리의 아홉 번째 가방",
+    "v": 6.0,
+    "lo": 4.5,
+    "re": "공격력 ([\\d.]+)% 증가"
+   },
+   {
+    "id": "item/P69_Unique_Belt_005",
+    "dm": [
+     "god"
+    ],
+    "item": "P69_Unique_Belt_005",
+    "v": 2.0,
+    "lo": 1.5,
+    "re": "피해가 ([\\d.]+)% 증가"
+   },
+   {
+    "id": "item/Unique_Pants_006_p1/dmg",
+    "dm": [
+     "god"
+    ],
+    "item": "Unique_Pants_006_p1",
+    "v": 1.0,
+    "lo": 0.8,
+    "re": "주 기술의 공격력 ([\\d.]+)% 증가"
+   },
+   {
+    "id": "demon-hunter/skill/spike-trap",
+    "dm": [
+     "nat"
+    ],
+    "use": "demon-hunter/skill/spike-trap",
+    "mul": 11.6,
+    "runeMul": {
+     "a": 19.3,
+     "b": 20.2,
+     "c": 19.0
+    }
+   },
+   {
+    "id": "set/natalyas_vengeance/2",
+    "dm": [
+     "nat"
+    ],
+    "set": "natalyas_vengeance",
+    "n": 2,
+    "v": 1.0
+   },
+   {
+    "id": "set/natalyas_vengeance/6",
+    "dm": [
+     "nat"
+    ],
+    "set": "natalyas_vengeance",
+    "n": 6,
+    "mul": 214.625
+   },
+   {
+    "id": "item/P75_handXbow_norm_unique_03",
+    "dm": [
+     "nat"
+    ],
+    "item": "P75_handXbow_norm_unique_03",
+    "v": 2.0,
+    "lo": 1.5,
+    "re": "([\\d.]+)% 증가한 피해"
+   },
+   {
+    "id": "item/P75_handXbow_norm_unique_03/again",
+    "dm": [
+     "nat"
+    ],
+    "item": "P75_handXbow_norm_unique_03",
+    "mul": 2
+   },
+   {
+    "id": "item/P75_Unique_Xbow_101",
+    "dm": [
+     "nat"
+    ],
+    "name": "샤논 화살 쏘개",
+    "v": 2.0,
+    "lo": 1.5,
+    "re": "피해가 ([\\d.]+)% 증가"
+   },
+   {
+    "id": "item/P75_Unique_Bracer_SpikeTrap",
+    "dm": [
+     "nat"
+    ],
+    "name": "트래그울의 똬리",
+    "v": 2.0,
+    "lo": 1.5,
+    "re": "([\\d.]+)% 증가한 피해"
    },
    {
     "id": "monk/skill/wave-of-light",
@@ -675,6 +815,14 @@
    "demon-hunter/passive/cull-the-weak": {
     "b": "sep",
     "v": 0.2
+   },
+   "demon-hunter/skill/companion/c": {
+    "b": "add",
+    "fn": "cdUptime",
+    "v": 0.15,
+    "n": 1,
+    "dur": 10,
+    "cd": 30
    },
    "demon-hunter/passive/steady-aim": {
     "b": "sep",
@@ -1407,6 +1555,75 @@
      },
      "zbarb2_support": {
       "same": "zbarb2_eso"
+     },
+     "god_b_g": {
+      "dmg": 75625336039618,
+      "tough": 856347832,
+      "P": 1349,
+      "who": "Exu#21785",
+      "region": "유럽",
+      "hid": "181327265",
+      "season": 41
+     },
+     "nat_g1_a": {
+      "dmg": 14946696657780,
+      "tough": 1073230254,
+      "P": 1390,
+      "who": "라이엘#3462",
+      "region": "한국",
+      "hid": "101331926",
+      "season": 41
+     },
+     "god_v_c": {
+      "same": "god_b_g"
+     },
+     "god_v_g": {
+      "same": "god_b_g"
+     },
+     "god_b_c": {
+      "same": "god_b_g"
+     },
+     "nat_g1_b": {
+      "same": "nat_g1_a"
+     },
+     "nat_g1_c": {
+      "same": "nat_g1_a"
+     },
+     "nat_g2_a": {
+      "same": "nat_g1_a"
+     },
+     "nat_g2_b": {
+      "same": "nat_g1_a"
+     },
+     "nat_g2_c": {
+      "same": "nat_g1_a"
+     },
+     "nat_g3_a": {
+      "same": "nat_g1_a"
+     },
+     "nat_g3_b": {
+      "same": "nat_g1_a"
+     },
+     "nat_g3_c": {
+      "same": "nat_g1_a"
+     },
+     "nat_c1_a": {
+      "same": "nat_g1_a"
+     },
+     "nat_c1_b": {
+      "same": "nat_g1_a"
+     },
+     "nat_c1_c": {
+      "same": "nat_g1_a"
+     },
+     "nat_c2_a": {
+      "same": "nat_g1_a"
+     },
+     "nat_c2_b": {
+      "same": "nat_g1_a"
+     },
+     "nat_c2_c": {
+      "same": "nat_g1_a"
      }
     }
    },
@@ -1611,6 +1828,31 @@
       "https://www.inven.co.kr/board/diablo3/2740/848429"
      ]
     },
+    "god": {
+     "icd": 9,
+     "coef": 4,
+     "set4DR": 0.6,
+     "ballista": 0.03,
+     "ballistaStacks": 10
+    },
+    "shield": {
+     "taken": 0.5
+    },
+    "nat": {
+     "casts": 3.5,
+     "set4DR": 0.75
+    },
+    "aughild": {
+     "dr2": 0.15,
+     "dmg2": 0.3,
+     "elite3": 0.3,
+     "eliteRed3": 0.3
+    },
+    "endlessWalk": {
+     "dmg": 1.0,
+     "dr": 0.5
+    },
+    "dualWieldIas": 0.15,
     "ue": {
      "set4DR": 0.6,
      "perDisc": 17,
@@ -2465,6 +2707,7 @@
   "P2_Unique_Ring_04",
   "Unique_Ring_013_x1",
   "Unique_Ring_017_p4",
-  "Unique_Ring_023_p2"
+  "Unique_Ring_023_p2",
+  "Unique_Ring_011_x1"
  ]
 }
