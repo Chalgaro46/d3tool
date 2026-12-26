@@ -1630,6 +1630,51 @@
      },
      "nat_c2_c": {
       "same": "nat_g1_a"
+     },
+     "nat_g1_a_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_g1_b_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_g1_c_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_g2_a_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_g2_b_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_g2_c_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_g3_a_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_g3_b_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_g3_c_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_c1_a_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_c1_b_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_c1_c_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_c2_a_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_c2_b_e": {
+      "same": "nat_g1_a"
+     },
+     "nat_c2_c_e": {
+      "same": "nat_g1_a"
      }
     }
    },

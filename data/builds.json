@@ -18474,6 +18474,3481 @@
         "ring_right_slot": "Unique_Gem_018_x1",
         "amulet_slot": "Unique_Gem_008_x1"
        }
+      },
+      {
+       "id": "nat_g1_a_e",
+       "label": "나탈 쐐기 덫(수호자 머리·걸음·새벽·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": true,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "P74_Unique_Helm_015",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_011_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "P4_Unique_HandXBow_001",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_g1_b_e",
+       "label": "나탈 쐐기 덫(수호자 머리·집중·자제·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "P74_Unique_Helm_015",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "P66_Unique_Amulet_010",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_Set_001_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_Set_002_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_g1_c_e",
+       "label": "나탈 쐐기 덫(수호자 머리·걸음·회동·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "P74_Unique_Helm_015",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "P2_Unique_Ring_04",
+         "goal": [
+          "crit_chance",
+          "sockets",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_g2_a_e",
+       "label": "나탈 쐐기 덫(수호자 손목·오길드 머리·걸음·새벽·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": true,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "P66_Unique_Helm_014",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P74_Unique_Bracer_010",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_011_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "P4_Unique_HandXBow_001",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_g2_b_e",
+       "label": "나탈 쐐기 덫(수호자 손목·오길드 머리·집중·자제·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "P66_Unique_Helm_014",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P74_Unique_Bracer_010",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "P66_Unique_Amulet_010",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_Set_001_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_Set_002_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_g2_c_e",
+       "label": "나탈 쐐기 덫(수호자 손목·오길드 머리·걸음·회동·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "P66_Unique_Helm_014",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P74_Unique_Bracer_010",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "P2_Unique_Ring_04",
+         "goal": [
+          "crit_chance",
+          "sockets",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_g3_a_e",
+       "label": "나탈 쐐기 덫(수호자 손목·오길드 몸·걸음·새벽·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": true,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "P66_Unique_Chest_026",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P74_Unique_Bracer_010",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_011_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "P4_Unique_HandXBow_001",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_g3_b_e",
+       "label": "나탈 쐐기 덫(수호자 손목·오길드 몸·집중·자제·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "P66_Unique_Chest_026",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P74_Unique_Bracer_010",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "P66_Unique_Amulet_010",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_Set_001_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_Set_002_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_g3_c_e",
+       "label": "나탈 쐐기 덫(수호자 손목·오길드 몸·걸음·회동·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "P66_Unique_Chest_026",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P74_Unique_Bracer_010",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P74_Unique_Belt_013",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "P2_Unique_Ring_04",
+         "goal": [
+          "crit_chance",
+          "sockets",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_c1_a_e",
+       "label": "나탈 쐐기 덫(크림슨 허리·다리·걸음·새벽·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": true,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P66_Unique_Belt_012",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P66_Unique_Pants_012",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_011_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "P4_Unique_HandXBow_001",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_c1_b_e",
+       "label": "나탈 쐐기 덫(크림슨 허리·다리·집중·자제·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P66_Unique_Belt_012",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P66_Unique_Pants_012",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "P66_Unique_Amulet_010",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_Set_001_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_Set_002_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_c1_c_e",
+       "label": "나탈 쐐기 덫(크림슨 허리·다리·걸음·회동·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P66_Unique_Belt_012",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P66_Unique_Pants_012",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "Unique_Boots_011_x1",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "P2_Unique_Ring_04",
+         "goal": [
+          "crit_chance",
+          "sockets",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_c2_a_e",
+       "label": "나탈 쐐기 덫(크림슨 허리·발·걸음·새벽·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": true,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P66_Unique_Belt_012",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "P66_Unique_Boots_017",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_011_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "P4_Unique_HandXBow_001",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_c2_b_e",
+       "label": "나탈 쐐기 덫(크림슨 허리·발·집중·자제·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P66_Unique_Belt_012",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "P66_Unique_Boots_017",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "P66_Unique_Amulet_010",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_Set_001_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "Unique_Ring_Set_002_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
+      },
+      {
+       "id": "nat_c2_c_e",
+       "label": "나탈 쐐기 덫(크림슨 허리·발·걸음·회동·나탈 무기·난해한 변화)",
+       "element": "fire",
+       "elementLabel": "화염",
+       "mainSkill": "쐐기 덫",
+       "mainSkillId": "demon-hunter/skill/spike-trap",
+       "skillGroup": 2,
+       "weaponType": "dual",
+       "cube": [
+        "샤논 화살 쏘개",
+        "트래그울의 똬리",
+        "왕실 권위의 반지"
+       ],
+       "dmgModel": "nat",
+       "dawn": false,
+       "toughWorst": true,
+       "src": "랭킹(2026-12-24 악사 120단 이상 나탈 쐐기 덫 31명) — 방어구 조합·갈래는 사용자 2026-12-24 20:33·21:09. docs/S41_악사_조사_2026-12-23.md / 보석: 판 도중 저장 Cairne61#2167(2026-12-26 수집)",
+       "slots": {
+        "head_slot": {
+         "item": "Unique_Helm_009_x1",
+         "goal": [
+          "sockets",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "shoulders_slot": {
+         "item": "P66_Unique_Shoulder_008",
+         "goal": [
+          "skill_damage",
+          "area_damage",
+          "cooldown_reduction",
+          "main_stat"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "chest_slot": {
+         "item": "Unique_Cloak_006_x1",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "skill_damage",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "gloves_slot": {
+         "item": "P2_Unique_Gloves_01",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "bracers_slot": {
+         "item": "P66_Unique_Bracer_009",
+         "goal": [
+          "element_skill_damage",
+          "crit_chance",
+          "main_stat",
+          "vitality"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "belt_slot": {
+         "item": "P66_Unique_Belt_012",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "life_percent"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "pants_slot": {
+         "item": "P2_Unique_Pants_01",
+         "goal": [
+          "sockets",
+          "main_stat",
+          "vitality",
+          "all_resist"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "boots_slot": {
+         "item": "P66_Unique_Boots_017",
+         "goal": [
+          "main_stat",
+          "vitality",
+          "all_resist",
+          "armor"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "amulet_slot": {
+         "item": "Unique_Amulet_008_x1",
+         "goal": [
+          "sockets",
+          "element_skill_damage",
+          "crit_damage",
+          "crit_chance"
+         ],
+         "secGoal": [
+          "single_resist",
+          "melee_or_ranged_reduction"
+         ]
+        },
+        "ring_left_slot": {
+         "item": "Unique_Ring_013_x1",
+         "goal": [
+          "main_stat",
+          "crit_chance",
+          "crit_damage",
+          "sockets"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "ring_right_slot": {
+         "item": "P2_Unique_Ring_04",
+         "goal": [
+          "crit_chance",
+          "sockets",
+          "crit_damage",
+          "area_damage"
+         ],
+         "secGoal": [
+          "single_resist"
+         ]
+        },
+        "main_hand_slot": {
+         "item": "Unique_HandXBow_003_x1",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "weapon_damage_percent",
+          "skill_damage",
+          "area_damage"
+         ]
+        },
+        "off_hand_slot": {
+         "item": "P75_handXbow_norm_unique_03",
+         "goal": [
+          "random_weapon_damage",
+          "main_stat",
+          "cooldown_reduction",
+          "area_damage"
+         ]
+        }
+       },
+       "classId": "dh",
+       "party": 1,
+       "skillbar": {
+        "profile": "nat",
+        "skills": [
+         [
+          "demon-hunter/skill/spike-trap",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/caltrops",
+          "e"
+         ],
+         [
+          "demon-hunter/skill/vengeance",
+          "b"
+         ],
+         [
+          "demon-hunter/skill/evasive-fire",
+          "a"
+         ],
+         [
+          "demon-hunter/skill/shadow-power",
+          "c"
+         ],
+         [
+          "demon-hunter/skill/smoke-screen",
+          "c"
+         ]
+        ],
+        "passives": [
+         "demon-hunter/passive/cull-the-weak",
+         "demon-hunter/passive/custom-engineering",
+         "demon-hunter/passive/numbing-traps",
+         "demon-hunter/passive/ambush"
+        ],
+        "cube": [
+         null,
+         null,
+         534556156
+        ],
+        "cubePower": [
+         "적들이 10초마다 한 번씩 쐐기 덫으로 몰려들고, 쐐기 덫이 주는 피해가 200% 증가 (악마사냥꾼 전용)",
+         "쐐기 덫이 덫 밭 룬의 효과 발휘 및 두 배 더 빠르게 설치되며, 200% 증가한 피해를 줌 (악마사냥꾼 전용)",
+         "세트 효과를 받기 위해 필요한 아이템의 개수 1 감소 (최소 2개 필요)"
+        ],
+        "cubeImg": [
+         "icons/raw_chanon_bolter.png",
+         "icons/raw_tragoul_coils.png",
+         null
+        ]
+       },
+       "legGems": {
+        "ring_left_slot": "Unique_Gem_002_x1",
+        "ring_right_slot": "Unique_Gem_018_x1",
+        "amulet_slot": "Unique_Gem_016_x1"
+       }
       }
      ],
      "groups": [
@@ -18562,6 +22037,66 @@
         {
          "build": "nat_c2_c",
          "short": "크림슨 허리·발·걸음·회동·나탈 무기"
+        },
+        {
+         "build": "nat_g1_a_e",
+         "short": "수호자 머리·걸음·새벽·난해"
+        },
+        {
+         "build": "nat_g1_b_e",
+         "short": "수호자 머리·집중·자제·나탈 무기·난해"
+        },
+        {
+         "build": "nat_g1_c_e",
+         "short": "수호자 머리·걸음·회동·나탈 무기·난해"
+        },
+        {
+         "build": "nat_g2_a_e",
+         "short": "수호자 손목·오길드 머리·걸음·새벽·난해"
+        },
+        {
+         "build": "nat_g2_b_e",
+         "short": "수호자 손목·오길드 머리·집중·자제·나탈 무기·난해"
+        },
+        {
+         "build": "nat_g2_c_e",
+         "short": "수호자 손목·오길드 머리·걸음·회동·나탈 무기·난해"
+        },
+        {
+         "build": "nat_g3_a_e",
+         "short": "수호자 손목·오길드 몸·걸음·새벽·난해"
+        },
+        {
+         "build": "nat_g3_b_e",
+         "short": "수호자 손목·오길드 몸·집중·자제·나탈 무기·난해"
+        },
+        {
+         "build": "nat_g3_c_e",
+         "short": "수호자 손목·오길드 몸·걸음·회동·나탈 무기·난해"
+        },
+        {
+         "build": "nat_c1_a_e",
+         "short": "크림슨 허리·다리·걸음·새벽·난해"
+        },
+        {
+         "build": "nat_c1_b_e",
+         "short": "크림슨 허리·다리·집중·자제·나탈 무기·난해"
+        },
+        {
+         "build": "nat_c1_c_e",
+         "short": "크림슨 허리·다리·걸음·회동·나탈 무기·난해"
+        },
+        {
+         "build": "nat_c2_a_e",
+         "short": "크림슨 허리·발·걸음·새벽·난해"
+        },
+        {
+         "build": "nat_c2_b_e",
+         "short": "크림슨 허리·발·집중·자제·나탈 무기·난해"
+        },
+        {
+         "build": "nat_c2_c_e",
+         "short": "크림슨 허리·발·걸음·회동·나탈 무기·난해"
         }
        ]
       }
